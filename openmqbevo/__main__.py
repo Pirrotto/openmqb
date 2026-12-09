@@ -48,6 +48,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("web", help="avvia l'interfaccia web (predefinito)")
     sub.add_parser("scan", help="cerca le centraline presenti")
+    sub.add_parser("interfaces", help="elenca le interfacce J2534 installate (VAS 5054A, VAS 6154...)")
     d = sub.add_parser("dtc", help="legge i codici guasto")
     d.add_argument("address", nargs="?", help="indirizzo VW, es. 19 (predefinito: tutte)")
     i = sub.add_parser("info", help="legge l'identificazione di una centralina")
@@ -59,6 +60,18 @@ def main() -> None:
     setup_logging()
     cfg = load_config(args.config)
     cmd = args.cmd or "web"
+    if cmd == "interfaces":
+        from .j2534 import describe_devices, python_bits
+
+        devices = describe_devices()
+        print(f"OpenMQBevo {openmqbevo.__version__} ({python_bits()} bit)")
+        if not devices:
+            print("Nessuna interfaccia J2534 registrata in Windows.")
+        for d in devices:
+            ok = "OK " if d["usable"] else "-- "
+            print(f"{ok} {d['name']}  [{d['vendor']}, {d['bits']} bit]  {d['dll']}  {d.get('note', '')}")
+        print("\nPer usarla: in config.yaml imposta type: j2534 e channel: parte del nome (es. VAS)")
+        return
     core = App(cfg, simulate=args.sim)
     try:
         if cmd == "web":

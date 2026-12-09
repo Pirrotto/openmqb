@@ -2,7 +2,10 @@
 
 ## Installazione
 
-1. Scarica **OpenMQBevo-windows.zip** qui sotto ed estrailo
+1. Scarica lo zip qui sotto ed estrailo:
+   - **OpenMQBevo-windows-x64.zip**: per PCAN, CANable e per le interfacce J2534 con driver a 64 bit
+   - **OpenMQBevo-windows-x86.zip**: per le interfacce **VAS 5054A / VAS 6154** e le altre J2534 con driver a 32 bit.
+     Se non sai quale serve, prova `OpenMQBevo.exe interfaces`: te lo dice
 2. Doppio clic su **`OpenMQBevo - simulatore.bat`** per provarlo senza auto, oppure su **`OpenMQBevo.exe`** con l'adattatore collegato
 3. Il browser si apre su http://127.0.0.1:8000
 

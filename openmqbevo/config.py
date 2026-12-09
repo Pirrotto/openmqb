@@ -25,6 +25,7 @@ DEFAULTS: dict[str, Any] = {
         "bitrate": 500000,
         "fd": False,
         "data_bitrate": 2000000,
+        "dll": "",
     },
     "mode": "diag",
     "database": "db/mqb_evo",

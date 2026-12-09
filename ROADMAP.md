@@ -8,7 +8,8 @@ OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora
 - Codifica e DID con backup, verifica e ripristino
 - Dati live con database di circa 1200 segnali MQB Evo, grafici, export DBC
 - Reverse engineering: confronto di più catture, salvataggio dei segnali trovati
-- Simulatore, eseguibile Windows, log per le segnalazioni
+- Adattatori PCAN, CANable e interfacce J2534 (VAS 5054A, VAS 6154 e altre)
+- Simulatore, eseguibile Windows a 64 e 32 bit, log per le segnalazioni
 
 ## Prossimi passi
 
@@ -35,6 +36,7 @@ OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora
 ### 4. Più auto e più adattatori
 - Piattaforme MQB (prima dell'Evo), MLB e PQ: opendbc ha già i file di partenza
 - Adattatori candleLight/gs_usb, Kvaser, Vector. ELM327 per la sola diagnosi di base
+- Interfacce VAS anche tramite D-PDU API (ISO 22900), per i driver che non hanno la parte J2534
 - Più bus contemporaneamente (più adattatori)
 
 ### 5. Comodità

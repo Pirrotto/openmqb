@@ -12,12 +12,17 @@ permissions:
 
 jobs:
   build:
+    # x64 per PCAN, CANable e driver J2534 a 64 bit; x86 per i driver J2534 a 32 bit (molte interfacce VAS)
+    strategy:
+      matrix:
+        arch: [x64, x86]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          architecture: ${{ matrix.arch }}
           cache: pip
 
       - name: Dipendenze
@@ -49,18 +54,18 @@ jobs:
 
       - name: Zip
         shell: pwsh
-        run: Compress-Archive -Path dist\OpenMQBevo -DestinationPath OpenMQBevo-windows.zip
+        run: Compress-Archive -Path dist\OpenMQBevo -DestinationPath OpenMQBevo-windows-${{ matrix.arch }}.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: OpenMQBevo-windows
-          path: OpenMQBevo-windows.zip
+          name: OpenMQBevo-windows-${{ matrix.arch }}
+          path: OpenMQBevo-windows-${{ matrix.arch }}.zip
 
       - name: Allega alla release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: OpenMQBevo-windows.zip
+          files: OpenMQBevo-windows-${{ matrix.arch }}.zip
           prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') }}
           name: OpenMQBevo ${{ github.ref_name }}
           body_path: .github/release-notes.md

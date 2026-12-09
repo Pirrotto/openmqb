@@ -16,6 +16,8 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 ### 1. Collegamento (presa OBD, `mode: diag`)
 - [ ] Il programma si avvia senza errori con l'adattatore collegato
+- [ ] **Con una VAS o un'altra interfaccia J2534**: esegui `OpenMQBevo.exe interfaces` e annota cosa compare (nome e 32/64 bit).
+      In `config.yaml` imposta `type: j2534` e `channel: VAS` (o parte del nome). Se il driver è a 32 bit usa la versione x86
 
 ### 2. Ricerca centraline
 - [ ] *Cerca centraline*: annota quali rispondono

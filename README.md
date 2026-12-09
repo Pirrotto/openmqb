@@ -55,6 +55,7 @@ OpenMQBevo è pensato per Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV, Audi A3 
 | Computer | Windows 10 o 11 | Linux funziona da sorgente |
 | Adattatore | **[PEAK PCAN-USB FD](https://www.peak-system.com/PCAN-USB-FD.365.0.html)** | Driver ufficiali, modalità solo ascolto via hardware. Il modello **FD** serve per i bus interni delle MQB Evo, che usano CAN FD |
 | Alternativa economica | CANable 2.0 con firmware slcan | Solo CAN classico: va bene per la diagnosi OBD, non per i bus interni |
+| Interfacce VAS | **VAS 5054A, VAS 6154** e altre interfacce **J2534 / PassThru** (Tactrix OpenPort, Mongoose, VCX…) | Tramite il driver J2534 dell'interfaccia: diagnosi, codifiche e reverse engineering sui bus CAN classici. Niente CAN FD (limite di J2534) |
 | Cavo | OBD-II → DB9 compatibile PEAK | Pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = massa |
 | Bus interni (facoltativo) | Cablaggio a Y per il gateway J533 | Per i dati live, senza tagliare fili |
 
@@ -64,9 +65,13 @@ Per provare il programma **non serve niente**: c'è un simulatore incluso.
 
 ### Metodo 1: eseguibile (consigliato)
 
-1. Scarica `OpenMQBevo-windows.zip` dalla pagina **[Releases](https://github.com/Pirrotto/openmqbevo/releases)**
+1. Scarica lo zip dalla pagina **[Releases](https://github.com/Pirrotto/openmqbevo/releases)**:
+   - **`OpenMQBevo-windows-x64.zip`**: per PCAN, CANable e interfacce J2534 con driver a 64 bit (consigliato)
+   - **`OpenMQBevo-windows-x86.zip`**: per **VAS 5054A, VAS 6154** e le altre interfacce J2534 con driver a **32 bit**
 2. Estrai lo zip dove vuoi, per esempio sul desktop
-3. Se usi un adattatore PEAK, installa i driver ("PEAK-System Driver Setup" da peak-system.com)
+3. Installa il driver dell'adattatore:
+   - **PEAK**: "PEAK-System Driver Setup" da peak-system.com
+   - **VAS / J2534**: il driver dell'interfaccia, con la parte J2534 (PassThru)
 4. Fai doppio clic su:
    - **`OpenMQBevo - simulatore.bat`** per provarlo senza auto
    - **`OpenMQBevo.exe`** per l'uso normale
@@ -98,7 +103,10 @@ python -m openmqbevo            # con l'adattatore
 
 ### 1. Diagnosi e codifiche (presa OBD)
 
-1. In `config.yaml`: `mode: diag`, `type: pcan` (oppure `slcan` con la porta COM)
+1. In `config.yaml`: `mode: diag` e il tipo di adattatore:
+   - `type: pcan` per PEAK
+   - `type: slcan` con `channel: COM5` (la tua porta) per CANable
+   - `type: j2534` con `channel: VAS` per le interfacce VAS e le altre J2534 (vedi sotto)
 2. Collega l'adattatore alla presa OBD e **accendi il quadro** (motore spento)
 3. Scheda **Diagnosi → Cerca centraline**, poi apri una centralina:
    - **Identificazione**: codice ricambio, software, numero di serie, file ODX, codifica
@@ -116,9 +124,27 @@ OpenMQBevo.exe scan        :: centraline presenti
 OpenMQBevo.exe info 19     :: identificazione del gateway
 OpenMQBevo.exe dtc         :: codici guasto di tutte le centraline
 OpenMQBevo.exe sniff       :: traffico CAN nel terminale
+OpenMQBevo.exe interfaces  :: interfacce VAS / J2534 installate
 ```
 
 Da sorgente, usa `python -m openmqbevo` al posto di `OpenMQBevo.exe`.
+
+### Interfacce VAS e J2534
+
+Le interfacce **VAS 5054A** e **VAS 6154** funzionano tramite il loro **driver J2534 (PassThru)**, come qualsiasi altra
+interfaccia J2534.
+
+1. Installa il driver dell'interfaccia, con la parte J2534
+2. Apri un terminale nella cartella di OpenMQBevo ed esegui `OpenMQBevo.exe interfaces`: compaiono le interfacce installate,
+   con l'architettura del driver (32 o 64 bit)
+3. Se il driver è a **32 bit**, usa **OpenMQBevo-windows-x86**. Il comando te lo indica
+4. In `config.yaml`: `type: j2534` e `channel:` con una parte del nome, per esempio `VAS`.
+   Se il driver non è registrato in Windows, indica il percorso della DLL in `dll:`
+
+Limiti di J2534: niente CAN FD, quindi per i bus interni delle MQB Evo serve comunque un PCAN-USB FD. Inoltre non esiste
+una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi ricevuti, anche se OpenMQBevo non trasmette
+niente. Con ODIS le VAS usano anche la D-PDU API, che OpenMQBevo per ora non supporta: se il driver non ha la parte
+J2534, l'interfaccia non compare.
 
 ### 2. Dati live (bus interni)
 
@@ -145,8 +171,9 @@ Tutto è in `config.yaml`, accanto all'eseguibile:
 
 | Voce | Valori |
 |---|---|
-| `interface.type` | `pcan`, `slcan`, `virtual` |
-| `interface.channel` | `PCAN_USBBUS1`, oppure la porta COM per slcan (es. `COM5`) |
+| `interface.type` | `pcan`, `slcan`, `j2534` (VAS e altre PassThru), `virtual` |
+| `interface.channel` | `PCAN_USBBUS1`, la porta COM per slcan (es. `COM5`), o parte del nome per j2534 (es. `VAS`) |
+| `interface.dll` | solo j2534, facoltativo: percorso della DLL se il driver non è registrato |
 | `interface.fd` | `false` per la presa OBD, `true` per i bus interni CAN FD |
 | `mode` | `diag` (presa OBD) oppure `listen` (solo ascolto) |
 | `bus` | bus a cui sei collegato, per dare un nome ai messaggi (oggi `ext`) |

@@ -60,6 +60,18 @@ def open_bus(iface: dict[str, Any], listen_only: bool) -> can.BusABC:
             raise ValueError("slcan non supporta CAN FD: usa un adattatore PCAN-USB FD")
         kwargs["bitrate"] = iface["bitrate"]
         kwargs["listen_only"] = listen_only
+    elif kind == "j2534":
+        # VAS 5054A, VAS 6154 e altre interfacce SAE J2534 (PassThru)
+        from .j2534 import J2534Bus
+
+        if iface.get("fd"):
+            raise ValueError("le interfacce J2534 (VAS) non supportano CAN FD: per i bus interni serve un PCAN-USB FD")
+        if listen_only:
+            log.warning("J2534 non ha una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi "
+                        "ricevuti. OpenMQBevo comunque non trasmette niente.")
+        bus = J2534Bus(channel=iface.get("channel") or None, dll=iface.get("dll") or None, bitrate=iface["bitrate"])
+        log.info("adattatore aperto: %s (%s)", bus.channel_info, "solo ascolto" if listen_only else "attivo")
+        return ListenOnlyBus(bus) if listen_only else bus
     elif kind == "virtual":
         kwargs["fd"] = bool(iface.get("fd"))
         kwargs["receive_own_messages"] = False

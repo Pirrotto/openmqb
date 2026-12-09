@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Versione di OpenMQBevo
-      description: La trovi nella prima riga di logs/openmqbevo.log (es. 0.2.0-alpha)
+      description: La trovi nella prima riga di logs/openmqbevo.log (es. 0.2.0-alpha), indica anche x64 o x86
     validations:
       required: true
   - type: input
@@ -27,7 +27,7 @@ body:
     id: adapter
     attributes:
       label: Adattatore
-      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, Solo simulatore, Altro]
+      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, VAS 5054A (J2534), VAS 6154 (J2534), Altra interfaccia J2534, Solo simulatore, Altro]
     validations:
       required: true
   - type: dropdown

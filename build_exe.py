@@ -25,6 +25,7 @@ subprocess.run([
     "--hidden-import", "can.interfaces.pcan",
     "--hidden-import", "can.interfaces.slcan",
     "--hidden-import", "can.interfaces.virtual",
+    "--hidden-import", "openmqbevo.j2534",
     "--collect-submodules", "uvicorn",
     str(ROOT / "launcher.py"),
 ], check=True)
