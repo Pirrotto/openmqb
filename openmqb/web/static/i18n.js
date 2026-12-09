@@ -42,7 +42,7 @@ const I18N = {
     save: "Save", cancel: "Cancel",
     db_search: "Search signal (e.g. brake, speed, Blinker)", export_dbc: "Export DBC (SavvyCAN, CANoe…)",
     th_desc: "Description", th_pos: "Position", th_units: "Units",
-    footer: "created by <b>Pirrotto</b> · open source, GPL-3.0 license", report_bug: "report a bug",
+    footer: "created by <b>Pirrotto</b> · open source, GPL-3.0 license", report_bug: "report a bug", report_test: "how did it go on your car?",
   },
   // Testi usati da app.js: servono in tutte e due le lingue
   js: {

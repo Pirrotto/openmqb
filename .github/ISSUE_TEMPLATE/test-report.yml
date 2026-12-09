@@ -1,0 +1,109 @@
+name: Test report (which car, what works)
+description: "You tried OpenMQB on your car: tell us what works, what does not and what you would improve"
+title: "[Test] "
+labels: ["test-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Your report goes into the [compatibility list](https://github.com/Pirrotto/openmqb/blob/main/COMPATIBILITY.md).
+        English or Italian is fine. **Do not write the full VIN.** For a single serious problem, open a *Bug report* instead.
+  - type: input
+    id: version
+    attributes:
+      label: OpenMQB version
+      description: Bottom of the page or first line of logs/openmqb.log, plus x64 or x86
+      placeholder: 0.3.0-alpha x64
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      description: Brand, model, year, engine, gearbox
+      placeholder: Skoda Octavia IV Combi 2.0 TDI DSG, 12/2021
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform selected in OpenMQB
+      options: [MQB Evo (Golf 8, Octavia IV...), MQB (Golf 7, Octavia III...), Not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adapter
+      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, VAS 5054A (J2534), VAS 6154 (J2534), VAS 6154A, Other J2534 interface, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_start
+    attributes:
+      label: Installation and start
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_scan
+    attributes:
+      label: ECU scan
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_ident
+    attributes:
+      label: Identification (part number, software)
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_dtc
+    attributes:
+      label: Fault codes (read / clear)
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_coding
+    attributes:
+      label: Coding (read / write / restore)
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_live
+    attributes:
+      label: Live data (internal bus)
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: f_re
+    attributes:
+      label: Reverse engineering
+      options: [✅ Works, 🟡 Partly, ❌ Does not work, ➖ Not tested]
+    validations:
+      required: true
+  - type: textarea
+    id: ecus
+    attributes:
+      label: ECUs found by the scan
+      description: Which ones answered, and any that VCDS/OBDeleven see but OpenMQB does not
+      placeholder: "01, 03, 09, 17, 19, 44, 5F answer. 08 missing (VCDS sees it)"
+  - type: textarea
+    id: problems
+    attributes:
+      label: What did not work
+      description: What happened, error messages, screenshots
+  - type: textarea
+    id: ideas
+    attributes:
+      label: What would you improve
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: Drag logs/openmqb.log here. Remove the full VIN first

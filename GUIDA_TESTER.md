@@ -58,6 +58,7 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 Le segnalazioni si fanno **solo su GitHub**: <https://github.com/Pirrotto/openmqb/issues/new/choose>
 
+- **Test report**: alla fine delle prove, che auto e cosa funziona o no (finisce nell'[elenco di compatibilità](COMPATIBILITY.md))
 - **Segnala un bug**: qualcosa non funziona o dà un risultato sbagliato
 - **Segnale verificato o sbagliato**: hai controllato un segnale del database sulla tua auto
 

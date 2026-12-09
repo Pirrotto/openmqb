@@ -60,6 +60,7 @@ At the top of the page you can switch the interface to English. Button names bel
 
 Reports are made **only on GitHub**: <https://github.com/Pirrotto/openmqb/issues/new/choose>
 
+- **Test report**: at the end of your tests, which car and what works or not (goes into the [compatibility list](COMPATIBILITY.md))
 - **Bug report**: something does not work or gives a wrong result
 - **Signal check**: you checked a database signal on your car
 

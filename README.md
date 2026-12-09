@@ -231,6 +231,12 @@ db/<platform>/buses/<bus>/<ID>.yml   one message per file, with its signals
   `length` in bits, `byte_order: little_endian`. The comparison uses `byte.bit` notation (bytes from 1):
   byte *b* and bit *k* correspond to `start = (b−1)×8 + k`
 
+## Tested cars
+
+The cars on which OpenMQB has been tried are in the **[compatibility list](COMPATIBILITY.md)**.
+Tried it on yours? [Send a test report](https://github.com/Pirrotto/openmqb/issues/new?template=test-report.yml):
+which car, what works, what does not and what you would improve.
+
 ## Bugs and reports
 
 **Bugs, ideas and signal checks are reported only here on GitHub**, in
