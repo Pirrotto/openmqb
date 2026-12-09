@@ -62,7 +62,7 @@ Le segnalazioni si fanno **solo su GitHub**: <https://github.com/Pirrotto/openmq
 - **Segnala un bug**: qualcosa non funziona o dà un risultato sbagliato
 - **Segnale verificato o sbagliato**: hai controllato un segnale del database sulla tua auto
 
-Compila il modulo e allega `logs\openmqb.log`. **Togli il numero di telaio completo** dal log e dagli screenshot.
+Compila il modulo e allega `logs\openmqb.log`. **Togli il numero di telaio completo** dal log e dagli screenshot. Anche i file nella cartella `backups\` contengono il telaio: se condividi un backup, sostituiscilo con `XXXXX`.
 Le segnalazioni arrivate per altre strade (gruppi, messaggi privati) non verranno seguite: così tutti vedono
 cosa è già noto.
 

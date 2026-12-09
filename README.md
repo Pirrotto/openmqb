@@ -47,7 +47,7 @@ You pick the platform and the language (English / Italian) at the top of the int
 ## Safety
 
 - **Writing is disabled by default**: to write coding or DIDs you have to enable it on purpose in `config.yaml`
-- **Backup before every write** in `backups/`, together with part number, software version and VIN
+- **Backup before every write** in `backups/`, together with part number, software version and VIN (hide the VIN before sharing a backup)
 - **Verification**: after writing, the value is read back and compared
 - **Explicit confirmation**: every write requires typing `WRITE` (`SCRIVI` in Italian)
 - **One-click restore**, only on the same ECU (same part number)
@@ -256,6 +256,9 @@ Reports sent any other way (groups, private messages, email) will not be followe
 Please attach the log file `logs/openmqb.log` to your report. **Before attaching it, hide your car's VIN**
 (the 17-character chassis number): open the file in a text editor, replace the VIN with `XXXXX` and save.
 The report is public, so never post the real VIN.
+
+The files in the `backups/` folder also contain the VIN. If you are asked to share a backup, open the file and
+replace the VIN with `XXXXX` first.
 
 ## Contributing
 

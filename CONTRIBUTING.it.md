@@ -12,7 +12,7 @@ Bug, idee e verifiche dei segnali si segnalano **solo su GitHub**, nella sezione
 Non verranno seguite le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email): così tutti
 vedono cosa è già noto e cosa è già stato risolto.
 
-**Non pubblicare il numero di telaio (VIN) completo** nei log o negli screenshot.
+**Non pubblicare il numero di telaio (VIN) completo** nei log, negli screenshot o nei file di backup (anche la cartella `backups/` lo contiene): sostituiscilo prima con `XXXXX`.
 
 ## Pull request
 

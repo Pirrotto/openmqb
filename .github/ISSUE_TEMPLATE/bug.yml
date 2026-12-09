@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks! Before sending, check that the problem has not already been reported.
-        **Never post your car's VIN** (the 17-character chassis number). If it appears in the log, replace it with XXXXX before attaching the log. English or Italian is fine.
+        **Never post your car's VIN** (the 17-character chassis number). If it appears in the log, replace it with XXXXX before attaching the log. Backup files from the `backups/` folder contain the VIN too. English or Italian is fine.
   - type: input
     id: version
     attributes:

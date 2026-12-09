@@ -43,7 +43,7 @@ sceglie in alto nell'interfaccia. Si usa dal browser, in italiano o in inglese (
 ## Sicurezza
 
 - **Scrittura disattivata di default**: per scrivere codifiche o DID bisogna attivarla apposta in `config.yaml`
-- **Backup prima di ogni scrittura** in `backups/`, insieme a codice ricambio, versione software e telaio
+- **Backup prima di ogni scrittura** in `backups/`, insieme a codice ricambio, versione software e telaio (nascondi il telaio prima di condividere un backup)
 - **Verifica**: dopo la scrittura il valore viene riletto e confrontato
 - **Conferma esplicita**: per ogni scrittura bisogna digitare `SCRIVI` (`WRITE` in inglese)
 - **Ripristino** con un clic, solo sulla stessa centralina (stesso codice ricambio)
@@ -246,6 +246,9 @@ L'hai provato sulla tua? [Invia un report di prova](https://github.com/Pirrotto/
 Le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email) non verranno seguite.
 
 Allega sempre il file `logs/openmqb.log`, ma **togli il numero di telaio completo**.
+
+Anche i file nella cartella `backups/` contengono il numero di telaio. Se devi condividere un backup, aprilo e
+sostituisci il telaio con `XXXXX` prima di inviarlo.
 
 ## Contribuire
 

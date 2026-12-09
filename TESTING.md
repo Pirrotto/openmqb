@@ -66,7 +66,7 @@ Reports are made **only on GitHub**: <https://github.com/Pirrotto/openmqb/issues
 
 Fill in the form and attach the log file `logs\openmqb.log`. **Before attaching it, hide your car's VIN** (the
 17-character chassis number): open the file in a text editor, replace the VIN with `XXXXX` and save. Do the same
-in screenshots.
+in screenshots and in any file from the `backups/` folder you share: backups contain the VIN too.
 Reports sent any other way (groups, private messages) will not be followed up: this way everyone can see
 what is already known.
 

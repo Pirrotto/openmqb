@@ -12,7 +12,7 @@ Bugs, ideas and signal checks are reported **only on GitHub**, in
 Reports sent any other way (groups, private messages, email) will not be followed up: this way everyone can see
 what is already known and what has already been fixed.
 
-**Never publish your car's VIN** (the 17-character chassis number) in logs or screenshots: replace it with `XXXXX` first.
+**Never publish your car's VIN** (the 17-character chassis number) in logs, screenshots or backup files (the `backups/` folder contains it too): replace it with `XXXXX` first.
 
 ## Pull requests
 

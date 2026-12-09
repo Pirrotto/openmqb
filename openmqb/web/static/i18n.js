@@ -20,7 +20,7 @@ const I18N = {
     write_off_did: "Writing disabled (<code>allow_write: false</code>): you can only read.",
     did_hint: "Read any identifier (DID) in hexadecimal, e.g. 0600 or F187. VW adaptation channels are DIDs: to write them you need the right number and the right value, from a reliable source.",
     read: "Read", new_value: "New value (hex)", write: "Write",
-    backup_hint: "Backups saved automatically before every write, in the <code>backups/</code> folder. Restore checks that the ECU part number is the same.",
+    backup_hint: "Backups saved automatically before every write, in the <code>backups/</code> folder. Restore checks that the ECU part number is the same. Backups contain the VIN: hide it before sharing a backup.",
     th_date: "Date", th_saved: "Saved value", th_part: "Part number", th_note: "Note",
     filter: "Filter (ID or name)", only_unknown: "unknown only", reset_changes: "Reset changed bits", clear_frames: "Clear",
     live_hint: "Click a message to see the decoded signals. Bytes changed in the last second are yellow.",
