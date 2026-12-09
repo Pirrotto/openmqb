@@ -1,4 +1,6 @@
-"""Importa un file DBC nel database YAML di OpenMQB.
+# SPDX-License-Identifier: GPL-3.0-only
+# OpenMQBevo - Copyright (C) 2026 Pirrotto
+"""Importa un file DBC nel database YAML di OpenMQBevo.
 
     python tools/import_dbc.py vw_mqbevo.dbc --bus ext --source "opendbc (vw_mqbevo.dbc, MIT)"
 
@@ -14,8 +16,8 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from openmqb.dbc import parse_dbc  # noqa: E402
-from openmqb.database import dump_yaml  # noqa: E402
+from openmqbevo.dbc import parse_dbc  # noqa: E402
+from openmqbevo.database import dump_yaml  # noqa: E402
 
 UNITS = {
     "Unit_PerCent": "%", "Unit_NewtoMeter": "Nm", "Unit_DegreCelsi": "°C", "Unit_MinutInver": "1/min",

@@ -1,0 +1,66 @@
+name: Release Windows
+
+# Crea OpenMQBevo.exe su Windows e lo allega alla release.
+# Si avvia pubblicando un tag, es.: git tag v0.2.0-alpha && git push origin v0.2.0-alpha
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dipendenze
+        run: pip install -r requirements-dev.txt pyinstaller
+
+      - name: Test
+        run: python -m pytest -q
+
+      - name: Crea l'eseguibile
+        run: python build_exe.py
+
+      - name: Prova di avvio con il simulatore
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\OpenMQBevo\OpenMQBevo.exe" -ArgumentList "--sim","--no-browser" -WorkingDirectory "dist\OpenMQBevo" -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 30 -and -not $ok; $i++) {
+            Start-Sleep -Seconds 2
+            try { $s = Invoke-RestMethod http://127.0.0.1:8000/api/status; $ok = $s.simulator } catch {}
+          }
+          if (-not $ok) { Stop-Process -Id $p.Id -Force; throw "l'eseguibile non risponde" }
+          $f = Invoke-RestMethod http://127.0.0.1:8000/api/frames/0FD/decode
+          Write-Host "Versione $($s.version), frame 0FD: $($f.name)"
+          if ($f.name -ne "ESP_21") { Stop-Process -Id $p.Id -Force; throw "decodifica non riuscita" }
+          Stop-Process -Id $p.Id -Force
+          Start-Sleep -Seconds 1
+          Remove-Item -Recurse -Force dist\OpenMQBevo\logs, dist\OpenMQBevo\exports -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory dist\OpenMQBevo\logs | Out-Null
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist\OpenMQBevo -DestinationPath OpenMQBevo-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenMQBevo-windows
+          path: OpenMQBevo-windows.zip
+
+      - name: Allega alla release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: OpenMQBevo-windows.zip
+          prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') }}
+          name: OpenMQBevo ${{ github.ref_name }}
+          body_path: .github/release-notes.md

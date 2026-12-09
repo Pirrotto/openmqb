@@ -1,0 +1,15 @@
+name: Proponi una funzione
+description: Un'idea per migliorare OpenMQBevo
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Cosa vorresti che facesse
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: A cosa ti servirebbe

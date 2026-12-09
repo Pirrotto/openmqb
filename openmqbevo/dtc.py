@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# OpenMQBevo - Copyright (C) 2026 Pirrotto
 """Formattazione dei codici guasto UDS (3 byte) e dello stato."""
 from __future__ import annotations
 

@@ -1,0 +1,66 @@
+name: Segnala un bug
+description: Qualcosa non funziona o dà un risultato sbagliato
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie! Prima di inviare controlla che il problema non sia già stato segnalato.
+        **Non scrivere qui il numero di telaio (VIN) completo**: se compare nel log, sostituiscilo con XXXXX.
+  - type: input
+    id: version
+    attributes:
+      label: Versione di OpenMQBevo
+      description: La trovi nella prima riga di logs/openmqbevo.log (es. 0.2.0-alpha)
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Auto
+      description: Modello, anno, motore, cambio
+      placeholder: Skoda Octavia IV Wagon 2.0 TDI DSG, 12/2021
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adattatore
+      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, Solo simulatore, Altro]
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Collegamento
+      options: [Presa OBD (mode diag), Bus interno / gateway (mode listen), Simulatore]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Parte del programma
+      options: [Installazione / avvio, Ricerca centraline, Identificazione, Codici guasto, Codifica, DID / adattamenti, Backup / ripristino, Dati live, Reverse engineering, Database / export DBC, Altro]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cosa hai fatto
+      placeholder: "1. Ho cliccato Cerca centraline\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Cosa ti aspettavi e cosa è successo
+      description: Messaggio di errore, screenshot, confronto con VCDS / OBDeleven se l'hai fatto
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Trascina qui il file logs/openmqbevo.log (o incolla le ultime righe)
+      render: text

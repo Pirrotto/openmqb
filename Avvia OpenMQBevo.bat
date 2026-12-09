@@ -1,5 +1,5 @@
 @echo off
-rem Avvia OpenMQB: la prima volta prepara Python e le librerie (serve internet).
+rem Avvia OpenMQBevo: la prima volta prepara Python e le librerie (serve internet).
 cd /d "%~dp0"
 if not exist .venv\Scripts\python.exe (
   echo Prima installazione, attendere...
@@ -7,7 +7,7 @@ if not exist .venv\Scripts\python.exe (
   .venv\Scripts\python -m pip install --upgrade pip
   .venv\Scripts\python -m pip install -r requirements.txt || goto fail
 )
-.venv\Scripts\python -m openmqb %*
+.venv\Scripts\python -m openmqbevo %*
 if errorlevel 1 pause
 exit /b
 :nopython

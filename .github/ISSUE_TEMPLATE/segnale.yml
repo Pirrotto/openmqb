@@ -1,0 +1,33 @@
+name: Segnale verificato o sbagliato
+description: Hai controllato un segnale del database sulla tua auto (giusto o sbagliato)
+title: "[Segnale] "
+labels: ["database"]
+body:
+  - type: input
+    id: signal
+    attributes:
+      label: Messaggio e segnale
+      placeholder: "0FD ESP_21 / ESP_v_Signal"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Risultato
+      options: [Corretto, Sbagliato, Su un bus diverso, Non presente sulla mia auto, Nuovo segnale trovato]
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Auto
+      placeholder: Golf 8 1.5 eTSI, 2021
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Come l'hai verificato
+      description: Azione fatta, valori visti, catture (.log) se puoi allegarle
+    validations:
+      required: true

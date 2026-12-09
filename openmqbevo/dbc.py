@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# OpenMQBevo - Copyright (C) 2026 Pirrotto
 """Lettura e scrittura di file DBC (sottoinsieme: BO_, SG_, CM_, VAL_, ciclo).
 
 Lettore volutamente tollerante: alcuni DBC pubblici hanno ID estesi senza il bit
@@ -131,7 +133,7 @@ def write_dbc(frames: list[dict], bus_name: str) -> str:
         if f.get("cycle_ms"):
             cycles.append(f'BA_ "GenMsgCycleTime" BO_ {raw_id} {f["cycle_ms"]};')
         out.append("")
-    out.append(f'CM_ "OpenMQB - bus {bus_name}";')
+    out.append(f'CM_ "OpenMQBevo - bus {bus_name}";')
     out += cms
     out.append('BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;')
     out.append('BA_DEF_DEF_ "GenMsgCycleTime" 0;')

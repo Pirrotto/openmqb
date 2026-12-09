@@ -1,4 +1,4 @@
-# Configurazione di OpenMQB
+# Configurazione di OpenMQBevo
 
 interface:
   # pcan    = PEAK PCAN-USB / PCAN-USB FD (consigliato su Windows)

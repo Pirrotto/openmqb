@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# OpenMQBevo - Copyright (C) 2026 Pirrotto
 """Lettura della configurazione (config.yaml)."""
 from __future__ import annotations
 
@@ -9,7 +11,7 @@ from typing import Any
 import yaml
 
 if getattr(sys, "frozen", False):
-    # Eseguibile (PyInstaller): config.yaml, db/ e captures/ stanno accanto a OpenMQB.exe,
+    # Eseguibile (PyInstaller): config.yaml, db/ e captures/ stanno accanto a OpenMQBevo.exe,
     # i file interni (interfaccia web, database di riserva) dentro l'eseguibile.
     ROOT = Path(sys.executable).resolve().parent
     BUNDLE = Path(getattr(sys, "_MEIPASS", ROOT))

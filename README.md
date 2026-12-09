@@ -1,117 +1,203 @@
-# OpenMQB
+# OpenMQBevo
 
-Programma gratuito per Windows per le auto del gruppo VW su piattaforma **MQB / MQB Evo** (Golf 8, Octavia IV,
-Leon IV, A3 8Y e simili). Fa quattro cose in un'unica interfaccia, che si usa dal browser:
+**Diagnosi, codifiche, dati CAN live e reverse engineering per le auto del gruppo VW su piattaforma MQB Evo, in un unico programma gratuito e open source.**
 
-| Scheda | Cosa fa |
+![Stato: alpha](https://img.shields.io/badge/stato-alpha-orange)
+![Licenza: GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-blue)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
+
+Creato da **[Pirrotto](https://github.com/Pirrotto)** · Open source con licenza [GPL-3.0](LICENSE)
+
+> [!WARNING]
+> **Versione alpha.** Tutte le funzioni sono state provate **solo con il simulatore incluso**, non ancora su
+> un'auto vera. Usalo a tuo rischio, leggi la [guida per i tester](GUIDA_TESTER.md) e tieni la scrittura
+> disattivata finché non hai provato la lettura. Il programma è fornito senza alcuna garanzia (vedi [LICENSE](LICENSE)).
+
+---
+
+## Cosa fa
+
+OpenMQBevo è pensato per Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV, Audi A3 8Y e le altre auto su piattaforma
+**MQB Evo**. Si usa dal browser, in italiano, e mette insieme quattro strumenti:
+
+| | |
 |---|---|
-| **Diagnosi** (presa OBD) | cerca le centraline, legge identificazione e codici guasto, cancella i guasti, legge e scrive la **codifica** e qualsiasi **DID** (adattamenti), con **backup automatico** e ripristino |
-| **Dati live** | traffico CAN in tempo reale con i **nomi dei messaggi e dei segnali** (velocità, giri, angolo volante, freno, frecce, porte…), valori convertiti in unità reali, **grafici** |
-| **Reverse engineering** | registra più catture a riposo e più catture durante un'azione, le confronta, propone i bit candidati e li **salva nel database** con un clic |
-| **Database** | ricerca tra circa 1200 segnali, **export DBC** per SavvyCAN, CANoe e altri strumenti |
+| 🔧 **Diagnosi** (presa OBD) | Ricerca delle centraline, identificazione (codice ricambio, software, telaio), codici guasto con stato, cancellazione dei guasti |
+| ⚙️ **Codifiche e adattamenti** | Codifica lunga bit per bit, lettura e scrittura di qualsiasi DID, **backup automatico prima di ogni scrittura**, verifica e ripristino con un clic |
+| 📈 **Dati live** | Traffico CAN in tempo reale con i nomi di messaggi e segnali (velocità, giri, angolo volante, freno, frecce, porte, temperature…), valori in unità reali, grafici |
+| 🔍 **Reverse engineering** | Registra più catture a riposo e durante un'azione, le confronta, trova i bit giusti e li salva nel database |
+| 🗂️ **Database** | Circa 1200 segnali MQB Evo, ricerca, **export DBC** per SavvyCAN, CANoe e altri strumenti |
 
-> **Versione 0.2, da provare.** Finora è stato provato solo con il simulatore incluso, non su un'auto vera.
-> Leggi [GUIDA_TESTER.md](GUIDA_TESTER.md) prima di collegarlo alla tua auto.
+| Diagnosi e codifica | Dati live e grafici |
+|---|---|
+| ![Codifica](docs/img/codifica.png) | ![Dati live](docs/img/dati-live.png) |
+| **Reverse engineering** | **Database** |
+| ![Reverse engineering](docs/img/reverse-engineering.png) | ![Database](docs/img/database.png) |
+
+🎥 **Video dimostrativo**: [docs/openmqbevo-demo.mp4](docs/openmqbevo-demo.mp4) (2 minuti e mezzo, con l'auto simulata)
 
 ## Sicurezza
 
-- **Scrittura disattivata di default.** Per scrivere codifiche o DID bisogna impostare `allow_write: true` in `config.yaml`.
-- **Prima di ogni scrittura** il valore attuale viene salvato in `backups/`, insieme a codice ricambio, versione
-  software e telaio. **Dopo la scrittura** il valore viene riletto e confrontato.
-- **Conferma esplicita**: per ogni scrittura bisogna digitare `SCRIVI`.
-- **Ripristino**: con un clic da *Diagnosi → Backup*. Il programma controlla che il codice ricambio della centralina
-  sia lo stesso del backup.
-- **SFD**: le centraline protette rifiutano la scrittura e il programma spiega il motivo. OpenMQB **non aggira** l'SFD né
-  altri accessi protetti: serve lo sblocco ufficiale, per esempio tramite OBDeleven, VCDS o ODIS.
-- **Modalità solo ascolto** (`mode: listen`) per i bus interni: il programma non trasmette niente. Lo impedisce sia
-  l'adattatore sia il software.
+- **Scrittura disattivata di default**: per scrivere codifiche o DID bisogna attivarla apposta in `config.yaml`
+- **Backup prima di ogni scrittura** in `backups/`, insieme a codice ricambio, versione software e telaio
+- **Verifica**: dopo la scrittura il valore viene riletto e confrontato
+- **Conferma esplicita**: per ogni scrittura bisogna digitare `SCRIVI`
+- **Ripristino** con un clic, solo sulla stessa centralina (stesso codice ricambio)
+- **Solo ascolto** sui bus interni: il programma non trasmette niente. Lo impedisce sia l'adattatore sia il software
+- **Nessun aggiramento di SFD**: le centraline protette rifiutano la scrittura e il programma spiega il motivo.
+  Per sbloccarle serve lo sblocco ufficiale, per esempio tramite ODIS, OBDeleven o VCDS
 
-## Hardware
+## Cosa serve
 
-| Cosa | Consiglio | Note |
+| | Consiglio | Note |
 |---|---|---|
-| Adattatore | **PEAK PCAN-USB FD** | driver Windows ufficiali, modalità solo ascolto via hardware. Il modello **FD** serve per i bus interni delle MQB Evo, che usano CAN FD (messaggi fino a 64 byte) |
-| Alternativa economica | CANable 2.0 (firmware slcan) | solo CAN classico: va bene per la diagnosi OBD, non per i bus CAN FD |
-| Cavo OBD | OBD-II → DB9 compatibile PEAK | pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = massa |
-| Bus interni | cablaggio a Y per il gateway J533 | per ascoltare i bus dietro il gateway senza tagliare fili |
+| Computer | Windows 10 o 11 | Linux funziona da sorgente |
+| Adattatore | **[PEAK PCAN-USB FD](https://www.peak-system.com/PCAN-USB-FD.365.0.html)** | Driver ufficiali, modalità solo ascolto via hardware. Il modello **FD** serve per i bus interni delle MQB Evo, che usano CAN FD |
+| Alternativa economica | CANable 2.0 con firmware slcan | Solo CAN classico: va bene per la diagnosi OBD, non per i bus interni |
+| Cavo | OBD-II → DB9 compatibile PEAK | Pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = massa |
+| Bus interni (facoltativo) | Cablaggio a Y per il gateway J533 | Per i dati live, senza tagliare fili |
 
-## Installazione su Windows
+Per provare il programma **non serve niente**: c'è un simulatore incluso.
 
-Serve **Python 3.11 o più recente** da python.org (durante l'installazione spunta *Add Python to PATH*),
-più i **driver PEAK** ("PEAK-System Driver Setup" da peak-system.com) se usi un adattatore PCAN.
+## Installazione
 
-- **`Avvia simulatore.bat`**: prova tutto senza auto né adattatore
-- **`Avvia OpenMQB.bat`**: uso normale
-- **`Crea EXE.bat`**: crea `dist\OpenMQB\OpenMQB.exe`, che non ha più bisogno di Python
+### Metodo 1: eseguibile (consigliato)
 
-Il primo avvio richiede qualche minuto e internet. Poi il browser si apre da solo su http://127.0.0.1:8000.
-Per uscire chiudi la finestra nera. Windows Defender potrebbe avvisarti perché l'eseguibile non è firmato.
+1. Scarica `OpenMQBevo-windows.zip` dalla pagina **[Releases](https://github.com/Pirrotto/openmqbevo/releases)**
+2. Estrai lo zip dove vuoi, per esempio sul desktop
+3. Se usi un adattatore PEAK, installa i driver ("PEAK-System Driver Setup" da peak-system.com)
+4. Fai doppio clic su:
+   - **`OpenMQBevo - simulatore.bat`** per provarlo senza auto
+   - **`OpenMQBevo.exe`** per l'uso normale
 
-Da riga di comando:
+Il browser si apre da solo su http://127.0.0.1:8000. Per uscire chiudi la finestra nera.
+Windows Defender potrebbe avvisarti perché l'eseguibile non è firmato: clicca *Ulteriori informazioni → Esegui comunque*.
 
-```bat
+### Metodo 2: da sorgente
+
+Serve [Python 3.11 o più recente](https://www.python.org/downloads/): durante l'installazione spunta *Add Python to PATH*.
+
+Scarica il codice (*Code → Download ZIP*, oppure `git clone https://github.com/Pirrotto/openmqbevo.git`), poi fai
+doppio clic su **`Avvia simulatore.bat`** o **`Avvia OpenMQBevo.bat`**. Il primo avvio richiede qualche minuto,
+perché scarica le librerie.
+
+`Crea EXE.bat` crea l'eseguibile in `dist\OpenMQBevo\`.
+
+Da riga di comando, anche su Linux:
+
+```bash
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate          # Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m openmqb --sim          :: simulatore
-python -m openmqb                :: interfaccia web
-python -m openmqb scan           :: centraline presenti
-python -m openmqb info 19        :: identificazione del gateway
-python -m openmqb dtc            :: codici guasto di tutte le centraline
-python -m openmqb sniff          :: traffico CAN nel terminale
+python -m openmqbevo --sim      # con il simulatore
+python -m openmqbevo            # con l'adattatore
 ```
 
-## Configurazione (`config.yaml`)
+## Uso
 
-| Voce | Valore |
+### 1. Diagnosi e codifiche (presa OBD)
+
+1. In `config.yaml`: `mode: diag`, `type: pcan` (oppure `slcan` con la porta COM)
+2. Collega l'adattatore alla presa OBD e **accendi il quadro** (motore spento)
+3. Scheda **Diagnosi → Cerca centraline**, poi apri una centralina:
+   - **Identificazione**: codice ricambio, software, numero di serie, file ODX, codifica
+   - **Codici guasto**: lettura e cancellazione, con conferma
+   - **Codifica**: *Leggi codifica*, cambia i bit, *Scrivi codifica*
+   - **DID / adattamenti**: lettura e scrittura di qualsiasi identificatore
+   - **Backup**: elenco dei backup e ripristino
+
+Per scrivere bisogna impostare `allow_write: true` in `config.yaml`.
+
+Comandi da terminale:
+
+```bat
+OpenMQBevo.exe scan        :: centraline presenti
+OpenMQBevo.exe info 19     :: identificazione del gateway
+OpenMQBevo.exe dtc         :: codici guasto di tutte le centraline
+OpenMQBevo.exe sniff       :: traffico CAN nel terminale
+```
+
+Da sorgente, usa `python -m openmqbevo` al posto di `OpenMQBevo.exe`.
+
+### 2. Dati live (bus interni)
+
+Dalla presa OBD si vede solo la diagnosi: il gateway non lascia passare il traffico interno dell'auto.
+
+1. Collegati a un bus dietro il gateway, con il cablaggio a Y
+2. In `config.yaml`: **`mode: listen`** e **`fd: true`** (serve un PCAN-USB FD)
+3. Scheda **Dati live**: clicca un messaggio per vederne i segnali, e 📈 per il grafico
+
+### 3. Reverse engineering
+
+1. Scheda **Reverse engineering**: registra **2 o più catture a riposo**, senza toccare niente
+2. Registra **2 o più catture** facendo **una sola azione**, ripetuta almeno 3 volte (per esempio il riscaldamento sedile)
+3. Seleziona le catture e premi **Confronta**: in alto i bit che cambiano solo con l'azione
+4. **Salva come segnale**: il segnale entra nel database e da quel momento compare nei dati live
+
+### 4. Database
+
+Scheda **Database**: cerca un segnale (per esempio "porta" o "velocità") ed esporta il DBC.
+
+## Configurazione
+
+Tutto è in `config.yaml`, accanto all'eseguibile:
+
+| Voce | Valori |
 |---|---|
-| `interface.type` | `pcan`, `slcan` o `virtual` |
-| `interface.channel` | `PCAN_USBBUS1` oppure la porta COM per slcan |
-| `interface.fd` | `false` per la presa OBD, `true` per ascoltare i bus CAN FD |
-| `mode` | `diag` (presa OBD, il programma trasmette) oppure `listen` (bus interni, solo ascolto) |
+| `interface.type` | `pcan`, `slcan`, `virtual` |
+| `interface.channel` | `PCAN_USBBUS1`, oppure la porta COM per slcan (es. `COM5`) |
+| `interface.fd` | `false` per la presa OBD, `true` per i bus interni CAN FD |
+| `mode` | `diag` (presa OBD) oppure `listen` (solo ascolto) |
 | `bus` | bus a cui sei collegato, per dare un nome ai messaggi (oggi `ext`) |
-| `diagnostics.allow_write` | `false` di default |
+| `diagnostics.allow_write` | `false` di default; `true` per scrivere codifiche e DID |
 
 ## Database
 
 ```
 db/mqb_evo/ecus.yml               centraline e ID CAN di diagnosi
-db/mqb_evo/dids.yml               identificatori UDS letti
+db/mqb_evo/dids.yml               identificatori UDS di identificazione
 db/mqb_evo/buses.yml              bus del veicolo
 db/mqb_evo/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnali
 ```
 
-I messaggi del bus `ext` vengono da [opendbc](https://github.com/commaai/opendbc) (comma.ai, licenza MIT,
-vedi `db/mqb_evo/licenses/`). Sono quelli osservati sulle MQB Evo dal connettore della telecamera di assistenza.
-I nomi dei segnali sono quelli VW, in tedesco; i principali hanno anche una descrizione in italiano.
-Tutto è segnato `verified: false` finché qualcuno non lo conferma su un'auto vera.
+- **Origine dei messaggi**: quelli del bus `ext` vengono da [opendbc](https://github.com/commaai/opendbc)
+  (comma.ai, licenza MIT), che li ha osservati sulle MQB Evo dal connettore della telecamera di assistenza
+- **Nomi**: i segnali hanno i nomi VW, in tedesco. I principali hanno una descrizione in italiano
+- **Verifica**: tutto è segnato `verified: false` finché qualcuno non lo conferma su un'auto vera.
+  Se lo fai tu, [segnalalo](https://github.com/Pirrotto/openmqbevo/issues/new?template=segnale.yml)
+- **Formato**: è ispirato a [PSA-RE](https://github.com/prototux/PSA-RE). Posizione come nei DBC: `start` e
+  `length` in bit, `byte_order: little_endian`. Il confronto usa la notazione `byte.bit` (byte da 1):
+  byte *b* e bit *k* corrispondono a `start = (b−1)×8 + k`
 
-Il formato è ispirato a [PSA-RE](https://github.com/prototux/PSA-RE): YAML leggibile, un file per messaggio.
-La posizione dei segnali segue i DBC: `start` e `length` in bit, `byte_order: little_endian` (Intel, il caso
-normale sulle VW). Il confronto delle catture usa la notazione `byte.bit` (byte da 1, bit da 0 a 7):
-byte *b* e bit *k* corrispondono a `start = (b−1)×8 + k`.
+## Bug e segnalazioni
 
-Per aggiornare dal DBC originale:
+**Bug, idee e verifiche dei segnali si segnalano solo qui su GitHub**, nella sezione
+**[Issues](https://github.com/Pirrotto/openmqbevo/issues/new/choose)**, usando i modelli proposti.
+Le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email) non verranno seguite.
 
-```bat
-python tools\import_dbc.py vw_mqbevo.dbc --bus ext --source "opendbc (vw_mqbevo.dbc, MIT)"
-```
+Allega sempre il file `logs/openmqbevo.log`, ma **togli il numero di telaio completo**.
 
-L'importazione non sovrascrive i messaggi verificati (`verified: true`) né quelli modificati a mano.
+## Contribuire
 
-## Segnalare un bug
+Le **pull request sono benvenute**: correzioni, segnali verificati, nuovi segnali, traduzioni, documentazione.
+Ogni modifica viene inserita solo dopo l'approvazione del manutentore.
+Leggi **[CONTRIBUTING.md](CONTRIBUTING.md)**: contiene anche l'accordo per i contributori, da accettare nella pull request.
 
-Allega il file `logs\openmqb.log`, che contiene tutte le richieste diagnostiche. Descrivi auto, anno, adattatore,
-cosa hai fatto e cosa è successo. Il modello è in [GUIDA_TESTER.md](GUIDA_TESTER.md).
+Le prossime funzioni previste sono nella **[roadmap](ROADMAP.md)**.
 
-## Test
+Per sviluppare:
 
-```bat
+```bash
 pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-## Licenze e marchi
+## Licenza
 
-Il database incluso deriva in parte da opendbc (MIT). VW, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi
-proprietari: OpenMQB è un progetto indipendente, non collegato né approvato dal gruppo Volkswagen.
+OpenMQBevo © 2026 Pirrotto, distribuito con licenza **[GNU GPL-3.0](LICENSE)**: puoi usarlo, studiarlo,
+modificarlo e ridistribuirlo. Le versioni modificate che distribuisci devono restare open source con la stessa
+licenza. Componenti e dati di terze parti sono elencati in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQBevo è un progetto
+indipendente, non collegato né approvato dal gruppo Volkswagen.

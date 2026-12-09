@@ -1,4 +1,4 @@
-# Guida per chi prova OpenMQB
+# Guida per chi prova OpenMQBevo
 
 Grazie per l'aiuto! Questa versione è stata provata **solo con il simulatore**: il tuo test sull'auto vera è il
 primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivono.
@@ -7,7 +7,7 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 - Usa una batteria carica, o meglio un mantenitore di carica. Quadro acceso, **motore spento**, auto ferma.
 - Lascia `allow_write: false` in `config.yaml` finché non arrivi alla prova 6.
-- Annota auto, anno, motore, adattatore e versione di OpenMQB (in alto nel file `logs\openmqb.log`).
+- Annota auto, anno, motore, adattatore e versione di OpenMQBevo (in alto nel file `logs\openmqbevo.log`).
 
 ## Prove
 
@@ -39,7 +39,7 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 - [ ] Imposta `allow_write: true`
 - [ ] Scegli una modifica che conosci bene e che sai ripristinare, per esempio una codifica che hai già cambiato con VCDS od OBDeleven
 - [ ] Prima, salva la codifica originale anche con il tuo programma abituale
-- [ ] Scrivi con OpenMQB, poi controlla che il backup sia comparso in *Diagnosi → Backup*
+- [ ] Scrivi con OpenMQBevo, poi controlla che il backup sia comparso in *Diagnosi → Backup*
 - [ ] Ripristina il backup e verifica con VCDS od OBDeleven che il valore sia tornato quello originale
 - [ ] Su una centralina protetta da SFD, il messaggio di rifiuto è chiaro?
 
@@ -49,16 +49,13 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 ## Come segnalare un problema
 
-Copia questo modello e allega `logs\openmqb.log`:
+Le segnalazioni si fanno **solo su GitHub**: <https://github.com/Pirrotto/openmqbevo/issues/new/choose>
 
-```
-Auto: (modello, anno, motore)
-Adattatore: (es. PCAN-USB FD) — collegato a: (presa OBD / gateway)
-Versione OpenMQB: (es. 0.2.0)
-Prova n.:
-Cosa ho fatto:
-Cosa mi aspettavo:
-Cosa è successo (messaggio di errore, screenshot):
-```
+- **Segnala un bug**: qualcosa non funziona o dà un risultato sbagliato
+- **Segnale verificato o sbagliato**: hai controllato un segnale del database sulla tua auto
+
+Compila il modulo e allega `logs\openmqbevo.log`. **Togli il numero di telaio completo** dal log e dagli screenshot.
+Le segnalazioni arrivate per altre strade (gruppi, messaggi privati) non verranno seguite: così tutti vedono
+cosa è già noto.
 
 Se un segnale del database risulta **giusto** sulla tua auto, segnalalo comunque: serve per segnarlo come verificato.
