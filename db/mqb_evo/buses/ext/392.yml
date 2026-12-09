@@ -1,0 +1,128 @@
+id: 0x392
+name: ESP_07
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  ESP_07_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_07_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_ACC_LDE:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Quattro_Antrieb:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Codierung_ADS:
+    start: 14
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_RTA_HL:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.048828125
+    offset: -6.20117
+    min: -6.20117
+    max: 6.152345625
+    units: '%'
+  ESP_RTA_HR:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.048828125
+    offset: -6.20117
+    min: -6.20117
+    max: 6.152345625
+    units: '%'
+  ESP_RTA_VR:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.048828125
+    offset: -6.20117
+    min: -6.20117
+    max: 6.152345625
+    units: '%'
+  OBD_Fehler_Radsensor_HL:
+    start: 40
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_Fehler_Radsensor_HR:
+    start: 44
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_Fehler_Radsensor_VL:
+    start: 48
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_Fehler_Radsensor_VR:
+    start: 52
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_Qualifizierung_Antriebsart:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Offroad_Modus:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_MKB_ausloesbar:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_MKB_Status:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_CM_Variante:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_OBD_Status:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool

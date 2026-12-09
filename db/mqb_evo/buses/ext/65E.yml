@@ -1,0 +1,73 @@
+id: 0x65E
+name: OBD_Tankgeber_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  OBD_TG_F_Status_1:
+    start: 0
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_TG_F_Status_2:
+    start: 4
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_TG_F_Status_3:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_TG_F_Status_4:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  OBD_TG_Sens_Rohwert_1:
+    start: 16
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    min: 0
+    max: 2047.5
+    units: Ω
+  OBD_TG_Sens_Rohwert_2:
+    start: 28
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    min: 0
+    max: 2047.5
+    units: Ω
+  OBD_TG_Sens_Rohwert_3:
+    start: 40
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    min: 0
+    max: 2047.5
+    units: Ω
+  OBD_TG_Sens_Rohwert_4:
+    start: 52
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    min: 0
+    max: 2047.5
+    units: Ω

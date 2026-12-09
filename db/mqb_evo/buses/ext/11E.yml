@@ -1,0 +1,30 @@
+id: 0x11E
+name: VehicleSpeed
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  VehicleSpeed_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  VehicleSpeed_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  Speed:
+    start: 52
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.125
+    min: 0
+    max: 1

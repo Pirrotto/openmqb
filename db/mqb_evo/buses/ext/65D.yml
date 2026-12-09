@@ -1,0 +1,68 @@
+id: 0x65D
+name: ESP_20
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  BR_Systemart:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Zaehnezahl:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_Charisma_FahrPr:
+    start: 24
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_Charisma_Status:
+    start: 28
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BR_QBit_Reifenumfang:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BR_Reifenumfang:
+    start: 52
+    length: 12
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 4095
+    units: mm

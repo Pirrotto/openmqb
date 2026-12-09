@@ -1,0 +1,140 @@
+id: 0x640
+name: Motor_07
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+label:
+  it: Temperature motore
+signals:
+  MO_QBit_Ansaugluft_Temp:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_QBit_Oel_Temp:
+    start: 1
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_QBit_Kuehlmittel_Temp:
+    start: 2
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Stellgliedtest_Soundaktuator:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Fehler_HV_Netz:
+    start: 4
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_aktives_Getriebeheizen:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Absperrventil_oeffnen:
+    start: 6
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Ansaugluft_Temp:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.75
+    offset: -48
+    min: -48
+    max: 141.75
+    units: °C
+    label:
+      it: Temperatura aria aspirata
+  MO_Oel_Temp:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    offset: -60
+    min: -60
+    max: 192
+    units: °C
+    label:
+      it: Temperatura olio
+  MO_Kuehlmittel_Temp:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.75
+    offset: -48
+    min: -48
+    max: 141.75
+    units: °C
+    label:
+      it: Temperatura liquido di raffreddamento
+  MO_Hoeheninfo:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.00781
+    min: 0
+    max: 1.98374
+  MO_Kennfeldk:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Versionsinfo:
+    start: 41
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  MO_Getriebe_kuehlen:
+    start: 47
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Mom_Traegheit_02:
+    start: 48
+    length: 5
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 0.31
+    units: kg·m²
+  MO_Heizungspumpenansteuerung:
+    start: 53
+    length: 4
+    byte_order: little_endian
+    type: uint
+    factor: 10
+    min: 0
+    max: 100
+    units: '%'
+  MO_SpannungsAnf:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Nachlaufzeit_Heizungspumpe:
+    start: 58
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 15
+    min: 0
+    max: 945
+    units: s

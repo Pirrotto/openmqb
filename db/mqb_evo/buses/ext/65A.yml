@@ -1,0 +1,145 @@
+id: 0x65A
+name: BCM_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  BCM_Bremsbelag_Sensor:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Bremsfluessigkeit_Sensor:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Licht_Warn:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Waschwasser_Sensor:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Kuehlmittel_Sensor:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Kl_15_HW_erkannt:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Eis_Offroad_Taste:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZZH_Endlage_oben:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZZH_Endlage_unten:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZZH_Endlage_unplausibel:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM2_EZS_gedrueckt:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM2_SST_gedrueckt:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Hybrid_StartStopp_Taste:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Warnblink_Taster:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Valet_Parking_Taster:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Remotestart_Betrieb:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_HSK_Taster:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Heckrollo_Taster:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Rueckfahrlicht_Schalter:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Interruttore retromarcia
+  BCM1_MH_Schalter:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_MH_WIV_Schalter:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Eco_Charisma_Taste:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Thermomanagement:
+    start: 34
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BCM_Thermomanagement_Fehler:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Thermomanagement_gueltig:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Lichtwarn_Texte:
+    start: 38
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

@@ -1,0 +1,26 @@
+id: 0x17F00077
+name: KN_Getriebe_01
+extended: true
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  Getriebe_KompSchutz:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Getriebe_Nachlauftyp:
+    start: 4
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  GE_KD_Fehler:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

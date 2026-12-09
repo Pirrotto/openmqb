@@ -1,0 +1,46 @@
+id: 0x139
+name: ESP_NEW_3
+extended: false
+length: 32
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  XCHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  BRAKE_PRESSED_1:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BRAKE_PRESSED_2:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BRAKE_PRESSED_3:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BRAKE_PRESSURE:
+    start: 76
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1023

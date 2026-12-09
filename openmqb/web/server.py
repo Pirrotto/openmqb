@@ -1,0 +1,307 @@
+"""API web e interfaccia unica (http://127.0.0.1:8000)."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from udsoncan.exceptions import NegativeResponseException, TimeoutException
+
+from ..app import App
+from ..database import Signal, text
+from ..dbc import write_dbc
+from ..diag import WriteDisabled, WriteError, explain_nrc
+from ..sniffer import compare_captures, read_capture
+
+STATIC = Path(__file__).parent / "static"
+CONFIRM_WORD = "SCRIVI"
+NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
+
+
+class RecordStart(BaseModel):
+    name: str = "cattura"
+
+
+class Compare(BaseModel):
+    baselines: list[str] = Field(default_factory=list)
+    actions: list[str] = Field(default_factory=list)
+    baseline: str | None = None  # compatibilità: una sola cattura
+    action: str | None = None
+
+
+class Confirm(BaseModel):
+    confirm: bool = False
+
+
+class WriteBody(BaseModel):
+    value: str              # esadecimale, spazi ammessi
+    confirm: str = ""       # deve essere "SCRIVI"
+    note: str = ""
+
+
+class RestoreBody(BaseModel):
+    file: str
+    confirm: str = ""
+
+
+class SignalBody(BaseModel):
+    id: int
+    extended: bool = False
+    frame_length: int = 8
+    frame_name: str | None = None
+    name: str
+    start: int
+    length: int
+    byte_order: str = "little_endian"
+    type: str = "uint"
+    factor: float = 1
+    offset: float = 0
+    units: str = ""
+    label_it: str = ""
+    comment_it: str = ""
+
+
+def create_app(core: App) -> FastAPI:
+    api = FastAPI(title="OpenMQB")
+    db = core.db
+
+    def need_diag():
+        if core.diag is None:
+            raise HTTPException(409, "modalità solo ascolto: la diagnosi è disattivata (vedi 'mode' in config.yaml)")
+        return core.diag
+
+    def ecu_or_404(address: str):
+        try:
+            return db.ecu(address)
+        except KeyError as e:
+            raise HTTPException(404, str(e)) from e
+
+    def run_diag(fn, *args):
+        try:
+            return fn(*args)
+        except WriteDisabled as e:
+            raise HTTPException(403, str(e)) from e
+        except WriteError as e:
+            raise HTTPException(409, str(e)) from e
+        except TimeoutException as e:
+            raise HTTPException(504, "la centralina non risponde") from e
+        except NegativeResponseException as e:
+            raise HTTPException(502, f"risposta negativa: {explain_nrc(e)}") from e
+
+    def capture_path(name: str) -> Path:
+        path = (core.captures_dir / name).resolve()
+        if path.parent != core.captures_dir.resolve() or not path.exists():
+            raise HTTPException(404, f"cattura non trovata: {name}")
+        return path
+
+    def parse_hex(value: str) -> bytes:
+        try:
+            return bytes.fromhex(value.replace(" ", "").replace(":", ""))
+        except ValueError as e:
+            raise HTTPException(400, "valore esadecimale non valido") from e
+
+    def check_confirm(word: str):
+        if word.strip().upper() != CONFIRM_WORD:
+            raise HTTPException(400, f"per scrivere serve la conferma: digita {CONFIRM_WORD}")
+
+    @api.get("/")
+    def index():
+        return FileResponse(STATIC / "index.html")
+
+    @api.get("/api/status")
+    def status():
+        return {
+            "mode": "listen" if core.listen_only else "diag",
+            "simulator": core.simulate,
+            "sim_controls": list(core.sim.state) if core.sim else [],
+            "interface": core.bus.channel_info,
+            "architecture": db.architecture,
+            "ecus": len(db.ecus),
+            "bus": core.bus_name,
+            "bus_label": text(db.buses.get(core.bus_name, {}).get("label")),
+            "frames_in_db": len(db.frames.get(core.bus_name, {})),
+            "write_enabled": bool(core.writer and core.writer.enabled),
+        }
+
+    # --- dati live ---
+    @api.get("/api/frames")
+    def frames():
+        snap = core.sniffer.snapshot()
+        for f in snap["frames"]:
+            known = db.frame(core.bus_name, f["id"], f["extended"])
+            f["name"] = known.name if known else None
+            f["label"] = text(known.label) if known else ""
+        return snap
+
+    @api.get("/api/frames/{id_hex}/decode")
+    def decode(id_hex: str, ext: bool = False):
+        fid = int(id_hex, 16)
+        frame = db.frame(core.bus_name, fid, ext)
+        stats = core.sniffer.frames.get((fid, ext))
+        if stats is None:
+            raise HTTPException(404, "frame non ricevuto")
+        data = stats.data
+        return {
+            "id_hex": id_hex.upper(), "name": frame.name if frame else None, "label": text(frame.label) if frame else "",
+            "source": frame.source if frame else "", "verified": frame.verified if frame else False,
+            "data": data.hex(" ").upper(), "signals": frame.decode(data) if frame else [],
+        }
+
+    @api.get("/api/series")
+    def series(id_hex: str, ext: bool = False, signal: str | None = None, start: int | None = None,
+               length: int | None = None, seconds: float = 30):
+        fid = int(id_hex, 16)
+        points = core.sniffer.series(fid, ext, seconds)
+        if signal:
+            frame = db.frame(core.bus_name, fid, ext)
+            sig = next((s for s in frame.signals if s.name == signal), None) if frame else None
+            if sig is None:
+                raise HTTPException(404, f"segnale {signal} non trovato")
+        elif start is not None and length:
+            sig = Signal(name="raw", start=start, length=length)
+        else:
+            raise HTTPException(400, "indica 'signal' oppure 'start' e 'length'")
+        out = []
+        for t, data in points[-1500:]:
+            raw = sig.decode_raw(data)
+            if raw is not None:
+                out.append([round(t, 3), sig.physical(raw)])
+        return {"name": sig.name, "label": text(sig.label), "units": sig.units, "points": out}
+
+    @api.post("/api/frames/reset-changes")
+    def reset_changes():
+        core.sniffer.reset_changes()
+        return {"ok": True}
+
+    @api.post("/api/frames/clear")
+    def clear_frames():
+        core.sniffer.clear()
+        return {"ok": True}
+
+    # --- database ---
+    @api.get("/api/signals/search")
+    def search(q: str):
+        if len(q.strip()) < 2:
+            return []
+        return db.search(q.strip(), bus=core.bus_name)
+
+    @api.post("/api/signals")
+    def save_signal(body: SignalBody):
+        if not NAME_RE.match(body.name):
+            raise HTTPException(400, "nome non valido: lettere, numeri e _ (es. SEAT_HEATING_DRIVER)")
+        if body.frame_name and not NAME_RE.match(body.frame_name):
+            raise HTTPException(400, "nome del frame non valido")
+        if not (1 <= body.length <= 64) or body.start < 0 or body.start + body.length > body.frame_length * 8:
+            raise HTTPException(400, "posizione o lunghezza fuori dal frame")
+        sig = Signal(
+            name=body.name, start=body.start, length=body.length, byte_order=body.byte_order,
+            type="bool" if body.length == 1 else body.type, factor=body.factor, offset=body.offset,
+            units=body.units, label={"it": body.label_it} if body.label_it else None,
+            comment={"it": body.comment_it} if body.comment_it else None,
+        )
+        frame = db.save_signal(core.bus_name, body.id, body.extended, body.frame_length, sig, body.frame_name)
+        return {"ok": True, "frame": frame.name, "file": str(frame.path.relative_to(db.path))}
+
+    @api.get("/api/export/dbc")
+    def export_dbc():
+        frames = sorted(db.frames.get(core.bus_name, {}).values(), key=lambda f: (f.extended, f.id))
+        core.exports_dir.mkdir(parents=True, exist_ok=True)
+        path = core.exports_dir / f"openmqb_{core.bus_name}.dbc"
+        path.write_text(write_dbc([f.as_dbc_dict() for f in frames], core.bus_name), encoding="utf-8")
+        return FileResponse(path, filename=path.name, media_type="text/plain")
+
+    # --- registrazione e confronto ---
+    @api.post("/api/record/start")
+    def record_start(body: RecordStart):
+        core.sniffer.start_recording(body.name)
+        return {"ok": True}
+
+    @api.post("/api/record/stop")
+    def record_stop():
+        path = core.sniffer.stop_recording(core.captures_dir)
+        if path is None:
+            raise HTTPException(409, "nessuna registrazione in corso")
+        return {"file": path.name}
+
+    @api.get("/api/captures")
+    def captures():
+        return [{"file": p.name, "size": p.stat().st_size} for p in core.capture_files()]
+
+    @api.post("/api/compare")
+    def compare(body: Compare):
+        bases = body.baselines + ([body.baseline] if body.baseline else [])
+        acts = body.actions + ([body.action] if body.action else [])
+        if not bases or not acts:
+            raise HTTPException(400, "scegli almeno una cattura a riposo e una con l'azione")
+        if set(bases) & set(acts):
+            raise HTTPException(400, "la stessa cattura non può essere sia 'a riposo' sia 'azione'")
+        base = [read_capture(capture_path(b)) for b in bases]
+        action = [read_capture(capture_path(a)) for a in acts]
+        return {"baselines": len(base), "actions": len(action),
+                "candidates": compare_captures(base, action, db=db, bus=core.bus_name)}
+
+    # --- diagnosi ---
+    @api.get("/api/ecus")
+    def ecus():
+        return [{"address": e.address, "name": e.label(), "request": f"{e.request:03X}",
+                 "response": f"{e.response:03X}", "verified": e.verified} for e in db.ecus]
+
+    @api.get("/api/ecus/scan")
+    def scan():
+        return need_diag().scan()
+
+    @api.get("/api/ecus/{address}/info")
+    def info(address: str):
+        return run_diag(need_diag().read_dids, ecu_or_404(address))
+
+    @api.get("/api/ecus/{address}/dtcs")
+    def dtcs(address: str):
+        return run_diag(need_diag().read_dtcs, ecu_or_404(address))
+
+    @api.post("/api/ecus/{address}/dtcs/clear")
+    def clear_dtcs(address: str, body: Confirm):
+        if not body.confirm:
+            raise HTTPException(400, "serve la conferma esplicita (confirm: true)")
+        run_diag(need_diag().clear_dtcs, ecu_or_404(address))
+        return {"ok": True}
+
+    @api.get("/api/ecus/{address}/did/{did}")
+    def read_did(address: str, did: str):
+        num = int(did, 16)
+        raw = run_diag(need_diag().read_did, ecu_or_404(address), num)
+        meta = db.did(num)
+        return {"did": f"{num:04X}", "raw": raw.hex(" ").upper(), "length": len(raw),
+                "value": meta.decode(raw) if meta else raw.hex(" ").upper(),
+                "label": meta.label.get("it", meta.name) if meta else ""}
+
+    @api.post("/api/ecus/{address}/did/{did}/write")
+    def write_did(address: str, did: str, body: WriteBody):
+        check_confirm(body.confirm)
+        need_diag()
+        return run_diag(core.writer.write, ecu_or_404(address), int(did, 16), parse_hex(body.value), body.note)
+
+    @api.get("/api/backups")
+    def backups(address: str | None = None):
+        return core.writer.list_backups(address) if core.writer else []
+
+    @api.post("/api/ecus/{address}/restore")
+    def restore(address: str, body: RestoreBody):
+        check_confirm(body.confirm)
+        need_diag()
+        return run_diag(core.writer.restore, ecu_or_404(address), body.file)
+
+    # --- simulatore ---
+    @api.post("/api/sim")
+    def sim(body: dict):
+        if core.sim is None:
+            raise HTTPException(409, "simulatore non attivo")
+        for k, v in body.items():
+            if k in core.sim.state:
+                core.sim.state[k] = bool(v)
+        return core.sim.state
+
+    api.mount("/static", StaticFiles(directory=STATIC), name="static")
+    return api

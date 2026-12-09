@@ -1,0 +1,99 @@
+id: 0x116
+name: ESP_10
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  ESP_10_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_10_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_QBit_Wegimpuls_VL:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_Wegimpuls_VR:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_Wegimpuls_HL:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_Wegimpuls_HR:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Wegimpuls_VL:
+    start: 16
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1000
+  ESP_Wegimpuls_VR:
+    start: 26
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1000
+  ESP_Wegimpuls_HL:
+    start: 36
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1000
+  ESP_Wegimpuls_HR:
+    start: 46
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1000
+  ESP_VL_Fahrtrichtung:
+    start: 56
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_VR_Fahrtrichtung:
+    start: 58
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_HL_Fahrtrichtung:
+    start: 60
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_HR_Fahrtrichtung:
+    start: 62
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

@@ -1,0 +1,70 @@
+id: 0x394
+name: WBA_03
+extended: false
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  WBA_03_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  WBA_03_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WBA_Fahrstufe_02:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WBA_ZielFahrstufe:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WBA_GE_Warnung_02:
+    start: 20
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WBA_eing_Gang_02:
+    start: 24
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WBA_GE_Texte:
+    start: 28
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  WBA_Segeln_aktiv:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WBA_Schaltschema:
+    start: 32
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31

@@ -1,7 +1,7 @@
 """Crea l'eseguibile con PyInstaller: python build_exe.py
 
-Va eseguito sul sistema di destinazione (su Windows per ottenere OctaviaLab.exe).
-Risultato in dist/OctaviaLab/: l'eseguibile, config.yaml, db/ e i collegamenti.
+Va eseguito sul sistema di destinazione (su Windows per ottenere OpenMQB.exe).
+Risultato in dist/OpenMQB/: l'eseguibile, config.yaml, db/ e i collegamenti.
 """
 import os
 import shutil
@@ -11,14 +11,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-OUT = DIST / "OctaviaLab"
+OUT = DIST / "OpenMQB"
 sep = os.pathsep  # ';' su Windows, ':' su Linux
 
 subprocess.run([
     sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile",
-    "--name", "OctaviaLab",
+    "--name", "OpenMQB",
     "--distpath", str(ROOT / "build" / "exe"), "--workpath", str(ROOT / "build"), "--specpath", str(ROOT / "build"),
-    "--add-data", f"{ROOT / 'octavialab/web/static'}{sep}octavialab/web/static",
+    "--add-data", f"{ROOT / 'openmqb/web/static'}{sep}openmqb/web/static",
     "--add-data", f"{ROOT / 'db'}{sep}db",
     "--hidden-import", "can.interfaces.pcan",
     "--hidden-import", "can.interfaces.slcan",
@@ -30,11 +30,14 @@ subprocess.run([
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-exe = "OctaviaLab.exe" if os.name == "nt" else "OctaviaLab"
+exe = "OpenMQB.exe" if os.name == "nt" else "OpenMQB"
 shutil.move(str(ROOT / "build" / "exe" / exe), OUT / exe)
 shutil.copy(ROOT / "config.yaml", OUT)
 shutil.copytree(ROOT / "db", OUT / "db")
-(OUT / "captures").mkdir()
+for d in ("captures", "backups", "logs"):
+    (OUT / d).mkdir()
+shutil.copy(ROOT / "README.md", OUT)
+shutil.copy(ROOT / "GUIDA_TESTER.md", OUT)
 if os.name == "nt":
-    (OUT / "Octavia Lab - simulatore.bat").write_text('@echo off\r\n"%~dp0OctaviaLab.exe" --sim\r\n')
+    (OUT / "OpenMQB - simulatore.bat").write_text('@echo off\r\n"%~dp0OpenMQB.exe" --sim\r\n')
 print(f"\nFatto: {OUT}")

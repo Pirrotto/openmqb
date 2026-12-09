@@ -1,0 +1,86 @@
+id: 0x520
+name: Airbag_02
+extended: false
+length: 8
+sender: Airbag_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  AB_Belegung_VB:
+    start: 26
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_FA:
+    start: 40
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_BF:
+    start: 42
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_Reihe2_FA:
+    start: 44
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_Reihe2_MI:
+    start: 46
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_Reihe2_BF:
+    start: 48
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_Reihe3_FA:
+    start: 50
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_Reihe3_MI:
+    start: 52
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtschloss_Reihe3_BF:
+    start: 54
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Sitzpos_Sens_FA:
+    start: 56
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Sitzpos_Sens_BF:
+    start: 58
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

@@ -1,0 +1,8 @@
+id: 0x369
+name: CAMERA_NEW_4
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals: {}

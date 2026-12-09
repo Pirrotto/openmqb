@@ -1,0 +1,34 @@
+id: 0x102
+name: ESP_NEW_2
+extended: false
+length: 48
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  LATERAL_ACCEL:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  LONGITUDINAL_ACCEL:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: sint
+    min: 0
+    max: 255
+  YAW_RATE:
+    start: 40
+    length: 14
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 16383
+  YAW_RATE_SIGN:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool

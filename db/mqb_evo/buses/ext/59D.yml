@@ -1,0 +1,30 @@
+id: 0x59D
+name: Remotestart_FFB
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  RSF_Tastencode_1:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  RSF_Tastencode_2:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  RSF_Tastencode_Maske:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255

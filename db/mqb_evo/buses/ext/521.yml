@@ -1,0 +1,126 @@
+id: 0x521
+name: STH_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  STH_Funk_ein:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Funk_aus:
+    start: 1
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Zusatzheizung:
+    start: 2
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_LED:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Pumpe_ein:
+    start: 4
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Geblaese:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_EKP_Anst:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Start_folgt:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Ventiloeffnungszeit:
+    start: 8
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+    units: min
+  STH_Ventil_Status:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Waermeeintrag:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  STH_KVS:
+    start: 24
+    length: 13
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 8191
+    units: ml
+  STH_Fehlerstatus:
+    start: 37
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  STH_Heizleistung:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  STH_Wassertemp:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.75
+    offset: -40
+    min: -40
+    max: 142.25
+    units: °C
+  STH_Motorvorwaermung:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_Servicemode:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_war_aktiv:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_KVS_Ueberlauf:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STH_KD_Fehler:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

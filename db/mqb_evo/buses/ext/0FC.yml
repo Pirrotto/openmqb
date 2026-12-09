@@ -1,0 +1,56 @@
+id: 0x0FC
+name: ESP_NEW_1
+extended: false
+length: 48
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  XCHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  WHEEL_SPEED_RL:
+    start: 64
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 65535
+  WHEEL_SPEED_RR:
+    start: 80
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 65535
+  WHEEL_SPEED_FL:
+    start: 96
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 65535
+  WHEEL_SPEED_FR:
+    start: 112
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 65535

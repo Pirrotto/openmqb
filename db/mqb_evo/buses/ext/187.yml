@@ -1,0 +1,53 @@
+id: 0x187
+name: EV_Gearshift
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  RegenBrakingMode:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: default
+      1: B1
+      2: B2
+      3: B3
+  GearPosition:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    comment:
+      en: Traditional PRND plus B-mode aggressive regen, B-mode mapped to Drive
+    values:
+      2: P
+      3: R
+      4: N
+      5: D
+      6: D

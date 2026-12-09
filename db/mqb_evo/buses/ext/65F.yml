@@ -1,0 +1,66 @@
+id: 0x65F
+name: Motor_16
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  TSK_QBit_Steigung:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_QBit_Fahrzeugmasse:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_SpannungsAnf_02:
+    start: 14
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_DPF_reg:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Heizstrom_EKAT:
+    start: 17
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 126
+    units: A
+  MO_Heizstrom_SCR:
+    start: 24
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 62
+    units: A
+  TSK_Fahrzeugmasse_02:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 32
+    min: 0
+    max: 8128
+    units: kg
+  TSK_Steigung:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.8
+    offset: -101.6
+    min: -101.6
+    max: 101.6
+    units: '%'

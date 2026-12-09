@@ -1,0 +1,59 @@
+id: 0x642
+name: WIV_01
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  WIV_Verschleissindex:
+    start: 0
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 2.0e-08
+    min: 0
+    max: 0.00131068
+  WIV_Russindex:
+    start: 16
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 2.0e-08
+    min: 0
+    max: 0.00131068
+  WIV_t_min:
+    start: 32
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+    units: mesi
+  WIV_t_max:
+    start: 40
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+    units: mesi
+  WIV_W_min:
+    start: 48
+    length: 7
+    byte_order: little_endian
+    type: uint
+    factor: 1000
+    min: 0
+    max: 127000
+    units: km
+  WIV_W_max:
+    start: 56
+    length: 7
+    byte_order: little_endian
+    type: uint
+    factor: 1000
+    min: 0
+    max: 127000
+    units: km

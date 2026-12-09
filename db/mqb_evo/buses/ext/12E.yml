@@ -1,0 +1,118 @@
+id: 0x12E
+name: ACC_07
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ACC_Anhalteweg:
+    start: 12
+    length: 11
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 20.45
+    units: m
+    values:
+      2046: Neutralwert
+      2047: Fehler
+  ACC_Anhalten:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kein_Anhalten_gewuenscht
+      1: Anhalten_gewuenscht
+  ACC_Boost_Anf:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ACC_Freilauf_Anf:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine Freilauf-Anforderung
+      1: Freilauf-Anforderung
+  ACC_Freilauf_Info:
+    start: 26
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Freilauf_freigegeben
+      1: kein_Uebergang_in_Freilauf_zulaessig
+      2: Freilauf_nicht_freigegeben
+      3: Freilauf_Anforderung
+  ACC_Anforderung_HMS:
+    start: 28
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anforderung
+      1: halten
+      2: parken
+      3: halten_Standby
+      4: anfahren
+      5: Loesen_ueber_Rampe
+  ACC_Anfahren:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Anforderung_Anfahren
+      1: Anforderung_Anfahren
+  ACC_Folgebeschl:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.03
+    offset: -4.6
+    min: -4.6
+    max: 2.99
+    units: m/s²
+    values:
+      254: Neutralwert
+  ACC_Sollbeschleunigung_02:
+    start: 53
+    length: 11
+    byte_order: little_endian
+    type: uint
+    factor: 0.005
+    offset: -7.22
+    min: -7.22
+    max: 3.005
+    units: m/s²
+    values:
+      2046: Neutralwert
+      2047: Fehler

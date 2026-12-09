@@ -1,0 +1,110 @@
+id: 0x12B
+name: GRA_ACC_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  GRA_Hauptschalter:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Abbrechen:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Typ_Hauptschalter:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Limiter:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Tip_Setzen:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Tip_Hoch:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Tip_Runter:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Tip_Wiederaufnahme:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Verstellung_Zeitluecke:
+    start: 20
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GRA_Codierung:
+    start: 22
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GRA_Fehler:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_Typ468:
+    start: 25
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GRA_Tip_Stufe_2:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GRA_ButtonTypeInfo:
+    start: 28
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1
+  MAYBE_TRAVEL_ASSIST:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool

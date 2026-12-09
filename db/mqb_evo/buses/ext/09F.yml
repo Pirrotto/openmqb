@@ -1,0 +1,101 @@
+id: 0x09F
+name: LH_EPS_03
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  EPS_DSR_Status:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  EPS_Berechneter_LW:
+    start: 16
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.15
+    min: 0
+    max: 613.95
+    units: °
+    comment:
+      en: Raw steering angle, degrees
+  EPS_BLW_QBit:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPS_VZ_BLW:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      en: Raw steering angle, direction
+  EPS_HCA_Status:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    comment:
+      en: Status of Heading Control Assist feature
+    values:
+      0: disabled
+      1: initializing
+      2: fault
+      3: ready
+      4: rejected
+      5: active
+  EPS_Lenkmoment:
+    start: 40
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 8
+    units: cNm
+    comment:
+      en: Steering input by driver, torque
+  EPS_Lenkmoment_QBit:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPS_VZ_Lenkmoment:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      en: Steering input by driver, direction
+  EPS_Lenkungstyp:
+    start: 60
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

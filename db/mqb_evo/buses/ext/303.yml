@@ -1,0 +1,41 @@
+id: 0x303
+name: HCA_NEW
+extended: false
+length: 24
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  ENABLED_1:
+    start: 13
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  SET_ME_0X54:
+    start: 16
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 127
+    comment:
+      en: Varies but not sure how, may indicate path or curvature
+  ASSIST_TORQUE:
+    start: 24
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1023
+  ASSIST_DIRECTION:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ENABLED_2:
+    start: 66
+    length: 1
+    byte_order: little_endian
+    type: bool

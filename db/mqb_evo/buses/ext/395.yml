@@ -1,0 +1,8 @@
+id: 0x395
+name: LWR_AFS_01
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals: {}

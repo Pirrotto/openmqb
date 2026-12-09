@@ -1,0 +1,64 @@
+# Guida per chi prova OpenMQB
+
+Grazie per l'aiuto! Questa versione è stata provata **solo con il simulatore**: il tuo test sull'auto vera è il
+primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivono.
+
+## Prima di iniziare
+
+- Usa una batteria carica, o meglio un mantenitore di carica. Quadro acceso, **motore spento**, auto ferma.
+- Lascia `allow_write: false` in `config.yaml` finché non arrivi alla prova 6.
+- Annota auto, anno, motore, adattatore e versione di OpenMQB (in alto nel file `logs\openmqb.log`).
+
+## Prove
+
+### 0. Simulatore (a casa, senza auto)
+- [ ] `Avvia simulatore.bat` apre il browser e funzionano tutte e quattro le schede
+
+### 1. Collegamento (presa OBD, `mode: diag`)
+- [ ] Il programma si avvia senza errori con l'adattatore collegato
+
+### 2. Ricerca centraline
+- [ ] *Cerca centraline*: annota quali rispondono
+- [ ] Confronta con VCDS od OBDeleven, se li hai: mancano centraline? ce ne sono di troppo?
+- [ ] Se una centralina usa ID CAN diversi da quelli indicati, segnalalo
+
+### 3. Identificazione
+- [ ] Apri ogni centralina che risponde: codice ricambio, software e codifica sono uguali a quelli di VCDS od OBDeleven?
+
+### 4. Codici guasto
+- [ ] I codici letti coincidono con VCDS od OBDeleven?
+- [ ] (facoltativo) Cancellazione di un codice che sai essere innocuo
+
+### 5. Dati live (solo se hai un cablaggio al gateway e un PCAN-USB FD)
+- [ ] `mode: listen` e `fd: true` in `config.yaml`
+- [ ] I messaggi compaiono? Quanti ID diversi?
+- [ ] I nomi hanno senso? Per esempio, la velocità, i giri e l'angolo del volante mostrano valori realistici?
+- [ ] Se vedi un valore assurdo, annota messaggio, segnale e valore
+
+### 6. Scrittura (solo se te la senti: è la parte più delicata)
+- [ ] Imposta `allow_write: true`
+- [ ] Scegli una modifica che conosci bene e che sai ripristinare, per esempio una codifica che hai già cambiato con VCDS od OBDeleven
+- [ ] Prima, salva la codifica originale anche con il tuo programma abituale
+- [ ] Scrivi con OpenMQB, poi controlla che il backup sia comparso in *Diagnosi → Backup*
+- [ ] Ripristina il backup e verifica con VCDS od OBDeleven che il valore sia tornato quello originale
+- [ ] Su una centralina protetta da SFD, il messaggio di rifiuto è chiaro?
+
+### 7. Reverse engineering (dati live)
+- [ ] Registra 2 catture a riposo e 2 premendo più volte un pulsante (per esempio il riscaldamento sedile)
+- [ ] Il confronto trova il bit giusto?
+
+## Come segnalare un problema
+
+Copia questo modello e allega `logs\openmqb.log`:
+
+```
+Auto: (modello, anno, motore)
+Adattatore: (es. PCAN-USB FD) — collegato a: (presa OBD / gateway)
+Versione OpenMQB: (es. 0.2.0)
+Prova n.:
+Cosa ho fatto:
+Cosa mi aspettavo:
+Cosa è successo (messaggio di errore, screenshot):
+```
+
+Se un segnale del database risulta **giusto** sulla tua auto, segnalalo comunque: serve per segnarlo come verificato.

@@ -1,0 +1,39 @@
+id: 0x10B
+name: MOTOR_NEW_1
+extended: false
+length: 32
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  XCHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ACCEL_PEDAL:
+    start: 12
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.4
+    min: 0
+    max: 255
+  TSK_STATUS:
+    start: 88
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7

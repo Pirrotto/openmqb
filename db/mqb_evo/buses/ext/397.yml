@@ -1,0 +1,139 @@
+id: 0x397
+name: LDW_02
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  LDW_Gong:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  LDW_SW_Warnung_links:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_SW_Warnung_rechts:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_Texte:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  LDW_Seite_DLCTLC:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_Lernmodus:
+    start: 21
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  LDW_Anlaufsp_VLR:
+    start: 24
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  LDW_Vib_Amp_VLR:
+    start: 28
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  LDW_Anlaufzeit_VLR:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  LDW_Lernmodus_rechts:
+    start: 36
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  LDW_Lernmodus_links:
+    start: 38
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  LDW_DLC:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    offset: -1.25
+    min: -1.25
+    max: 1.25
+    units: m
+    comment:
+      en: Probable DLC (distance to line crossing)
+  LDW_TLC:
+    start: 48
+    length: 5
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 3
+    units: s
+    comment:
+      en: Probable TLC (time to line crossing)
+  LDW_Warnung_links:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_Warnung_rechts:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_Codierinfo_fuer_VLR:
+    start: 58
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  LDW_Frontscheibenheizung_aktiv:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_Status_LED_gelb:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_Status_LED_gruen:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LDW_KD_Fehler:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

@@ -1,0 +1,14 @@
+# Bus del veicolo. I frame di ogni bus sono in buses/<nome>/<ID>.yml
+buses:
+  ext:
+    label:
+      it: 'Bus dei sistemi di assistenza (lato telecamera anteriore)'
+      en: 'Driver assistance bus (front camera side)'
+    comment:
+      it: >-
+        I messaggi vengono da opendbc (comma.ai), che li ha osservati sulle MQB Evo dal connettore della telecamera
+        di assistenza. Sulla tua auto alcuni potrebbero trovarsi su un bus diverso, o mancare: vanno verificati.
+    fd: true          # ci sono frame da 16, 32, 48 e 64 byte
+    bitrate: 500000
+    data_bitrate: null  # da misurare sull'auto
+    source: 'opendbc (vw_mqbevo.dbc, MIT)'

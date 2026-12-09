@@ -1,0 +1,80 @@
+id: 0x659
+name: Klimakomp_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  EKL_KD_Fehler:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EKL_Comp_SCI_com_stat:
+    start: 16
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EKL_Comp_output_stat:
+    start: 18
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EKL_Comp_main_stat:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EKL_Comp_ovld_stat:
+    start: 21
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  EKL_Comp_Inv_stat:
+    start: 24
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EKL_Comp_photo_temp_stat:
+    start: 30
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EKL_Comp_photo_temp:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 254
+    units: °C
+  EKL_Comp_current:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 25.4
+    units: A
+  EKL_Comp_rev_stat:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 50
+    min: 0
+    max: 8600
+    units: 1/min

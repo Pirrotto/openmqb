@@ -1,0 +1,120 @@
+id: 0x1B000010
+name: NMH_Gateway
+extended: true
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  NM_Gateway_SNI:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_Gateway_NM_State:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  NM_Gateway_Car_Wakeup:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_Wakeup:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_Gateway_NM_aktiv_KL15:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_NM_aktiv_Diagnose:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_NM_aktiv_Tmin:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_ACAN_Aktivitaet:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_FCAN_Aktivitaet:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_KCAN_Aktivitaet:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_ICAN_Aktivitaet:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_DiagCAN_Aktivitaet:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_ECAN_Aktivitaet:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_Energie_LIN_Aktivi000:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_Bedien_LIN_Aktivitaet:
+    start: 42
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_EM_Aktivitaet:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_NL_EM:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_NL_Shutdown:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_NL_Spg_Messung:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_NL_Wakeup_Monitor:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Gateway_UDS_CC:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

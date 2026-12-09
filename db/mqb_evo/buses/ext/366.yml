@@ -1,0 +1,83 @@
+id: 0x366
+name: Blinkmodi_02
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+label:
+  it: Frecce e luci d'emergenza
+signals:
+  Hazard_Switch:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Luci d'emergenza attive
+    comment:
+      en: Four-way flashers active
+  Comfort_Signal_Left:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freccia comfort sinistra
+    comment:
+      en: Comfort turn signal active, left
+  Comfort_Signal_Right:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freccia comfort destra
+    comment:
+      en: Comfort turn signal active, right
+  Left_Turn_Exterior_Bulb_1:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freccia sinistra (anteriore?)
+    comment:
+      en: Probably front
+  Right_Turn_Exterior_Bulb_1:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freccia destra (anteriore?)
+    comment:
+      en: Probably front
+  Left_Turn_Exterior_Bulb_2:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freccia sinistra (posteriore?)
+    comment:
+      en: Probably rear
+  Right_Turn_Exterior_Bulb_2:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freccia destra (posteriore?)
+    comment:
+      en: Probably rear
+  Fast_Send_Rate_Active:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      en: CAN message send rate
+    values:
+      0: 1 Hz
+      1: 50 Hz

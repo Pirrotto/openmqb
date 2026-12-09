@@ -1,0 +1,8 @@
+id: 0x1A555592
+name: CAMERA_NEW_15
+extended: true
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals: {}

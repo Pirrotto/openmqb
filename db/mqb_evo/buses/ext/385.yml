@@ -1,0 +1,119 @@
+id: 0x385
+name: Charisma_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHA_Ziel_FahrPr_ALR:
+    start: 0
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_ESP:
+    start: 4
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_FL:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Fahrer_Umschaltung:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  CHA_Ziel_FahrPr_MO:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_GE:
+    start: 20
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_ST:
+    start: 24
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_SCU:
+    start: 28
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_DR:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_QS:
+    start: 36
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_AFS:
+    start: 40
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_RGS:
+    start: 44
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_EPS:
+    start: 48
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_ACC:
+    start: 52
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_SAK:
+    start: 56
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  CHA_Ziel_FahrPr_MStSt:
+    start: 60
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

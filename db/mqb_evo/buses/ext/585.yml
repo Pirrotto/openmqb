@@ -1,0 +1,128 @@
+id: 0x585
+name: Systeminfo_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  SI_Sammel_SG_Fehler:
+    start: 0
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 60
+  SI_Rollenmode:
+    start: 6
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  SI_QRS_Mode:
+    start: 8
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_T_Mode:
+    start: 9
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_NWDF:
+    start: 10
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_NWDF_gueltig:
+    start: 11
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_Sammelfehler:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GW_KD_Fehler:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_01:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_02:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_03:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_04:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_05:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_06:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_07:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_08:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_09:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_10:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_11:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_12:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_13:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_14:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SI_BUS_15:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool

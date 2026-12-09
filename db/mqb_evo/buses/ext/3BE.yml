@@ -1,0 +1,194 @@
+id: 0x3BE
+name: Motor_14
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+label:
+  it: Stato motore, freno, start&stop
+signals:
+  MO_StartStopp_Status:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    label:
+      it: Stato start&stop
+  MO_StartStopp_Wiederstart:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_StartStopp_Motorstopp:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Freig_Reku:
+    start: 16
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Kl_75:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Kl_50:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Gangposition:
+    start: 20
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Marcia
+  MO_StartStopp_Fahrerwunsch:
+    start: 24
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_HYB_Fahrbereitschaft:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Ext_E_Fahrt_aktiv:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Fahrer_bremst:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Pedale freno premuto (il conducente frena)
+  MO_QBit_Fahrer_bremst:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_BLS:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Interruttore luci stop (pedale freno)
+  MO_Konsistenz_Bremsped:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Timeout_ESP:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Klima_Eingr:
+    start: 33
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Aussp_Anlass:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Freig_Anlass:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Kuppl_schalter:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Pedale frizione premuto
+  MO_Interlock:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Motor_laeuft:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Motore in moto
+  MO_Kickdown:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Kickdown
+  MO_Status_Zylabschalt_01:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_EKlKomLeiRed:
+    start: 42
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Handshake_STH:
+    start: 44
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_BKV_Unterdruckwarnung:
+    start: 45
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Freigabe_Segeln:
+    start: 46
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_PTC_Status:
+    start: 47
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  MO_QBit_Gangposition:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Signalquelle_Gangposition:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Remotestart_Betrieb:
+    start: 52
+    length: 1
+    byte_order: little_endian
+    type: bool

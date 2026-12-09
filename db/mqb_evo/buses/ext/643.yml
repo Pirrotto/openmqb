@@ -1,0 +1,64 @@
+id: 0x643
+name: Einheiten_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  KBI_Einheit_Datum:
+    start: 0
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_Einheit_Druck:
+    start: 2
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_Einheit_Streckenanz:
+    start: 4
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_MFA_v_Einheit_02:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Einheit_Temp:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Einheit_Uhrzeit:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Einheit_Verbrauch:
+    start: 8
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_Einheit_Volumen:
+    start: 10
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_Einheit_Sprache:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255

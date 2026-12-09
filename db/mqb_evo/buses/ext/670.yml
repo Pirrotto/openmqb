@@ -1,0 +1,58 @@
+id: 0x670
+name: Motor_18
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  MO_Hybrid_StartStopp_LED:
+    start: 43
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Eis_Offroad_LED:
+    start: 45
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Anzahl_Abgesch_Zyl:
+    start: 47
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  MO_Zylabsch_Texte:
+    start: 50
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_E85_BS_Texte:
+    start: 52
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  MO_Drehzahl_Warnung:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_obere_Drehzahlgrenze:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 50
+    min: 50
+    max: 12750
+    units: 1/min

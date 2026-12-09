@@ -1,0 +1,92 @@
+id: 0x121
+name: Motor_20
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+label:
+  it: Pedale acceleratore
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Contatore messaggio
+  MO_Fahrpedalrohwert_01:
+    start: 12
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.4
+    min: 0
+    max: 101.6
+    units: '%'
+    label:
+      it: Pedale acceleratore
+  MO_QBit_Fahrpedalwerte_01:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Fahrpedalgradient:
+    start: 21
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 25
+    min: 0
+    max: 6350
+    units: '%/s'
+  MO_Sig_Fahrpedalgradient:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_rel_Saugrohrdruck:
+    start: 30
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 18
+    min: 0
+    max: 1116
+    units: mbar
+  MO_rel_Saugrohrdruck_gem_err:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Moment_im_Leerlauf:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Schubabschaltung:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Solldrehz_Leerlauf:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 10
+    min: 0
+    max: 2540
+    units: 1/min

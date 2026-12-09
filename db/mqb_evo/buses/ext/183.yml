@@ -1,0 +1,15 @@
+id: 0x183
+name: CAMERA_NEW_3_HF
+extended: false
+length: 64
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  NEW_SIGNAL_1:
+    start: 28
+    length: 12
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

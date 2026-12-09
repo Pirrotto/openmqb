@@ -1,0 +1,79 @@
+id: 0x391
+name: OBD_01
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  OBD_Calc_Load_Val:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.39215686275
+    min: 0
+    max: 100
+    units: '%'
+  OBD_Eng_Cool_Temp:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    offset: -40
+    min: -40
+    max: 215
+    units: °C
+  OBD_Abs_Throttle_Pos:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.39215686275
+    min: 0
+    max: 100
+    units: '%'
+  OBD_Abs_Load_Val:
+    start: 24
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.39215686275
+    min: 0
+    max: 25700
+    units: '%'
+  OBD_Abs_Pedal_Pos:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.39215686275
+    min: 0
+    max: 100
+    units: '%'
+  OBD_Kaltstart_Denominator:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  OBD_Minimum_Trip:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  OBD_Driving_Cycle:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  OBD_Warm_Up_Cycle:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  OBD_Normed_Trip:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

@@ -1,0 +1,96 @@
+id: 0x120
+name: TSK_06
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  TSK_Radbremsmom:
+    start: 12
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 8
+    min: 0
+    max: 32760
+    units: Nm
+  TSK_Status:
+    start: 24
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: init
+      1: disabled
+      2: enabled
+      3: regulating
+      4: accel_pedal_override
+      5: brake_only
+      6: temp_fault
+      7: perm_fault
+  TSK_v_Begrenzung_aktiv:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_Standby_Anf_ESP:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_Freig_Verzoeg_Anf:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_Limiter_ausgewaehlt:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_ax_Getriebe_02:
+    start: 48
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 0.024
+    offset: -2.016
+    min: -2.016
+    max: 10.224
+    units: m/s²
+  TSK_Zwangszusch_ESP:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_zul_Regelabw:
+    start: 58
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 0.024
+    min: 0
+    max: 1.512
+    units: m/s²

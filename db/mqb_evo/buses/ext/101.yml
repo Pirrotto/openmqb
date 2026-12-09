@@ -1,0 +1,115 @@
+id: 0x101
+name: ESP_02
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  ESP_02_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_02_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_QBit_Gierrate:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_Laengsbeschl:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_Querb:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stillstandsflag:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Querbeschleunigung:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    offset: -1.27
+    min: -1.27
+    max: 1.27
+    units: g
+  ESP_Laengsbeschl:
+    start: 24
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.03125
+    offset: -16
+    min: -16
+    max: 15.90625
+    units: m/s²
+  ESP_Verteil_Wankmom:
+    start: 34
+    length: 5
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    offset: -1
+    min: -1
+    max: 1
+  ESP_QBit_Anf_Vert_Wank:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Gierrate:
+    start: 40
+    length: 14
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 163.82
+    units: °/s
+  ESP_VZ_Gierrate:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Notbremsanzeige:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_SpannungsAnf:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_PLA_Abbruch:
+    start: 57
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  ESP_Status_ESP_PLA:
+    start: 60
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

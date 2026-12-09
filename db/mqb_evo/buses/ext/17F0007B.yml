@@ -1,0 +1,26 @@
+id: 0x17F0007B
+name: KN_Hybrid_01
+extended: true
+length: 8
+sender: BMS_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  Hybrid_KompSchutz:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Hybrid_Nachlauftyp:
+    start: 4
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  BMS_HYB_KD_Fehler:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

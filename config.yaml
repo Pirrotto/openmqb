@@ -1,4 +1,4 @@
-# Configurazione di Octavia Lab
+# Configurazione di OpenMQB
 
 interface:
   # pcan    = PEAK PCAN-USB / PCAN-USB FD (consigliato su Windows)
@@ -7,7 +7,7 @@ interface:
   type: pcan
   channel: PCAN_USBBUS1     # per slcan: es. COM5
   bitrate: 500000           # i bus MQB e la diagnosi OBD sono a 500 kbit/s
-  fd: false                 # CAN FD: lasciare false finché non verificato sulla tua auto
+  fd: false                 # CAN FD: per la presa OBD lascia false; per ascoltare il bus "ext" delle MQB Evo serve true
   data_bitrate: 2000000     # solo se fd: true
 
 # diag   = collegato alla presa OBD: il tool può inviare richieste diagnostiche
@@ -16,12 +16,19 @@ interface:
 mode: diag
 
 database: db/mqb_evo
+# bus a cui è collegato l'adattatore in modalità listen: serve per dare un nome ai frame
+# (i bus disponibili sono in db/mqb_evo/buses.yml)
+bus: ext
 
 diagnostics:
   # Stato DTC richiesto con 19 02: 0x0D = testFailed | pending | confirmed
   dtc_status_mask: 0x0D
   request_timeout: 2.0
   scan_timeout: 0.4
+  # Scrittura di codifiche e adattamenti. Prima di ogni scrittura viene salvato un backup
+  # in backups/; dopo la scrittura il valore viene riletto e confrontato.
+  # Lasciala disattivata finché non hai provato la lettura. Con --sim è sempre attiva.
+  allow_write: false
 
 web:
   host: 127.0.0.1

@@ -1,4 +1,4 @@
-# Centraline diagnostiche MQB / MQB Evo (Skoda Octavia IV, NX)
+# Centraline diagnostiche MQB / MQB Evo (Golf 8, Octavia IV, Leon IV, A3 8Y…)
 # address: indirizzo VW (come in VCDS / OBDeleven)
 # request / response: ID CAN 11 bit della diagnosi UDS via OBD
 # verified: false = valore noto dalla comunità VW, da confermare sulla tua auto

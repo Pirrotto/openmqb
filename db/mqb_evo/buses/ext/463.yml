@@ -1,0 +1,22 @@
+id: 0x463
+name: PSD_05
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  PSD_Current_Route_Index:
+    start: 0
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  Route_Distance_Remaining:
+    start: 8
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31

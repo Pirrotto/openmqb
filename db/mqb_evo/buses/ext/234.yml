@@ -1,0 +1,8 @@
+id: 0x234
+name: CAMERA_NEW_2_HF
+extended: false
+length: 64
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals: {}

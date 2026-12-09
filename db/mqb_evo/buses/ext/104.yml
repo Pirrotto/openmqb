@@ -1,0 +1,120 @@
+id: 0x104
+name: EPB_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  EPB_01_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  EPB_01_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  EPB_QBit_Laengsbeschleunigung:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_QBit_Pedalweg_Kuppl:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_BCM2_Motor_Wakeup:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_Freig_Verzoeg_Anf:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_Verzoeg_Anf:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.048
+    offset: -7.968
+    min: -7.968
+    max: 4.224
+    units: m/s²
+  EPB_Laengsbeschleunigung:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    offset: -128
+    min: -128
+    max: 126
+    units: '%g'
+  EPB_Pedalweg_Kuppl:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.4
+    min: 8
+    max: 92
+    units: '%'
+  EPB_Anfahrwunsch_erkannt:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_DAA_Randbed_erf:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_Fehlerstatus:
+    start: 50
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPB_Schalterposition:
+    start: 52
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPB_QBit_Schalterpos:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_Konsistenz_ACC:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPB_Spannkraft:
+    start: 56
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 29
+    units: kN
+  EPB_Status:
+    start: 61
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

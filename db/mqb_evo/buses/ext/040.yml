@@ -1,0 +1,143 @@
+id: 0x040
+name: Airbag_01
+extended: false
+length: 8
+sender: Airbag_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  Airbag_01_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Airbag_01_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  AB_RGS_Anst:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  AB_Front_Crash:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Heck_Crash:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_SF_Crash:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_SB_Crash:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Rollover_Crash:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Crash_Int:
+    start: 21
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  AB_Lampe:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Deaktiviert:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_VB_deaktiviert:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Systemfehler:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Diagnose:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Stellgliedtest:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Erh_Auf_VB:
+    start: 30
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Gurtwarn_VF:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Gurtwarn_VB:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Anzeige_Fussg:
+    start: 34
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_Texte_AKS:
+    start: 36
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  AB_PAO_Leuchte_Anf:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_MKB_gueltig:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_MKB_Anforderung:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AB_Versorgungsspannung:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool

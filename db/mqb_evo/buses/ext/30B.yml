@@ -1,0 +1,181 @@
+id: 0x30B
+name: Kombi_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+label:
+  it: 'Quadro strumenti: spie e velocità indicata'
+signals:
+  KBI_ABS_Lampe:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Spia ABS
+  KBI_ESP_Lampe:
+    start: 1
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Spia ESP
+  KBI_BKL_Lampe:
+    start: 2
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Airbag_Lampe:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Spia airbag
+  KBI_SILA_gueltig:
+    start: 4
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Lenkung_Lampe:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Vorglueh_System_Lampe:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_NV_in_Anzeige:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Kombi_01_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  KBI_Anzeigestatus_ACC:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Anzeigestatus_GRA:
+    start: 13
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_Oeldruck_Schalter:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Tankwarnung:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Spia riserva
+  KBI_MFA_v_Einheit_01:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_im_Stellgliedtest:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Anzeigefehler_LDW:
+    start: 19
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_Variante_USA:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Oeldruckwarnung:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Avviso pressione olio
+  KBI_Handbremse:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Freno di stazionamento
+  KBI_V_Digital:
+    start: 24
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 511
+  KBI_PLA_in_Anzeige:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Anzeigefehler_NV:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Anzeigestatus_LIM:
+    start: 35
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KBI_angez_Geschw:
+    start: 48
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 325.12
+    units: km/h
+    label:
+      it: Velocità indicata sul quadro
+  KBI_Einheit_Tacho:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Konsistenz_ACC:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Fehler_Anzeige_ACC:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Anzeigefehler_SWA:
+    start: 61
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

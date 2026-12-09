@@ -1,0 +1,123 @@
+id: 0x0FD
+name: ESP_21
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+label:
+  it: Velocità veicolo e interventi ESP
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  BR_Eingriffsmoment:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  ESP_v_Signal:
+    start: 32
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 655.32
+    units: km/h
+    label:
+      it: Velocità veicolo
+  ASR_Tastung_passiv:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Tastung_passiv:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Systemstatus:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ASR_Schalteingriff:
+    start: 51
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Haltebestaetigung:
+    start: 53
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_v_Signal:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Velocità veicolo non valida
+  ABS_Bremsung:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ASR_Anf:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MSR_Anf:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EBV_Eingriff:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EDS_Eingriff:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Eingriff:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_ASP:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Anhaltevorgang_ACC_aktiv:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

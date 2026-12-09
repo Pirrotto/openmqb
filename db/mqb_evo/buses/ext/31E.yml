@@ -1,0 +1,51 @@
+id: 0x31E
+name: TSK_07
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  TSK_07_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  TSK_07_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  TSK_Wunschgeschw:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 326.72
+    units: km/h
+  TSK_Texte_Primaeranz:
+    start: 48
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+  TSK_Limiter_Anzeige:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_Status_Anzeige:
+    start: 61
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7

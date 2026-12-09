@@ -1,0 +1,89 @@
+id: 0x365
+name: BEM_05
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  BEM_P_Generator:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 50
+    min: 0
+    max: 12700
+    units: W
+  BEM_n_LLA:
+    start: 24
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BEM_01_Abschaltstufen:
+    start: 26
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  BEM_Anf_KL:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BEM_StartStopp_Info:
+    start: 30
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BEM_DFM:
+    start: 32
+    length: 5
+    byte_order: little_endian
+    type: uint
+    factor: 3.225
+    offset: 0.025
+    min: 0.025
+    max: 100
+  BEM_EMLIN_ungueltig:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BEM_Batt_Ab:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BEM_Segel_Info:
+    start: 48
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BEM_HYB_DC_uSollLV:
+    start: 50
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    offset: 10.6
+    min: 10.6
+    max: 16
+    units: V
+  BEM_HYB_DC_uMinLV:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 25.3
+    units: V

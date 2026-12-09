@@ -1,0 +1,31 @@
+id: 0x300
+name: ACC_NEW_2
+extended: false
+length: 48
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  SET_SPEED:
+    start: 76
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 163.51
+    units: kmh
+  NEW_SIGNAL_2:
+    start: 86
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1023
+  NEW_SIGNAL_3:
+    start: 96
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255

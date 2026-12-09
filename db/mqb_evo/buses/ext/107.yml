@@ -1,0 +1,68 @@
+id: 0x107
+name: Motor_04
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  MO_Istgang:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Sollgang:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Oeldruck:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.04
+    min: 0
+    max: 10
+    units: bar
+  MO_Anzeigedrehz:
+    start: 24
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 3
+    min: 0
+    max: 12282
+    units: 1/min
+  MO_Schaltempf_verfbar:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Ladedruck:
+    start: 39
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 5.1
+    units: bar
+  MO_KVS:
+    start: 48
+    length: 15
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 32767
+    units: µl
+  MO_KVS_Ueberlauf:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

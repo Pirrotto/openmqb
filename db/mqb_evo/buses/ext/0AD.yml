@@ -1,0 +1,105 @@
+id: 0x0AD
+name: Getriebe_11
+extended: false
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTERXX:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    comment:
+      en: Message not renamed to COUNTER because J533 rate-limiting makes it look like messages are being lost
+  GE_MMom_Soll_02:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  GE_MMom_Vorhalt_02:
+    start: 22
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  GE_Uefkt:
+    start: 32
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 102.2
+  GE_Fahrstufe:
+    start: 42
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+    values:
+      5: P
+      6: R
+      7: N
+      8: D
+      9: S
+      10: E
+      13: T
+      14: T
+  GE_Schaltvorgang:
+    start: 47
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Status_Kupplung:
+    start: 54
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GE_MMom_Status:
+    start: 56
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GE_Freig_MMom_Vorhalt:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Verbot_Ausblendung:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Zielgang:
+    start: 60
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

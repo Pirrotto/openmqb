@@ -1,0 +1,8 @@
+id: 0x12DD54A7
+name: CAMERA_NEW_6
+extended: true
+length: 32
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals: {}

@@ -6,3 +6,7 @@ captures/*
 !captures/.gitkeep
 build/
 dist/
+backups/*
+!backups/.gitkeep
+exports/
+logs/

@@ -1,0 +1,120 @@
+id: 0x3B5
+name: Klima_11
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  KL_Drehz_Anh:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Vorwarn_Komp_ein:
+    start: 1
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_AC_Schalter:
+    start: 2
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Komp_Moment_alt:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Zonen:
+    start: 4
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KL_Vorwarn_Zuheizer_ein:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Zustand:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Comp_rev_rq:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 50
+    min: 0
+    max: 8600
+    units: 1/min
+  KL_Charisma_FahrPr:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  KL_Charisma_Status:
+    start: 20
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KL_Comp_enable:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Last_Kompr:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.25
+    min: 0
+    max: 63.5
+    units: Nm
+  KL_Spannungs_Anf:
+    start: 32
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KL_Thermomanagement:
+    start: 34
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KL_StartStopp_Info:
+    start: 36
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KL_Anf_KL:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.4
+    min: 0
+    max: 101.6
+    units: '%'
+  KL_el_Zuheizer_Stufe:
+    start: 48
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7

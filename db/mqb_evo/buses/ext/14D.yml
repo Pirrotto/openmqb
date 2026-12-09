@@ -1,0 +1,29 @@
+id: 0x14D
+name: ACC_NEW_1
+extended: false
+length: 32
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  NEW_SIGNAL_1:
+    start: 24
+    length: 12
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 4095
+  NEW_SIGNAL_2:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NEW_SIGNAL_3:
+    start: 248
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255

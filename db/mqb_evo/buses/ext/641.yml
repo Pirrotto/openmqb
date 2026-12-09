@@ -1,0 +1,119 @@
+id: 0x641
+name: Motor_Code_01
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqbevo.dbc, MIT)
+verified: false
+signals:
+  Motor_Code_01_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Motor_Code_01_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Faktor_Momente_02:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Hybridfahrzeug:
+    start: 14
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_Code:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  MO_Getriebe_Code:
+    start: 24
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  MO_StartStopp_Codiert:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Anzahl_Zyl:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Kraftstoffart:
+    start: 36
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Hubraum:
+    start: 40
+    length: 7
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 12.7
+    units: l
+  MO_Ansaugsystem:
+    start: 47
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Leistung:
+    start: 48
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 511
+    units: kW
+  MO_Abgastyp_EOBD:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Abgastyp_OBD:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_DPF_verbaut:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  TSK_Codierung:
+    start: 60
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  MO_Einspritzart:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool
