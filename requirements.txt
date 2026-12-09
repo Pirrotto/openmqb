@@ -4,3 +4,4 @@ udsoncan>=1.23
 fastapi>=0.110
 uvicorn>=0.29
 PyYAML>=6.0
+pyserial>=3.5

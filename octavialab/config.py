@@ -2,12 +2,19 @@
 from __future__ import annotations
 
 import copy
+import sys
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+if getattr(sys, "frozen", False):
+    # Eseguibile (PyInstaller): config.yaml, db/ e captures/ stanno accanto a OctaviaLab.exe,
+    # i file interni (interfaccia web, database di riserva) dentro l'eseguibile.
+    ROOT = Path(sys.executable).resolve().parent
+    BUNDLE = Path(getattr(sys, "_MEIPASS", ROOT))
+else:
+    ROOT = BUNDLE = Path(__file__).resolve().parent.parent
 
 DEFAULTS: dict[str, Any] = {
     "interface": {
@@ -42,5 +49,7 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
     if cfg["mode"] not in ("diag", "listen"):
         raise ValueError(f"mode deve essere 'diag' o 'listen', non {cfg['mode']!r}")
     db = Path(cfg["database"])
-    cfg["database"] = str(db if db.is_absolute() else ROOT / db)
+    if not db.is_absolute():
+        db = ROOT / db if (ROOT / db).exists() else BUNDLE / db
+    cfg["database"] = str(db)
     return cfg

@@ -4,3 +4,5 @@ __pycache__/
 venv/
 captures/*
 !captures/.gitkeep
+build/
+dist/

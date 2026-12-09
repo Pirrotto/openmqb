@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import argparse
 import logging
+import sys
+import threading
 import time
+import webbrowser
 
 from .app import App
 from .config import load_config
@@ -13,6 +16,7 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="octavialab", description="Octavia Lab: diagnosi, dati live, reverse engineering")
     p.add_argument("--config", help="file di configurazione (predefinito: config.yaml)")
     p.add_argument("--sim", action="store_true", help="usa l'auto simulata, senza hardware")
+    p.add_argument("--no-browser", action="store_true", help="non aprire il browser all'avvio")
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("web", help="avvia l'interfaccia web (predefinito)")
     sub.add_parser("scan", help="cerca le centraline presenti")
@@ -37,7 +41,10 @@ def main() -> None:
             from .web.server import create_app
 
             host, port = cfg["web"]["host"], int(cfg["web"]["port"])
-            print(f"\n  Octavia Lab: apri http://{host}:{port} nel browser\n")
+            url = f"http://{host}:{port}"
+            print(f"\n  Octavia Lab: apri {url} nel browser (chiudi questa finestra per uscire)\n")
+            if not args.no_browser:
+                threading.Timer(1.5, webbrowser.open, [url]).start()
             uvicorn.run(create_app(core), host=host, port=port, log_level="warning")
         elif cmd == "sniff":
             end = time.time() + args.seconds if args.seconds else None
@@ -70,5 +77,24 @@ def main() -> None:
         core.close()
 
 
+def run() -> None:
+    """Punto di ingresso dell'eseguibile: mostra gli errori invece di chiudere la finestra."""
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"\nERRORE: {e}\n")
+        if "pcan" in str(e).lower() or "PCAN" in repr(e):
+            print("Controlla che l'adattatore PCAN sia collegato e che i driver PEAK siano installati.")
+            print("Per provare senza adattatore avvia 'Octavia Lab - simulatore'.\n")
+        if getattr(sys, "frozen", False):
+            try:
+                input("Premi Invio per chiudere...")
+            except EOFError:
+                pass
+        sys.exit(1)
+
+
 if __name__ == "__main__":
-    main()
+    run()

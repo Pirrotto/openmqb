@@ -22,24 +22,37 @@ Tutto passa da un **database YAML** (`db/mqb_evo/`) ispirato al formato DBMUXEv 
 
 ## Installazione su Windows
 
-1. Installa **Python 3.11 o più recente** da python.org e spunta *Add Python to PATH*
-2. Installa i **driver PEAK** (pacchetto "PEAK-System Driver Setup" dal sito peak-system.com)
-3. Apri il *Prompt dei comandi* nella cartella del progetto:
+Serve **Python 3.11 o più recente** da python.org (durante l'installazione spunta *Add Python to PATH*),
+più i **driver PEAK** ("PEAK-System Driver Setup" da peak-system.com) quando avrai l'adattatore.
+
+### Il modo più semplice: doppio clic
+
+- **`Avvia simulatore.bat`**: prova il programma senza auto né adattatore
+- **`Avvia Octavia Lab.bat`**: uso normale con l'adattatore collegato
+
+Il primo avvio richiede qualche minuto e internet, perché scarica le librerie. Poi il browser si apre da solo su
+http://127.0.0.1:8000. Per uscire chiudi la finestra nera.
+
+### Creare l'eseguibile OctaviaLab.exe
+
+Fai doppio clic su **`Crea EXE.bat`**: una volta sola, serve internet. Alla fine si apre la cartella
+`dist\OctaviaLab` con:
+
+- `OctaviaLab.exe`: il programma, che non ha più bisogno di Python
+- `Octavia Lab - simulatore.bat`: avvio con l'auto simulata
+- `config.yaml`, `db\`, `captures\`: configurazione, database e catture, modificabili
+
+Puoi spostare quella cartella dove vuoi, per esempio sul desktop.
+Windows Defender potrebbe avvisarti perché l'eseguibile non è firmato: è normale per i programmi creati in proprio.
+
+### Da riga di comando (per sviluppare)
 
 ```bat
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-## Prova senza auto (simulatore)
-
-```bat
 python -m octavialab --sim
 ```
-
-Poi apri http://127.0.0.1:8000. Il simulatore finge un'auto con centraline, codici guasto e traffico CAN.
-**Gli ID e i valori del simulatore sono inventati**: servono solo a provare l'interfaccia.
 
 ## Uso sull'auto
 
@@ -48,6 +61,8 @@ Poi apri http://127.0.0.1:8000. Il simulatore finge un'auto con centraline, codi
 1. In `config.yaml` lascia `mode: diag` e `type: pcan`
 2. Collega l'adattatore alla presa OBD e **accendi il quadro** (il motore può restare spento)
 3. Avvia l'interfaccia web con `python -m octavialab`, oppure usa la riga di comando:
+
+Da riga di comando, con `OctaviaLab.exe` al posto di `python -m octavialab` se usi l'eseguibile:
 
 ```bat
 python -m octavialab scan        :: centraline presenti
