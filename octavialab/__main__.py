@@ -1,0 +1,74 @@
+"""Avvio: python -m octavialab [web|scan|dtc|sniff] [--sim]"""
+from __future__ import annotations
+
+import argparse
+import logging
+import time
+
+from .app import App
+from .config import load_config
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(prog="octavialab", description="Octavia Lab: diagnosi, dati live, reverse engineering")
+    p.add_argument("--config", help="file di configurazione (predefinito: config.yaml)")
+    p.add_argument("--sim", action="store_true", help="usa l'auto simulata, senza hardware")
+    sub = p.add_subparsers(dest="cmd")
+    sub.add_parser("web", help="avvia l'interfaccia web (predefinito)")
+    sub.add_parser("scan", help="cerca le centraline presenti")
+    d = sub.add_parser("dtc", help="legge i codici guasto")
+    d.add_argument("address", nargs="?", help="indirizzo VW, es. 19 (predefinito: tutte)")
+    i = sub.add_parser("info", help="legge l'identificazione di una centralina")
+    i.add_argument("address")
+    s = sub.add_parser("sniff", help="mostra il traffico CAN nel terminale")
+    s.add_argument("--seconds", type=float, default=0, help="durata (0 = fino a Ctrl+C)")
+    args = p.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    for noisy in ("udsoncan", "isotp", "UdsClient", "Connection"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+    cfg = load_config(args.config)
+    cmd = args.cmd or "web"
+    core = App(cfg, simulate=args.sim)
+    try:
+        if cmd == "web":
+            import uvicorn
+
+            from .web.server import create_app
+
+            host, port = cfg["web"]["host"], int(cfg["web"]["port"])
+            print(f"\n  Octavia Lab: apri http://{host}:{port} nel browser\n")
+            uvicorn.run(create_app(core), host=host, port=port, log_level="warning")
+        elif cmd == "sniff":
+            end = time.time() + args.seconds if args.seconds else None
+            while end is None or time.time() < end:
+                time.sleep(1)
+                snap = core.sniffer.snapshot()
+                print(f"\n--- {snap['total']} frame, {snap['ids']} ID ---")
+                for f in snap["frames"]:
+                    print(f"{f['id_hex']:>8}  [{f['dlc']}]  {f['data']:<24}  {f['period_ms'] or '-':>7} ms  x{f['count']}")
+        else:
+            if core.diag is None:
+                raise SystemExit("modalità 'listen': la diagnosi è disattivata (cambia 'mode' in config.yaml)")
+            if cmd == "scan":
+                for e in core.diag.scan():
+                    print(f"{e['address']}  {'OK ' if e['present'] else '-- '} {e['name']}")
+            elif cmd == "info":
+                for r in core.diag.read_dids(core.db.ecu(args.address)):
+                    print(f"{r['did']}  {r['label'] or r['name']:<22} {r.get('value', r.get('error'))}")
+            elif cmd == "dtc":
+                ecus = [core.db.ecu(args.address)] if args.address else [
+                    core.db.ecu(e["address"]) for e in core.diag.scan() if e["present"]]
+                for ecu in ecus:
+                    dtcs = core.diag.read_dtcs(ecu)
+                    print(f"\n{ecu.address} {ecu.label()}: {len(dtcs)} codici guasto")
+                    for d in dtcs:
+                        print(f"   {d['code']}  ({d['raw']})  {d['status']['summary']}")
+    except KeyboardInterrupt:
+        pass
+    finally:
+        core.close()
+
+
+if __name__ == "__main__":
+    main()

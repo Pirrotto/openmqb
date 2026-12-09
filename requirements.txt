@@ -1,0 +1,6 @@
+python-can>=4.4
+can-isotp>=2.0
+udsoncan>=1.23
+fastapi>=0.110
+uvicorn>=0.29
+PyYAML>=6.0

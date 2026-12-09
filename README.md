@@ -1,0 +1,98 @@
+# Octavia Lab
+
+Un unico strumento per la Skoda Octavia IV (piattaforma VW **MQB Evo**) che fa tre cose:
+
+1. **Diagnosi** via presa OBD: cerca le centraline, legge l'identificazione (codice ricambio, software, VIN, codifica) e i codici guasto, cancella i codici guasto
+2. **Dati live**: mostra il traffico CAN in tempo reale, evidenzia i byte che cambiano
+3. **Reverse engineering**: registra una cattura a riposo e una durante un'azione (freno, frecce...), le confronta e indica quali bit sono cambiati
+
+Tutto passa da un **database YAML** (`db/mqb_evo/`) ispirato al formato DBMUXEv di [PSA-RE](https://github.com/prototux/PSA-RE).
+
+> **Stato: fase 1.** Il tool **non scrive** codifiche né adattamenti (arriveranno nella fase 4, con backup obbligatorio).
+> L'unica operazione che modifica l'auto è la cancellazione dei codici guasto, che chiede conferma.
+
+## Hardware
+
+| Cosa | Consiglio | Note |
+|---|---|---|
+| Adattatore | **PEAK PCAN-USB FD** | driver Windows ufficiali, CAN FD, modalità solo ascolto via hardware. Funziona anche il PCAN-USB normale (senza FD) |
+| Alternativa economica | CANable 2.0 con firmware slcan | solo CAN classico, niente CAN FD. Va bene per la diagnosi OBD |
+| Cavo OBD | cavo OBD-II → DB9 compatibile PEAK | pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = massa |
+| Per i bus interni (dopo) | cablaggio a Y per il gateway J533 MQB | permette di ascoltare i bus dietro il gateway senza tagliare fili |
+
+## Installazione su Windows
+
+1. Installa **Python 3.11 o più recente** da python.org e spunta *Add Python to PATH*
+2. Installa i **driver PEAK** (pacchetto "PEAK-System Driver Setup" dal sito peak-system.com)
+3. Apri il *Prompt dei comandi* nella cartella del progetto:
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Prova senza auto (simulatore)
+
+```bat
+python -m octavialab --sim
+```
+
+Poi apri http://127.0.0.1:8000. Il simulatore finge un'auto con centraline, codici guasto e traffico CAN.
+**Gli ID e i valori del simulatore sono inventati**: servono solo a provare l'interfaccia.
+
+## Uso sull'auto
+
+### Diagnosi (presa OBD)
+
+1. In `config.yaml` lascia `mode: diag` e `type: pcan`
+2. Collega l'adattatore alla presa OBD e **accendi il quadro** (il motore può restare spento)
+3. Avvia l'interfaccia web con `python -m octavialab`, oppure usa la riga di comando:
+
+```bat
+python -m octavialab scan        :: centraline presenti
+python -m octavialab info 19     :: identificazione del gateway
+python -m octavialab dtc         :: codici guasto di tutte le centraline
+python -m octavialab dtc 09      :: codici guasto della BCM
+```
+
+Dalla presa OBD si vede solo la diagnosi: il gateway non inoltra il traffico interno dell'auto.
+
+### Dati live e reverse engineering (bus interni)
+
+1. Collega l'adattatore al bus da studiare (cablaggio al gateway)
+2. In `config.yaml` imposta **`mode: listen`**: il tool non trasmette niente. Lo garantisce sia la modalità solo ascolto dell'adattatore PCAN sia un blocco nel software
+3. Scheda **Dati live**: premi "Azzera bit cambiati", fai un'azione e guarda cosa si accende
+4. Scheda **Reverse engineering**: registra "riposo", poi "freno" premendo il freno più volte, poi confronta
+
+Il confronto può mostrare anche falsi positivi, cioè segnali che variano lentamente (giri motore, temperature).
+Ripeti con catture più lunghe e tieni solo i bit che compaiono ogni volta.
+
+Le catture sono salvate in `captures/` nel formato candump (`.log`), leggibile anche da SavvyCAN.
+
+## Database
+
+- `db/mqb_evo/ecus.yml`: centraline con indirizzo VW e ID CAN di diagnosi
+- `db/mqb_evo/dids.yml`: identificatori UDS letti
+
+Gli ID CAN delle centraline sono quelli noti dalla comunità VW, segnati `verified: false`.
+Quando li confermi sulla tua auto, mettili a `true`.
+
+## Limiti da sapere
+
+- **SFD (Schutz Fahrzeug Diagnose)**: sulle MQB Evo le centraline protette rifiutano la scrittura senza sblocco ufficiale VW. La lettura funziona. Questo tool non aggira l'SFD
+- **CAN FD**: alcuni bus delle MQB Evo potrebbero usarlo. Va verificato prima di impostare `fd: true`
+- Cancellare un codice guasto non ripara il guasto: annotalo prima
+
+## Prossime fasi
+
+2. Database dei frame e segnali in formato DBMUXEv, import dei DBC MQB di opendbc, decodifica live con nomi e unità
+3. Dal confronto al database: salvare un segnale trovato con un clic, grafici dei segnali
+4. Lettura e scrittura di codifiche e adattamenti, con backup automatico e ripristino
+
+## Test
+
+```bat
+pip install -r requirements-dev.txt
+python -m pytest
+```
