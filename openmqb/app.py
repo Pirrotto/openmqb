@@ -9,7 +9,8 @@ from pathlib import Path
 import can
 
 from .bus import open_bus
-from .config import ROOT, database_path
+from .codings import CodingDatabase
+from .config import ROOT, codings_root, database_path
 from .database import Database, load_database
 from .diag import Diagnostics, Writer
 from .simulator import SimulatedCar
@@ -24,6 +25,7 @@ class App:
         self.simulate = simulate
         self.db = load_database(cfg["database"])
         self.platform = Path(cfg["database"]).name
+        self.codings = CodingDatabase(codings_root(), self.platform, simulate)
         self.bus_name = cfg.get("bus", "ext")
         self.listen_only = cfg["mode"] == "listen"
         self.captures_dir = ROOT / "captures"
@@ -56,6 +58,7 @@ class App:
             raise ValueError(f"il bus {self.bus_name!r} non esiste nella piattaforma {platform}")
         self.db = db
         self.platform = path.name
+        self.codings = CodingDatabase(codings_root(), self.platform, self.simulate)
         self.cfg["database"] = str(path)
         if self.diag:
             self.diag.db = db

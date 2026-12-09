@@ -1,0 +1,75 @@
+name: Tested coding
+description: "A coding you changed yourself on your car: what it does and whether it works"
+title: "[Coding] "
+labels: ["coding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Accepted codings go into the [coding database](https://github.com/Pirrotto/openmqb/tree/main/codings),
+        licensed **CC BY-NC-SA 4.0** (free for everyone, selling is not allowed). English or Italian is fine.
+        Only codings **you have tried yourself**. Do not copy paid coding lists or data from ODIS/ElsaPro. **Do not write the full VIN.**
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      placeholder: Skoda Octavia IV Combi 2.0 TDI DSG, 12/2021
+    validations:
+      required: true
+  - type: input
+    id: ecu
+    attributes:
+      label: ECU address and name
+      placeholder: 09 Central electrics (BCM)
+    validations:
+      required: true
+  - type: input
+    id: part
+    attributes:
+      label: ECU part number and software version
+      description: In OpenMQB, Diagnostics → Identification
+      placeholder: 5WA937084C / 0050
+    validations:
+      required: true
+  - type: input
+    id: position
+    attributes:
+      label: Byte and bit (or byte and value)
+      description: Byte numbers from 0, as in OpenMQB's Coding tab
+      placeholder: "byte 3 bit 2  (or: byte 3, bits 1-2 = 10)"
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: What it does
+      placeholder: Comfort indicators flash 5 times instead of 3
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Works, Partly works, Does not work]
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: High = airbag, brakes, steering, driver assistance, engine or anything that affects safety
+      options: [Low (comfort, lights, displays), Medium, High (safety related)]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Tool used (OpenMQB, VCDS, OBDeleven…), side effects, fault codes that appeared, how long you have used it
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I agree that my submission is published under CC BY-NC-SA 4.0 and I accept the [Contributor License Agreement](https://github.com/Pirrotto/openmqb/blob/main/CONTRIBUTING.md#contributor-license-agreement-cla)
+          required: true

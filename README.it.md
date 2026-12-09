@@ -223,6 +223,16 @@ db/<piattaforma>/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnal
   `length` in bit, `byte_order: little_endian`. Il confronto usa la notazione `byte.bit` (byte da 1):
   byte *b* e bit *k* corrispondono a `start = (b−1)×8 + k`
 
+## Database delle codifiche
+
+La scheda **Codifica** mostra le codifiche provate dalla community per quella centralina: cosa fa ogni bit, il
+rischio e su quali auto è stata provata (con un avviso se il tuo codice ricambio è diverso). Le codifiche ad alto
+rischio (airbag, freni, assistenza alla guida) chiedono una conferma in più prima di scrivere.
+
+Il database è nella cartella [`codings/`](codings/) e ha licenza **[CC BY-NC-SA 4.0](codings/LICENSE)**: gratis per
+tutti, **è vietato venderlo o usarlo per scopi commerciali**. Hai provato una codifica che funziona?
+[Inviala](https://github.com/Pirrotto/openmqb/issues/new?template=coding.yml).
+
 ## Auto provate
 
 Le auto su cui è stato provato OpenMQB sono nell'**[elenco di compatibilità](COMPATIBILITY.md)**.
@@ -256,7 +266,13 @@ python -m pytest
 
 OpenMQB © 2026 Pirrotto, distribuito con licenza **[GNU GPL-3.0](LICENSE)**: puoi usarlo, studiarlo,
 modificarlo e ridistribuirlo. Le versioni modificate che distribuisci devono restare open source con la stessa
-licenza. Componenti e dati di terze parti sono elencati in [THIRD_PARTY.md](THIRD_PARTY.md).
+licenza.
+
+Il **database delle codifiche** nella cartella [`codings/`](codings/) ha una licenza diversa, **[CC BY-NC-SA 4.0](codings/LICENSE)**:
+uso e condivisione gratuiti citando la fonte, vietato l'uso commerciale, stesse condizioni per le versioni modificate.
+© 2026 Pirrotto e i contributori di OpenMQB.
+
+Componenti e dati di terze parti sono elencati in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQB è un progetto
 indipendente, non collegato né approvato dal gruppo Volkswagen.

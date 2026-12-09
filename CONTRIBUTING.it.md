@@ -26,6 +26,7 @@ Si accettano volentieri:
 - **segnali verificati** su un'auto vera (indica modello, anno e come l'hai verificato)
 - **nuovi segnali** trovati con il reverse engineering
 - **ID diagnostici** delle centraline confermati
+- **codifiche provate** per il [database delle codifiche](codings/), solo quelle che hai provato tu
 - correzioni, traduzioni, miglioramenti dell'interfaccia e della documentazione
 
 Non si accettano:
@@ -42,14 +43,15 @@ Non si accettano:
 
 ## Accordo per i contributori (CLA)
 
-Aprendo una pull request e spuntando la casella dell'accordo, dichiari che:
+Aprendo una pull request, o inviando una segnalazione "Tested coding", e spuntando la casella dell'accordo, dichiari che:
 
 1. il contributo è opera tua, oppure hai il diritto di inviarlo, e non contiene materiale coperto da diritti di terzi
    incompatibili con questo accordo;
-2. il contributo viene pubblicato nel progetto con la licenza **GPL-3.0**;
+2. il contributo viene pubblicato nel progetto con la licenza **GPL-3.0**, tranne i contributi al database delle
+   codifiche (cartella `codings/` e segnalazioni "Tested coding"), pubblicati con la licenza **CC BY-NC-SA 4.0**;
 3. concedi a **Pirrotto**, autore e manutentore di OpenMQB, una licenza perpetua, mondiale, gratuita, non esclusiva
    e irrevocabile per usare, modificare, distribuire e **concedere in licenza il tuo contributo anche con licenze
-   diverse dalla GPL-3.0**, comprese licenze commerciali;
+   diverse dalla GPL-3.0 e dalla CC BY-NC-SA 4.0**, comprese licenze commerciali;
 4. mantieni tutti i diritti sul tuo contributo: puoi continuare a usarlo come vuoi.
 
 Il punto 3 serve perché l'autore possa, in futuro, offrire anche una versione commerciale del programma accanto

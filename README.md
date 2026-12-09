@@ -231,6 +231,16 @@ db/<platform>/buses/<bus>/<ID>.yml   one message per file, with its signals
   `length` in bits, `byte_order: little_endian`. The comparison uses `byte.bit` notation (bytes from 1):
   byte *b* and bit *k* correspond to `start = (b−1)×8 + k`
 
+## Coding database
+
+The **Coding** tab shows the codings tested by the community for that ECU: what each bit does, the risk, and on
+which cars it was tested (with a warning if your part number is different). High-risk codings (airbag, brakes,
+driver assistance) need an extra confirmation before writing.
+
+The database is in [`codings/`](codings/) and is licensed **[CC BY-NC-SA 4.0](codings/LICENSE)**: free for everyone,
+**selling it or using it commercially is not allowed**. Tried a coding that works?
+[Send it](https://github.com/Pirrotto/openmqb/issues/new?template=coding.yml).
+
 ## Tested cars
 
 The cars on which OpenMQB has been tried are in the **[compatibility list](COMPATIBILITY.md)**.
@@ -265,6 +275,10 @@ python -m pytest
 
 OpenMQB © 2026 Pirrotto, released under the **[GNU GPL-3.0](LICENSE)** license: you can use, study, modify and
 redistribute it. Modified versions you distribute must stay open source under the same license.
+
+The **coding database** in [`codings/`](codings/) has a different license, **[CC BY-NC-SA 4.0](codings/LICENSE)**:
+free to use and share with attribution, no commercial use, share-alike. © 2026 Pirrotto and the OpenMQB contributors.
+
 Third-party components and data are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 VW, Volkswagen, Skoda, Seat, Cupra and Audi are trademarks of their respective owners. OpenMQB is an independent

@@ -55,6 +55,12 @@
         <p class="hint" data-i18n="coding_hint">Codifica lunga (DID 0600). Ogni riga è un byte: spunta o togli i bit, oppure scrivi il valore esadecimale. Prima di scrivere viene salvato un backup; dopo, il valore viene riletto e confrontato.</p>
         <div class="toolbar"><button id="coding-read" data-i18n="coding_read">Leggi codifica</button><span id="coding-orig" class="mono hint"></span></div>
         <table id="coding" class="hidden"><thead><tr><th>Byte</th><th>Hex</th><th class="bits">7 6 5 4 3 2 1 0</th></tr></thead><tbody></tbody></table>
+        <div id="known-codings" class="panel hidden">
+          <h3 data-i18n="known_title">Codifiche provate dalla community</h3>
+          <p class="hint" data-i18n-html="known_hint">Dal database delle codifiche di OpenMQB (licenza CC BY-NC-SA 4.0: uso gratuito, vietata la vendita). Una codifica provata su un'altra auto può non funzionare sulla tua: controlla codice ricambio e prove.</p>
+          <table id="known"><thead><tr><th data-i18n="th_coding">Codifica</th><th data-i18n="th_pos">Posizione</th><th data-i18n="th_now">Ora</th><th data-i18n="th_risk">Rischio</th><th data-i18n="th_tested">Provata</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+        <p class="hint"><a href="https://github.com/Pirrotto/openmqb/issues/new?template=coding.yml" target="_blank" rel="noopener" data-i18n="send_coding">Hai provato una codifica che funziona? Inviala</a></p>
         <div class="toolbar"><span id="coding-diff" class="mono"></span><button id="coding-write" class="danger hidden" data-i18n="coding_write">Scrivi codifica</button><button id="coding-reset" class="hidden" data-i18n="coding_reset">Annulla modifiche</button></div>
       </div>
 

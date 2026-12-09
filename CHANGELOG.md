@@ -6,6 +6,10 @@
   Error messages, fault code status and the main signal descriptions are translated too
 - Write confirmation accepts `WRITE` as well as `SCRIVI`
 - Signals saved from reverse engineering keep their description in the interface language
+- **Coding database** (`codings/`, license CC BY-NC-SA 4.0: free, no commercial use): the Coding tab shows the
+  codings tested by the community, with risk, tests and part number check; extra confirmation for high-risk codings.
+  New "Tested coding" form on GitHub
+- **Test reports** and [compatibility list](COMPATIBILITY.md) of the cars OpenMQB has been tried on
 
 ## 0.2.0-alpha
 

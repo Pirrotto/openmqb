@@ -65,6 +65,8 @@ MESSAGES: dict[str, dict[str, str]] = {
                          "en": "this backup belongs to ECU {other}, not {ecu}"},
     "backup_part": {"it": "codice ricambio diverso ({current} invece di {saved}): ripristino annullato",
                     "en": "different part number ({current} instead of {saved}): restore cancelled"},
+    "risk_ack": {"it": "questa modifica tocca codifiche ad alto rischio ({names}): serve la conferma in più",
+                 "en": "this change touches high-risk codings ({names}): extra confirmation needed"},
     "nrc_code": {"it": "{text} (codice 0x{code:02X})", "en": "{text} (code 0x{code:02X})"},
 }
 

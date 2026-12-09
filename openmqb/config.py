@@ -74,6 +74,10 @@ def database_path(db: str | Path) -> Path:
     return db
 
 
+def codings_root() -> Path:
+    return ROOT / "codings" if (ROOT / "codings").is_dir() else BUNDLE / "codings"
+
+
 def db_root() -> Path:
     return ROOT / "db" if (ROOT / "db").is_dir() else BUNDLE / "db"
 

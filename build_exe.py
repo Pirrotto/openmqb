@@ -22,6 +22,7 @@ subprocess.run([
     "--distpath", str(ROOT / "build" / "exe"), "--workpath", str(ROOT / "build"), "--specpath", str(ROOT / "build"),
     "--add-data", f"{ROOT / 'openmqb/web/static'}{sep}openmqb/web/static",
     "--add-data", f"{ROOT / 'db'}{sep}db",
+    "--add-data", f"{ROOT / 'codings'}{sep}codings",
     "--hidden-import", "can.interfaces.pcan",
     "--hidden-import", "can.interfaces.slcan",
     "--hidden-import", "can.interfaces.virtual",
@@ -37,6 +38,7 @@ exe = "OpenMQB.exe" if os.name == "nt" else "OpenMQB"
 shutil.move(str(ROOT / "build" / "exe" / exe), OUT / exe)
 shutil.copy(ROOT / "config.yaml", OUT)
 shutil.copytree(ROOT / "db", OUT / "db")
+shutil.copytree(ROOT / "codings", OUT / "codings")
 for d in ("captures", "backups", "logs"):
     (OUT / d).mkdir()
 shutil.copy(ROOT / "README.md", OUT)

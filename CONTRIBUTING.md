@@ -26,6 +26,7 @@ Gladly accepted:
 - **signals verified** on a real car (state model, year and how you verified it)
 - **new signals** found with reverse engineering
 - confirmed ECU **diagnostic IDs**
+- **tested codings** for the [coding database](codings/), only ones you have tried yourself
 - fixes, translations, improvements to the interface and the documentation
 
 Not accepted:
@@ -42,14 +43,15 @@ Not accepted:
 
 ## Contributor License Agreement (CLA)
 
-By opening a pull request and ticking the agreement checkbox, you declare that:
+By opening a pull request, or sending a "Tested coding" issue, and ticking the agreement checkbox, you declare that:
 
 1. the contribution is your own work, or you have the right to submit it, and it contains no third-party material
    under rights incompatible with this agreement;
-2. the contribution is published in the project under the **GPL-3.0** license;
+2. the contribution is published in the project under the **GPL-3.0** license, except contributions to the coding
+   database (`codings/` folder and "Tested coding" issues), which are published under the **CC BY-NC-SA 4.0** license;
 3. you grant **Pirrotto**, author and maintainer of OpenMQB, a perpetual, worldwide, royalty-free, non-exclusive and
    irrevocable license to use, modify, distribute and **license your contribution also under licenses other than
-   GPL-3.0**, including commercial licenses;
+   GPL-3.0 and CC BY-NC-SA 4.0**, including commercial licenses;
 4. you keep all rights to your contribution: you can keep using it as you wish.
 
 Point 3 lets the author offer, in the future, a commercial version of the program alongside the open source one,

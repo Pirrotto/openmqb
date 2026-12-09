@@ -52,8 +52,9 @@ class Confirm(BaseModel):
 
 class WriteBody(BaseModel):
     value: str              # esadecimale, spazi ammessi
-    confirm: str = ""       # deve essere "SCRIVI"
+    confirm: str = ""       # deve essere "SCRIVI" (o "WRITE")
     note: str = ""
+    risk_ack: bool = False  # conferma in più per le codifiche ad alto rischio
 
 
 class RestoreBody(BaseModel):
@@ -297,11 +298,24 @@ def create_app(core: App) -> FastAPI:
                 "value": meta.decode(raw) if meta else raw.hex(" ").upper(),
                 "label": meta.text_label() if meta else ""}
 
+    @api.get("/api/ecus/{address}/codings")
+    def codings(address: str, did: str = "0600", coding: str = "", part: str = ""):
+        num = int(did, 16)
+        current = parse_hex(coding) if coding else None
+        return [e.as_dict(current, part or None) for e in core.codings.for_ecu(address, num)]
+
     @api.post("/api/ecus/{address}/did/{did}/write")
     def write_did(address: str, did: str, body: WriteBody):
         check_confirm(body.confirm)
-        need_diag()
-        return run_diag(core.writer.write, ecu_or_404(address), int(did, 16), parse_hex(body.value), body.note)
+        diag = need_diag()
+        ecu = ecu_or_404(address)
+        num, value = int(did, 16), parse_hex(body.value)
+        if core.codings.for_ecu(ecu.address, num) and not body.risk_ack:
+            old = run_diag(diag.read_did, ecu, num)
+            risky = core.codings.high_risk_changes(ecu.address, old, value, num)
+            if risky:
+                raise HTTPException(428, tr("risk_ack", names=", ".join(text(e.name) or e.id for e in risky)))
+        return run_diag(core.writer.write, ecu, num, value, body.note)
 
     @api.get("/api/backups")
     def backups(address: str | None = None):

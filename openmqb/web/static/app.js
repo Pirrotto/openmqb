@@ -11,7 +11,7 @@ async function api(path, opts = {}) {
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || res.statusText);
+  if (!res.ok) { const err = new Error(data.detail || res.statusText); err.status = res.status; throw err; }
   return data;
 }
 const post = (path, body) => api(path, { method: "POST", body: body || {} });
@@ -60,6 +60,7 @@ async function loadStatus() {
 // ---------------------------------------------------------------- diagnosi
 let ecuState = {};
 let currentEcu = null;
+let currentPart = "";
 
 async function loadEcus() { renderEcus(await api("/api/ecus")); }
 function renderEcus(ecus) {
@@ -91,9 +92,11 @@ async function openEcu(addr, name) {
   $$("#ecus tr").forEach((tr) => tr.classList.toggle("selected", tr.dataset.addr === addr));
   $("#coding").classList.add("hidden"); $("#coding-write").classList.add("hidden"); $("#coding-reset").classList.add("hidden");
   $("#coding-orig").textContent = ""; $("#coding-diff").textContent = ""; $("#did-result").classList.add("hidden");
+  $("#known-codings").classList.add("hidden"); known = []; currentPart = "";
   $("#dids tbody").innerHTML = `<tr><td>${t("reading")}</td></tr>`;
   try {
     const dids = await api(`/api/ecus/${addr}/info`);
+    currentPart = (dids.find((d) => d.did === "F187") || {}).value || "";
     $("#dids tbody").innerHTML = dids.map((d) =>
       `<tr><td class="mono">${esc(d.did)}</td><td>${esc(d.label || d.name)}</td><td class="mono">${d.error ? `<span class="err">${esc(d.error)}</span>` : esc(d.value)}</td></tr>`).join("");
   } catch (e) { $("#dids tbody").innerHTML = `<tr><td class="err">${esc(e.message)}</td></tr>`; }
@@ -129,6 +132,7 @@ $("#coding-read").addEventListener("click", async () => {
     codingOrig = r.raw.split(" ").map((h) => parseInt(h, 16));
     codingNow = codingOrig.slice();
     $("#coding-orig").textContent = t("current_len", { v: r.raw, n: r.length });
+    known = await api(`/api/ecus/${currentEcu}/codings?part=${encodeURIComponent(currentPart)}`).catch(() => []);
     renderCoding();
   } catch (e) { alert(e.message); }
 });
@@ -137,7 +141,12 @@ function renderCoding() {
   $("#coding").classList.remove("hidden");
   $("#coding tbody").innerHTML = codingNow.map((v, i) => {
     const bits = [7, 6, 5, 4, 3, 2, 1, 0].map((b) =>
-      `<input type="checkbox" data-byte="${i}" data-bit="${b}" ${v >> b & 1 ? "checked" : ""} ${((v ^ codingOrig[i]) >> b) & 1 ? 'class="changed"' : ""} title="byte ${i} bit ${b}">`).join("");
+      {
+        const k = known.filter((e) => e.byte === i && e.bits.includes(b));
+        const cls = [((v ^ codingOrig[i]) >> b) & 1 ? "changed" : "", k.length ? "known" : ""].filter(Boolean).join(" ");
+        const title = `byte ${i} bit ${b}` + k.map((e) => " · " + e.name).join("");
+        return `<input type="checkbox" data-byte="${i}" data-bit="${b}" ${v >> b & 1 ? "checked" : ""} ${cls ? `class="${cls}"` : ""} title="${esc(title)}">`;
+      }).join("");
     return `<tr><td class="mono">${i}</td><td><input class="mono" size="3" data-hex="${i}" value="${hex2(v)}"></td><td class="bits"><span class="bitbox">${bits}</span></td></tr>`;
   }).join("");
   $$("#coding input[data-bit]").forEach((c) => c.addEventListener("change", () => {
@@ -150,6 +159,7 @@ function renderCoding() {
     if (!isNaN(v) && v >= 0 && v <= 255) codingNow[+c.dataset.hex] = v;
     renderCoding();
   }));
+  renderKnown();
   const changed = codingNow.some((v, i) => v !== codingOrig[i]);
   $("#coding-diff").textContent = changed ? t("new", { v: codingNow.map(hex2).join(" ") }) : "";
   $("#coding-write").classList.toggle("hidden", !changed);
@@ -157,12 +167,43 @@ function renderCoding() {
   $("#coding-write").disabled = !status.write_enabled;
 }
 $("#coding-reset").addEventListener("click", () => { codingNow = codingOrig.slice(); renderCoding(); });
+
+// --- codifiche provate dalla community ---
+let known = [];
+const isSet = (e, data) => e.byte < data.length && (data[e.byte] & parseInt(e.mask, 16)) === parseInt(e.value, 16);
+const setBits = (byte, mask, value) => (byte & (0xFF ^ mask)) | value;
+function renderKnown() {
+  $("#known-codings").classList.toggle("hidden", !known.length);
+  if (!known.length) return;
+  $("#known tbody").innerHTML = known.map((e, i) => {
+    const on = isSet(e, codingNow), was = isSet(e, codingOrig);
+    const state = `${on ? `<span class="ok">${t("on")}</span>` : `<span class="absent">${t("off")}</span>`}${on !== was ? ` <span class="tag">${t("changed")}</span>` : ""}`;
+    const tested = e.tested.map((x) => `${x.car}: ${t("res_" + x.result)}${x.by ? " (" + x.by + ")" : ""}`).join("\n");
+    const applies = e.applies === false ? ` <span class="err">${t("other_part")}</span>` : e.applies === true ? ` <span class="ok">${t("same_part")}</span>` : "";
+    const single = e.bits.length === 1;
+    const btn = single ? (on ? t("disable") : t("enable")) : on ? t("restore_orig") : t("set");
+    return `<tr><td><b>${esc(e.name)}</b>${e.effect ? `<div class="name">${esc(e.effect)}</div>` : ""}</td>
+      <td class="mono">${esc(e.position)}</td><td>${state}</td>
+      <td><span class="risk risk-${esc(e.risk)}">${t("risk_" + e.risk)}</span></td>
+      <td title="${esc(tested)}">${e.tested.length ? t("tested_n", { n: e.works, total: e.tested.length }) : t("not_tested_yet")}${applies}</td>
+      <td><button class="small" data-known="${i}">${btn}</button></td></tr>`;
+  }).join("");
+  $$("#known [data-known]").forEach((b) => b.addEventListener("click", () => {
+    const e = known[+b.dataset.known], m = parseInt(e.mask, 16), v = parseInt(e.value, 16);
+    const on = isSet(e, codingNow);
+    if (e.bits.length === 1) codingNow[e.byte] = setBits(codingNow[e.byte], m, on ? 0 : v);
+    else codingNow[e.byte] = setBits(codingNow[e.byte], m, on ? codingOrig[e.byte] & m : v);
+    renderCoding();
+  }));
+}
 $("#coding-write").addEventListener("click", async () => {
   const diff = codingNow.map((v, i) => v !== codingOrig[i] ? `byte ${i}: ${hex2(codingOrig[i])} → ${hex2(v)}` : null).filter(Boolean).join("\n");
   const word = askConfirm(t("coding_confirm", { ecu: currentEcu, diff }));
   if (!word) return;
+  const risky = known.filter((e) => e.risk === "high" && isSet(e, codingNow) !== isSet(e, codingOrig));
+  if (risky.length && !confirm(t("risk_confirm", { names: risky.map((e) => e.name).join(", ") }))) return;
   try {
-    const r = await post(`/api/ecus/${currentEcu}/did/0600/write`, { value: codingNow.map(hex2).join(""), confirm: word, note: t("coding_note") });
+    const r = await post(`/api/ecus/${currentEcu}/did/0600/write`, { value: codingNow.map(hex2).join(""), confirm: word, note: t("coding_note"), risk_ack: risky.length > 0 });
     alert(r.changed ? t("coding_done", { b: r.backup }) : t("no_change"));
     codingOrig = codingNow.slice();
     $("#coding-orig").textContent = t("current", { v: codingNow.map(hex2).join(" ") });

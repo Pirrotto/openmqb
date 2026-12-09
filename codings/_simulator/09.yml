@@ -1,0 +1,29 @@
+# ESEMPI FINTI per il simulatore (OpenMQB --sim). Non sono codifiche reali: non usarli su un'auto.
+# FAKE EXAMPLES for the simulator only. Not real codings: do not use them on a car.
+ecu: '09'
+did: 0x0600
+entries:
+  - id: sim_daytime_lights
+    byte: 2
+    bit: 0
+    name: {it: 'Luci diurne (esempio del simulatore)', en: 'Daytime running lights (simulator example)'}
+    effect: {it: 'Esempio: accende le luci diurne', en: 'Example: switches the daytime running lights on'}
+    risk: low
+    tested:
+      - {car: 'Simulatore OpenMQB', result: works, by: Pirrotto}
+  - id: sim_comfort_blink
+    byte: 3
+    mask: 0x06
+    value: 0x04
+    name: {it: 'Frecce comfort: 5 lampeggi (esempio)', en: 'Comfort indicators: 5 flashes (example)'}
+    effect: {it: 'Esempio di valore su più bit', en: 'Example of a multi-bit value'}
+    risk: low
+    tested:
+      - {car: 'Simulatore OpenMQB', result: works, by: Pirrotto}
+  - id: sim_high_risk
+    byte: 4
+    bit: 7
+    name: {it: 'Esempio ad alto rischio (non reale)', en: 'High-risk example (not real)'}
+    effect: {it: 'Mostra la conferma in più richiesta per le codifiche delicate', en: 'Shows the extra confirmation required for delicate codings'}
+    risk: high
+    tested: []

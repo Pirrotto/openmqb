@@ -13,6 +13,7 @@ comment there to give ideas or to help.
 - Reverse engineering: comparison of several captures, saving the signals found
 - MQB Evo and MQB platforms, selectable from the interface
 - English and Italian interface
+- Coding database (CC BY-NC-SA 4.0) shown in the Coding tab, test reports and compatibility list
 - PCAN, CANable and J2534 adapters (including VAS interfaces with a J2534 driver)
 - Simulator, 64- and 32-bit Windows executables, logs for bug reports
 
@@ -35,7 +36,7 @@ comment there to give ideas or to help.
 - Service interval reset
 - New battery registration
 - Basic settings and actuator tests (UDS routines 0x31 and 0x2F)
-- Coding help: byte and bit descriptions collected from the community
+- More codings in the [coding database](codings/), collected from the community
 
 ### 4. More cars and more adapters
 - Other platforms: MLB and PQ (opendbc already has starting files). MQB and MQB Evo are already in
