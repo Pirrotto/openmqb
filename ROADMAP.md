@@ -2,6 +2,9 @@
 
 OpenMQB is in **alpha**: the main features are there, but none has been tested on a real car yet.
 
+Each next step has its own issue with the [`roadmap` label](https://github.com/Pirrotto/openmqb/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap):
+comment there to give ideas or to help.
+
 ## Done
 
 - UDS diagnostics from the OBD port: ECU scan, identification, fault codes
