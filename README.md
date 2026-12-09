@@ -55,7 +55,7 @@ OpenMQBevo è pensato per Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV, Audi A3 
 | Computer | Windows 10 o 11 | Linux funziona da sorgente |
 | Adattatore | **[PEAK PCAN-USB FD](https://www.peak-system.com/PCAN-USB-FD.365.0.html)** | Driver ufficiali, modalità solo ascolto via hardware. Il modello **FD** serve per i bus interni delle MQB Evo, che usano CAN FD |
 | Alternativa economica | CANable 2.0 con firmware slcan | Solo CAN classico: va bene per la diagnosi OBD, non per i bus interni |
-| Interfacce VAS | **VAS 5054A, VAS 6154** e altre interfacce **J2534 / PassThru** (Tactrix OpenPort, Mongoose, VCX…) | Tramite il driver J2534 dell'interfaccia: diagnosi, codifiche e reverse engineering sui bus CAN classici. Niente CAN FD (limite di J2534) |
+| Interfacce VAS | Interfacce **J2534 / PassThru**: VAS 5054A e VAS 6154 se il loro driver ha la parte J2534, Tactrix OpenPort, Mongoose, VCX… | Diagnosi, codifiche e reverse engineering sui bus CAN classici. Niente CAN FD (limite di J2534). **VAS 6154A: probabilmente non funziona**, perché il suo driver non risulta avere la parte J2534 (vedi sotto) |
 | Cavo | OBD-II → DB9 compatibile PEAK | Pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = massa |
 | Bus interni (facoltativo) | Cablaggio a Y per il gateway J533 | Per i dati live, senza tagliare fili |
 
@@ -67,7 +67,7 @@ Per provare il programma **non serve niente**: c'è un simulatore incluso.
 
 1. Scarica lo zip dalla pagina **[Releases](https://github.com/Pirrotto/openmqbevo/releases)**:
    - **`OpenMQBevo-windows-x64.zip`**: per PCAN, CANable e interfacce J2534 con driver a 64 bit (consigliato)
-   - **`OpenMQBevo-windows-x86.zip`**: per **VAS 5054A, VAS 6154** e le altre interfacce J2534 con driver a **32 bit**
+   - **`OpenMQBevo-windows-x86.zip`**: per le interfacce J2534 con driver a **32 bit** (per esempio alcune VAS)
 2. Estrai lo zip dove vuoi, per esempio sul desktop
 3. Installa il driver dell'adattatore:
    - **PEAK**: "PEAK-System Driver Setup" da peak-system.com
@@ -131,8 +131,10 @@ Da sorgente, usa `python -m openmqbevo` al posto di `OpenMQBevo.exe`.
 
 ### Interfacce VAS e J2534
 
-Le interfacce **VAS 5054A** e **VAS 6154** funzionano tramite il loro **driver J2534 (PassThru)**, come qualsiasi altra
-interfaccia J2534.
+Le interfacce VAS funzionano **solo se il loro driver installa la parte J2534 (PassThru)**, come qualsiasi altra
+interfaccia J2534. Per VAS 5054A e VAS 6154 dipende dal driver: `OpenMQBevo.exe interfaces` mostra se c'è.
+La **VAS 6154A** usa i driver di ODIS (D-PDU API) e non risulta avere un driver J2534: probabilmente non comparirà.
+Nessuna di queste combinazioni è ancora stata provata: se hai una VAS, [segnala il risultato](https://github.com/Pirrotto/openmqbevo/issues/new/choose).
 
 1. Installa il driver dell'interfaccia, con la parte J2534
 2. Apri un terminale nella cartella di OpenMQBevo ed esegui `OpenMQBevo.exe interfaces`: compaiono le interfacce installate,

@@ -27,7 +27,7 @@ body:
     id: adapter
     attributes:
       label: Adattatore
-      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, VAS 5054A (J2534), VAS 6154 (J2534), Altra interfaccia J2534, Solo simulatore, Altro]
+      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, VAS 5054A (J2534), VAS 6154 (J2534), VAS 6154A, Altra interfaccia J2534, Solo simulatore, Altro]
     validations:
       required: true
   - type: dropdown

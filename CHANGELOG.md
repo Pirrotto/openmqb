@@ -12,5 +12,5 @@ Prima versione pubblica. Provata solo con il simulatore.
 - Reverse engineering: confronto di più catture, ordinamento dei candidati, salvataggio dei segnali nel database
 - Ricerca nel database ed export DBC
 - Modalità solo ascolto per i bus interni, supporto CAN FD con PCAN-USB FD
-- Interfacce **J2534 / PassThru**: VAS 5054A, VAS 6154 (con driver J2534) e altre. Comando `interfaces` per elencarle; eseguibile anche a 32 bit per i driver a 32 bit
+- Interfacce **J2534 / PassThru**, comprese le VAS se il loro driver ha la parte J2534 (la VAS 6154A probabilmente no). Comando `interfaces` per elencarle; eseguibile anche a 32 bit per i driver a 32 bit
 - Simulatore, avvio con doppio clic, eseguibile Windows, log per le segnalazioni

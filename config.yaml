@@ -3,7 +3,7 @@
 interface:
   # pcan    = PEAK PCAN-USB / PCAN-USB FD (consigliato su Windows)
   # slcan   = CANable / adattatori seriali slcan (porta COM)
-  # j2534   = interfacce SAE J2534 / PassThru: VAS 5054A, VAS 6154 (con driver J2534),
+  # j2534   = interfacce SAE J2534 / PassThru: VAS con driver J2534 (non la 6154A),
   #           Tactrix OpenPort, Mongoose, VCX... Elenco: OpenMQBevo.exe interfaces
   # virtual = nessun hardware, solo per prove con il simulatore
   type: pcan
