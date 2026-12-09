@@ -24,6 +24,7 @@ signals:
     units: km
     label:
       it: Chilometraggio
+      en: Mileage
   UH_Jahr:
     start: 28
     length: 7

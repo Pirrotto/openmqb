@@ -104,6 +104,7 @@ signals:
     type: bool
     label:
       it: Interruttore retromarcia
+      en: Reverse light switch
   BCM1_MH_Schalter:
     start: 31
     length: 1

@@ -3,6 +3,8 @@
 """Formattazione dei codici guasto UDS (3 byte) e dello stato."""
 from __future__ import annotations
 
+from .i18n import DTC_STATUS, lang
+
 STATUS_BITS = {
     0x01: "testFailed",
     0x02: "testFailedThisOperationCycle",
@@ -13,14 +15,6 @@ STATUS_BITS = {
     0x40: "testNotCompletedThisOperationCycle",
     0x80: "warningIndicatorRequested",
 }
-
-STATUS_IT = {
-    "testFailed": "guasto presente ora",
-    "pending": "in osservazione",
-    "confirmed": "memorizzato",
-    "warningIndicatorRequested": "spia accesa",
-}
-
 
 def sae_code(dtc_id: int) -> str:
     """0x123456 -> 'P1234-56' (primi 2 byte in formato SAE, terzo = tipo di guasto)."""
@@ -34,6 +28,6 @@ def describe_status(status: int) -> dict:
     return {
         "raw": f"{status:02X}",
         "flags": flags,
-        "summary": ", ".join(STATUS_IT[f] for f in flags if f in STATUS_IT) or "—",
+        "summary": ", ".join(DTC_STATUS[f][lang()] for f in flags if f in DTC_STATUS) or "—",
         "active": bool(status & 0x01),
     }

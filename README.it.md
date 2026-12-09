@@ -22,7 +22,7 @@ Creato da **[Pirrotto](https://github.com/Pirrotto)** · Open source con licenza
 
 OpenMQB è pensato per le auto del gruppo VW su piattaforma **MQB Evo** (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
 Audi A3 8Y…) e **MQB** (Golf 7, Skoda Octavia III, Leon III, Audi A3 8V, Passat B8, Tiguan II…). La piattaforma si
-sceglie in alto nell'interfaccia. Si usa dal browser, in italiano, e mette insieme quattro strumenti:
+sceglie in alto nell'interfaccia. Si usa dal browser, in italiano o in inglese (si sceglie in alto), e mette insieme quattro strumenti:
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ sceglie in alto nell'interfaccia. Si usa dal browser, in italiano, e mette insie
 - **Scrittura disattivata di default**: per scrivere codifiche o DID bisogna attivarla apposta in `config.yaml`
 - **Backup prima di ogni scrittura** in `backups/`, insieme a codice ricambio, versione software e telaio
 - **Verifica**: dopo la scrittura il valore viene riletto e confrontato
-- **Conferma esplicita**: per ogni scrittura bisogna digitare `SCRIVI`
+- **Conferma esplicita**: per ogni scrittura bisogna digitare `SCRIVI` (`WRITE` in inglese)
 - **Ripristino** con un clic, solo sulla stessa centralina (stesso codice ricambio)
 - **Solo ascolto** sui bus interni: il programma non trasmette niente. Lo impedisce sia l'adattatore sia il software
 - **Nessun aggiramento di SFD**: le centraline protette rifiutano la scrittura e il programma spiega il motivo.
@@ -197,6 +197,7 @@ Tutto è in `config.yaml`, accanto all'eseguibile:
 | `interface.channel` | `PCAN_USBBUS1`, la porta COM per slcan (es. `COM5`), o parte del nome per j2534 (es. `VAS`) |
 | `interface.dll` | solo j2534, facoltativo: percorso della DLL se il driver non è registrato |
 | `interface.fd` | `false` per la presa OBD, `true` per i bus interni CAN FD |
+| `language` | `it` o `en`. Si cambia anche in alto nell'interfaccia |
 | `mode` | `diag` (presa OBD) oppure `listen` (solo ascolto) |
 | `platform` | `mqb_evo` (Golf 8, Octavia IV…) o `mqb` (Golf 7, Octavia III…). Si cambia anche dall'interfaccia, o con `--platform mqb` |
 | `bus` | bus a cui sei collegato, per dare un nome ai messaggi (oggi `ext`) |

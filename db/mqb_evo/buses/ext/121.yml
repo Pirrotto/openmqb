@@ -8,6 +8,7 @@ source: opendbc (vw_mqbevo.dbc, MIT)
 verified: false
 label:
   it: Pedale acceleratore
+  en: Accelerator pedal
 signals:
   CHECKSUM:
     start: 0
@@ -18,6 +19,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER:
     start: 8
     length: 4
@@ -27,6 +29,7 @@ signals:
     max: 255
     label:
       it: Contatore messaggio
+      en: Message counter
   MO_Fahrpedalrohwert_01:
     start: 12
     length: 8
@@ -38,6 +41,7 @@ signals:
     units: '%'
     label:
       it: Pedale acceleratore
+      en: Accelerator pedal
   MO_QBit_Fahrpedalwerte_01:
     start: 20
     length: 1

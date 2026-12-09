@@ -21,6 +21,8 @@ from typing import Any
 
 import yaml
 
+from . import i18n
+
 
 # --------------------------------------------------------------------------- YAML
 class HexInt(int):
@@ -47,12 +49,19 @@ def dump_yaml(doc: dict) -> str:
     return yaml.dump(doc, Dumper=_Dumper, allow_unicode=True, sort_keys=False, width=120)
 
 
-def text(d: dict | str | None, lang: str = "it") -> str:
+def text(d: dict | str | None, lang: str | None = None) -> str:
+    """Testo nella lingua richiesta (predefinita: quella della richiesta in corso).
+
+    In inglese non si ripiega sull'italiano: senza etichetta inglese resta il nome VW.
+    """
     if not d:
         return ""
     if isinstance(d, str):
         return d
-    return d.get(lang) or d.get("en") or next(iter(d.values()), "")
+    lg = i18n.lang(lang)
+    if lg == "en":
+        return d.get("en") or ""
+    return d.get(lg) or d.get("en") or next(iter(d.values()), "")
 
 
 # --------------------------------------------------------------------------- diagnosi
@@ -64,7 +73,7 @@ class Ecu:
     response: int
     verified: bool = False
 
-    def label(self, lang: str = "it") -> str:
+    def label(self, lang: str | None = None) -> str:
         return text(self.name, lang) or self.address
 
 
@@ -82,6 +91,9 @@ class Did:
         if self.type == "uint":
             return str(int.from_bytes(data, "big"))
         return data.hex(" ").upper()
+
+    def text_label(self, lang: str | None = None) -> str:
+        return text(self.label, lang) or self.name
 
 
 # --------------------------------------------------------------------------- segnali
@@ -191,7 +203,7 @@ class Frame:
     def id_hex(self) -> str:
         return f"{self.id:08X}" if self.extended else f"{self.id:03X}"
 
-    def decode(self, data: bytes, lang: str = "it") -> list[dict]:
+    def decode(self, data: bytes, lang: str | None = None) -> list[dict]:
         selector = None
         for s in self.signals:
             if s.mux == "M":
@@ -263,7 +275,7 @@ class Database:
         for ecu in self.ecus:
             if ecu.address == address:
                 return ecu
-        raise KeyError(f"centralina {address} non presente nel database")
+        raise KeyError(i18n.tr("ecu_missing", address=address))
 
     def did(self, did: int) -> Did | None:
         return next((d for d in self.dids if d.did == did), None)

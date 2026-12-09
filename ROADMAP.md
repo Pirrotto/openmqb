@@ -2,13 +2,14 @@
 
 OpenMQB is in **alpha**: the main features are there, but none has been tested on a real car yet.
 
-## Done (0.2.0-alpha)
+## Done
 
 - UDS diagnostics from the OBD port: ECU scan, identification, fault codes
 - Coding and DIDs with backup, verification and restore
 - Live data with a database of about 1200 MQB Evo and 1300 MQB signals, charts, DBC export
 - Reverse engineering: comparison of several captures, saving the signals found
 - MQB Evo and MQB platforms, selectable from the interface
+- English and Italian interface
 - PCAN, CANable and J2534 adapters (including VAS interfaces with a J2534 driver)
 - Simulator, 64- and 32-bit Windows executables, logs for bug reports
 
@@ -42,7 +43,7 @@ OpenMQB is in **alpha**: the main features are there, but none has been tested o
 - Several buses at once (several adapters)
 
 ### 5. Convenience
-- **English user interface** (and other languages)
+- More interface languages (German, Spanish…) and English descriptions for more signals
 - Raspberry Pi logger and phone dashboard
 - Linux and macOS packages
 - Signed executable and automatic updates

@@ -8,6 +8,7 @@ source: opendbc (vw_mqb.dbc, MIT)
 verified: false
 label:
   it: Temperature motore
+  en: Engine temperatures
 signals:
   MO_QBit_Ansaugluft_Temp:
     start: 0
@@ -58,6 +59,7 @@ signals:
     units: °C
     label:
       it: Temperatura aria aspirata
+      en: Intake air temperature
   MO_Oel_Temp:
     start: 16
     length: 8
@@ -69,6 +71,7 @@ signals:
     units: °C
     label:
       it: Temperatura olio
+      en: Oil temperature
   MO_Kuehlmittel_Temp:
     start: 24
     length: 8
@@ -81,6 +84,7 @@ signals:
     units: °C
     label:
       it: Temperatura liquido di raffreddamento
+      en: Coolant temperature
   MO_Hoeheninfo:
     start: 32
     length: 8

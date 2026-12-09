@@ -5,7 +5,7 @@
 Thanks for helping! This version has been tested **only with the simulator**: your test on a real car is the first
 one. Follow the tests **in order**: the first ones only read, the last ones write.
 
-The interface is in Italian: the Italian button names are given in *italics*.
+At the top of the page you can switch the interface to English. Button names below are the English ones.
 
 ## Before you start
 
@@ -27,7 +27,7 @@ The interface is in Italian: the Italian button names are given in *italics*.
       `logs\interfacce-<date>.txt` to an "Interface support" issue
 
 ### 2. ECU scan
-- [ ] *Cerca centraline* (scan ECUs): write down which ones answer
+- [ ] *Scan ECUs*: write down which ones answer
 - [ ] Compare with VCDS or OBDeleven if you have them: are ECUs missing? are there extra ones?
 - [ ] If an ECU uses CAN IDs other than those shown, report it
 
@@ -48,7 +48,7 @@ The interface is in Italian: the Italian button names are given in *italics*.
 - [ ] Set `allow_write: true`
 - [ ] Choose a change you know well and know how to undo, for example a coding you have already changed with VCDS or OBDeleven
 - [ ] First, save the original coding with your usual tool as well
-- [ ] Write with OpenMQB, then check that the backup appears in *Diagnosi → Backup*
+- [ ] Write with OpenMQB, then check that the backup appears in *Diagnostics → Backup*
 - [ ] Restore the backup and check with VCDS or OBDeleven that the value is back to the original
 - [ ] On an SFD-protected ECU, is the refusal message clear?
 

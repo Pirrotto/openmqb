@@ -11,6 +11,8 @@ from pathlib import Path
 
 import can
 
+from .database import text
+
 
 @dataclass
 class FrameStats:
@@ -235,7 +237,8 @@ def compare_captures(baselines, actions, db=None, bus: str | None = None) -> lis
                 le_bits = {i * 8 + bit for i, bit in bits}
                 for s in frame.signals:
                     if s.little_endian and le_bits & set(range(s.start, s.start + s.length)):
-                        known.append(s.name + (f" ({s.label['it']})" if s.label and s.label.get("it") else ""))
+                        label = text(s.label)
+                        known.append(s.name + (f" ({label})" if label else ""))
         le = sorted(i * 8 + bit for i, bit in bits)
         out.append({
             "id": arb,

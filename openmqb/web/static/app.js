@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 
 async function api(path, opts = {}) {
   const res = await fetch(path, {
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Lang": LANG },
     ...opts,
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
@@ -36,24 +36,23 @@ $$(".subtabs button").forEach((b) =>
 
 // ---------------------------------------------------------------- stato
 let status = {};
-const SIM_LABELS = { brake: "pedale freno", indicator: "freccia sinistra", door: "porta conducente", seat_heating: "riscaldamento sedile (frame sconosciuto)" };
 async function loadStatus() {
   status = await api("/api/status");
   $("#version").textContent = `OpenMQB ${status.version}`;
   const el = $("#status");
-  el.textContent = (status.simulator ? "SIMULATORE · " : "") + (status.mode === "listen" ? "solo ascolto" : "diagnosi OBD") + " · " + status.interface;
+  el.textContent = (status.simulator ? t("simulator") + " · " : "") + (status.mode === "listen" ? t("listen") : t("obd")) + " · " + status.interface;
   el.classList.toggle("sim", status.simulator);
   $("#diag-disabled").classList.toggle("hidden", status.mode !== "listen");
   $("#scan").disabled = status.mode === "listen";
   $$(".write-off").forEach((e) => e.classList.toggle("hidden", status.write_enabled));
   $("#did-write").disabled = !status.write_enabled;
-  $("#db-info").innerHTML = `Bus <b>${esc(status.bus)}</b>: ${esc(status.bus_label)} · <b>${status.frames_in_db}</b> messaggi nel database. ` +
-    `<span class="hint">Fonte principale: opendbc (comma.ai, licenza MIT). Tutto da verificare sulla propria auto.</span>`;
+  $("#db-info").innerHTML = t("db_info", { bus: esc(status.bus), label: esc(status.bus_label), n: status.frames_in_db });
   if (status.simulator) {
     const box = $("#sim-controls");
     box.classList.remove("hidden");
-    box.innerHTML = "<b>Simulatore:</b>" + status.sim_controls.map((k) =>
-      `<label><input type="checkbox" data-sim="${k}"> ${esc(SIM_LABELS[k] || k)}</label>`).join("");
+    const on = new Set($$("#sim-controls input:checked").map((i) => i.dataset.sim));
+    box.innerHTML = `<b>${t("sim_title")}</b>` + status.sim_controls.map((k) =>
+      `<label><input type="checkbox" data-sim="${k}"${on.has(k) ? " checked" : ""}> ${esc(t("sim_" + k))}</label>`).join("");
     box.querySelectorAll("input").forEach((i) => i.addEventListener("change", () => post("/api/sim", { [i.dataset.sim]: i.checked })));
   }
 }
@@ -66,22 +65,22 @@ async function loadEcus() { renderEcus(await api("/api/ecus")); }
 function renderEcus(ecus) {
   $("#ecus tbody").innerHTML = ecus.map((e) => {
     const st = ecuState[e.address];
-    const label = st === undefined ? "<span class='absent'>non cercata</span>" : st ? "<span class='ok'>risponde</span>" : "<span class='absent'>nessuna risposta</span>";
-    return `<tr class="clickable" data-addr="${esc(e.address)}" data-name="${esc(e.name)}"><td class="mono">${esc(e.address)}</td><td>${esc(e.name)}${e.verified ? "" : " <span class='hint'>(ID da verificare)</span>"}</td>
-      <td class="mono">${esc(e.request)} → ${esc(e.response)}</td><td>${label}</td><td><button class="small">Apri</button></td></tr>`;
+    const label = st === undefined ? `<span class='absent'>${t("not_scanned")}</span>` : st ? `<span class='ok'>${t("responds")}</span>` : `<span class='absent'>${t("no_response")}</span>`;
+    return `<tr class="clickable" data-addr="${esc(e.address)}" data-name="${esc(e.name)}"><td class="mono">${esc(e.address)}</td><td>${esc(e.name)}${e.verified ? "" : ` <span class='hint'>${t("id_unverified")}</span>`}</td>
+      <td class="mono">${esc(e.request)} → ${esc(e.response)}</td><td>${label}</td><td><button class="small">${t("open")}</button></td></tr>`;
   }).join("");
   $$("#ecus tr[data-addr]").forEach((tr) => tr.addEventListener("click", () => openEcu(tr.dataset.addr, tr.dataset.name)));
 }
 
 $("#scan").addEventListener("click", async () => {
   const btn = $("#scan");
-  btn.disabled = true; btn.textContent = "Ricerca in corso…";
+  btn.disabled = true; btn.textContent = t("scanning");
   try {
     const res = await api("/api/ecus/scan");
     res.forEach((e) => (ecuState[e.address] = e.present));
     renderEcus(res);
   } catch (e) { alert(e.message); }
-  btn.disabled = false; btn.textContent = "Cerca centraline";
+  btn.disabled = false; btn.textContent = t("scan");
 });
 
 async function openEcu(addr, name) {
@@ -92,7 +91,7 @@ async function openEcu(addr, name) {
   $$("#ecus tr").forEach((tr) => tr.classList.toggle("selected", tr.dataset.addr === addr));
   $("#coding").classList.add("hidden"); $("#coding-write").classList.add("hidden"); $("#coding-reset").classList.add("hidden");
   $("#coding-orig").textContent = ""; $("#coding-diff").textContent = ""; $("#did-result").classList.add("hidden");
-  $("#dids tbody").innerHTML = "<tr><td>lettura…</td></tr>";
+  $("#dids tbody").innerHTML = `<tr><td>${t("reading")}</td></tr>`;
   try {
     const dids = await api(`/api/ecus/${addr}/info`);
     $("#dids tbody").innerHTML = dids.map((d) =>
@@ -102,23 +101,24 @@ async function openEcu(addr, name) {
 }
 
 async function loadDtcs() {
-  $("#dtcs tbody").innerHTML = "<tr><td colspan=3>lettura…</td></tr>";
+  $("#dtcs tbody").innerHTML = `<tr><td colspan=3>${t("reading")}</td></tr>`;
   try {
     const dtcs = await api(`/api/ecus/${currentEcu}/dtcs`);
     $("#dtcs tbody").innerHTML = dtcs.length ? dtcs.map((d) =>
       `<tr><td class="mono">${esc(d.code)}</td><td class="mono">${esc(d.raw)}</td><td>${esc(d.status.summary)} <span class="hint mono">(${esc(d.status.raw)})</span></td></tr>`).join("")
-      : "<tr><td colspan=3 class='ok'>Nessun codice guasto</td></tr>";
+      : `<tr><td colspan=3 class='ok'>${t("no_dtc")}</td></tr>`;
   } catch (e) { $("#dtcs tbody").innerHTML = `<tr><td colspan=3 class="err">${esc(e.message)}</td></tr>`; }
 }
 $("#dtc-reload").addEventListener("click", loadDtcs);
 $("#dtc-clear").addEventListener("click", async () => {
-  if (!confirm(`Cancellare tutti i codici guasto della centralina ${currentEcu}?\n\nAnnota prima i codici: una volta cancellati non si recuperano.`)) return;
+  if (!confirm(t("dtc_confirm", { ecu: currentEcu }))) return;
   try { await post(`/api/ecus/${currentEcu}/dtcs/clear`, { confirm: true }); loadDtcs(); } catch (e) { alert(e.message); }
 });
 
 function askConfirm(msg) {
-  const word = prompt(msg + "\n\nPer confermare scrivi SCRIVI");
-  return word && word.trim().toUpperCase() === "SCRIVI" ? "SCRIVI" : null;
+  const w = t("confirm_word");
+  const word = prompt(msg + "\n\n" + t("confirm_type", { word: w }));
+  return word && word.trim().toUpperCase() === w ? w : null;
 }
 
 // --- codifica ---
@@ -128,7 +128,7 @@ $("#coding-read").addEventListener("click", async () => {
     const r = await api(`/api/ecus/${currentEcu}/did/0600`);
     codingOrig = r.raw.split(" ").map((h) => parseInt(h, 16));
     codingNow = codingOrig.slice();
-    $("#coding-orig").textContent = `Attuale: ${r.raw} (${r.length} byte)`;
+    $("#coding-orig").textContent = t("current_len", { v: r.raw, n: r.length });
     renderCoding();
   } catch (e) { alert(e.message); }
 });
@@ -151,7 +151,7 @@ function renderCoding() {
     renderCoding();
   }));
   const changed = codingNow.some((v, i) => v !== codingOrig[i]);
-  $("#coding-diff").textContent = changed ? "Nuova: " + codingNow.map(hex2).join(" ") : "";
+  $("#coding-diff").textContent = changed ? t("new", { v: codingNow.map(hex2).join(" ") }) : "";
   $("#coding-write").classList.toggle("hidden", !changed);
   $("#coding-reset").classList.toggle("hidden", !changed);
   $("#coding-write").disabled = !status.write_enabled;
@@ -159,38 +159,38 @@ function renderCoding() {
 $("#coding-reset").addEventListener("click", () => { codingNow = codingOrig.slice(); renderCoding(); });
 $("#coding-write").addEventListener("click", async () => {
   const diff = codingNow.map((v, i) => v !== codingOrig[i] ? `byte ${i}: ${hex2(codingOrig[i])} → ${hex2(v)}` : null).filter(Boolean).join("\n");
-  const word = askConfirm(`Scrivere la nuova codifica nella centralina ${currentEcu}?\n\n${diff}\n\nPrima verrà salvato un backup.`);
+  const word = askConfirm(t("coding_confirm", { ecu: currentEcu, diff }));
   if (!word) return;
   try {
-    const r = await post(`/api/ecus/${currentEcu}/did/0600/write`, { value: codingNow.map(hex2).join(""), confirm: word, note: "codifica" });
-    alert(r.changed ? `Codifica scritta e verificata.\nBackup: ${r.backup}` : "Nessuna modifica.");
+    const r = await post(`/api/ecus/${currentEcu}/did/0600/write`, { value: codingNow.map(hex2).join(""), confirm: word, note: t("coding_note") });
+    alert(r.changed ? t("coding_done", { b: r.backup }) : t("no_change"));
     codingOrig = codingNow.slice();
-    $("#coding-orig").textContent = `Attuale: ${codingNow.map(hex2).join(" ")}`;
+    $("#coding-orig").textContent = t("current", { v: codingNow.map(hex2).join(" ") });
     renderCoding();
-  } catch (e) { alert("Scrittura non eseguita:\n" + e.message); }
+  } catch (e) { alert(t("write_failed", { e: e.message })); }
 });
 
 // --- DID ---
 $("#did-read").addEventListener("click", async () => {
   const did = $("#did-num").value.trim();
-  if (!/^[0-9a-fA-F]{1,4}$/.test(did)) return alert("DID non valido: 1-4 cifre esadecimali");
+  if (!/^[0-9a-fA-F]{1,4}$/.test(did)) return alert(t("did_invalid"));
   try {
     const r = await api(`/api/ecus/${currentEcu}/did/${did}`);
     $("#did-result").classList.remove("hidden");
-    $("#did-label").textContent = `${r.did}${r.label ? " · " + r.label : ""} (${r.length} byte):`;
+    $("#did-label").textContent = `${r.did}${r.label ? " · " + r.label : ""} (${r.length} ${t("bytes")}):`;
     $("#did-value").textContent = r.value !== r.raw ? `${r.value}  [${r.raw}]` : r.raw;
     $("#did-new").value = r.raw;
   } catch (e) { $("#did-result").classList.add("hidden"); alert(e.message); }
 });
 $("#did-write").addEventListener("click", async () => {
   const did = $("#did-num").value.trim();
-  const word = askConfirm(`Scrivere ${$("#did-new").value} nel DID ${did} della centralina ${currentEcu}?\n\nPrima verrà salvato un backup.`);
+  const word = askConfirm(t("did_confirm", { v: $("#did-new").value, did, ecu: currentEcu }));
   if (!word) return;
   try {
     const r = await post(`/api/ecus/${currentEcu}/did/${did}/write`, { value: $("#did-new").value, confirm: word, note: `DID ${did}` });
-    alert(r.changed ? `Scritto e verificato.\nBackup: ${r.backup}` : "Nessuna modifica.");
+    alert(r.changed ? t("did_done", { b: r.backup }) : t("no_change"));
     $("#did-read").click();
-  } catch (e) { alert("Scrittura non eseguita:\n" + e.message); }
+  } catch (e) { alert(t("write_failed", { e: e.message })); }
 });
 
 // --- backup ---
@@ -198,16 +198,16 @@ async function loadBackups() {
   const list = await api(`/api/backups?address=${currentEcu}`);
   $("#backups tbody").innerHTML = list.length ? list.map((b) =>
     `<tr><td>${esc(b.date)}</td><td class="mono">${esc(b.did)}</td><td class="mono">${esc(b.value)}</td><td class="mono">${esc(b.part_number || "")}</td><td>${esc(b.note || "")}</td>
-     <td><button class="small danger" data-restore="${esc(b.file)}">Ripristina</button></td></tr>`).join("")
-    : "<tr><td colspan=6 class='hint'>Nessun backup per questa centralina</td></tr>";
+     <td><button class="small danger" data-restore="${esc(b.file)}">${t("restore")}</button></td></tr>`).join("")
+    : `<tr><td colspan=6 class='hint'>${t("no_backup")}</td></tr>`;
   $$("#backups [data-restore]").forEach((btn) => btn.addEventListener("click", async () => {
-    const word = askConfirm(`Ripristinare il valore salvato in ${btn.dataset.restore}?`);
+    const word = askConfirm(t("restore_confirm", { f: btn.dataset.restore }));
     if (!word) return;
     try {
       const r = await post(`/api/ecus/${currentEcu}/restore`, { file: btn.dataset.restore, confirm: word });
-      alert(r.changed ? `Ripristinato e verificato.\nNuovo backup del valore precedente: ${r.backup}` : "Il valore era già quello del backup.");
+      alert(r.changed ? t("restore_done", { b: r.backup }) : t("restore_same"));
       loadBackups();
-    } catch (e) { alert("Ripristino non eseguito:\n" + e.message); }
+    } catch (e) { alert(t("restore_failed", { e: e.message })); }
   }));
 }
 
@@ -221,8 +221,8 @@ async function pollFrames() {
   if (activeTab === "live" || activeTab === "re") {
     try {
       const snap = await api("/api/frames");
-      $("#live-stats").textContent = `${snap.total} frame · ${snap.ids} ID · ${snap.uptime_s} s`;
-      if (snap.recording !== null) $("#rec-state").textContent = `Registrazione "${snap.recording}": ${snap.recorded} frame`;
+      $("#live-stats").textContent = t("live_stats", { total: snap.total, ids: snap.ids, s: snap.uptime_s });
+      if (snap.recording !== null) $("#rec-state").textContent = t("recording", { name: snap.recording, n: snap.recorded });
       if (activeTab === "live") {
         const f = $("#filter").value.trim().toUpperCase();
         const onlyUnknown = $("#only-unknown").checked;
@@ -232,7 +232,7 @@ async function pollFrames() {
             const sel = selected && selected.id_hex === x.id_hex && selected.ext === x.extended;
             const long = x.dlc > 8 ? `<span class="tag">FD ${x.dlc}</span>` : "";
             return `<tr class="clickable${sel ? " selected" : ""}" data-id="${x.id_hex}" data-ext="${x.extended ? 1 : 0}"><td class="mono">${x.id_hex}</td>
-             <td>${x.name ? esc(x.name) + (x.label ? `<div class="name">${esc(x.label)}</div>` : "") : "<span class='hint'>sconosciuto</span>"}</td>
+             <td>${x.name ? esc(x.name) + (x.label ? `<div class="name">${esc(x.label)}</div>` : "") : `<span class='hint'>${t("unknown")}</span>`}</td>
              <td class="mono">${long}${renderBytes(x.data, x.recent)}</td><td>${x.period_ms ?? "—"}</td><td>${x.count}</td><td class="mono">${x.changed_mask}</td></tr>`;
           }).join("");
         $$("#frames tr[data-id]").forEach((tr) => tr.addEventListener("click", () => { selected = { id_hex: tr.dataset.id, ext: tr.dataset.ext === "1" }; refreshDecode(); }));
@@ -247,13 +247,13 @@ async function refreshDecode() {
   try {
     const d = await api(`/api/frames/${selected.id_hex}/decode?ext=${selected.ext}`);
     $("#decode-panel").classList.remove("hidden");
-    $("#decode-title").textContent = `${d.id_hex} ${d.name || "(sconosciuto)"}${d.label ? " · " + d.label : ""}`;
-    $("#decode-source").textContent = d.name ? `Fonte: ${d.source}${d.verified ? " · verificato" : " · da verificare"}` : "Non è nel database: usa il reverse engineering per scoprire cosa contiene.";
+    $("#decode-title").textContent = `${d.id_hex} ${d.name || t("unknown_paren")}${d.label ? " · " + d.label : ""}`;
+    $("#decode-source").textContent = d.name ? t("source", { s: d.source }) + (d.verified ? t("verified") : t("unverified")) : t("not_in_db");
     $("#decoded tbody").innerHTML = d.signals.map((s) => {
       const v = s.text ? `${s.value} <span class="hint">${esc(s.text)}</span>` : `${s.value} ${esc(s.units)}`;
       return `<tr><td>${s.label ? esc(s.label) + `<div class="name">${esc(s.name)} · ${esc(s.position)}</div>` : esc(s.name) + `<div class="name">${esc(s.position)}</div>`}</td>
-        <td class="mono">${v}</td><td><button class="small" data-chart="${esc(s.name)}" title="grafico">📈</button></td></tr>`;
-    }).join("") || "<tr><td colspan=3 class='hint'>Nessun segnale noto</td></tr>";
+        <td class="mono">${v}</td><td><button class="small" data-chart="${esc(s.name)}" title="${t("chart")}">📈</button></td></tr>`;
+    }).join("") || `<tr><td colspan=3 class='hint'>${t("no_signal")}</td></tr>`;
     $$("#decoded [data-chart]").forEach((b) => b.addEventListener("click", () => addChart({ id_hex: d.id_hex, ext: selected.ext, signal: b.dataset.chart })));
   } catch (e) { /* frame non più presente */ }
 }
@@ -298,7 +298,7 @@ function drawChart(canvas, pts) {
   ctx.strokeStyle = css.getPropertyValue("--line"); ctx.fillStyle = css.getPropertyValue("--muted"); ctx.font = "11px system-ui";
   const pad = { l: 46, r: 8, t: 8, b: 18 };
   ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
-  ctx.fillText("-30 s", pad.l, h - 4); ctx.fillText("ora", w - pad.r - 20, h - 4);
+  ctx.fillText("-30 s", pad.l, h - 4); ctx.fillText(t("now"), w - pad.r - 22, h - 4);
   if (!pts.length) return;
   let min = Math.min(...pts.map((p) => p[1])), max = Math.max(...pts.map((p) => p[1]));
   if (min === max) { min -= 1; max += 1; }
@@ -312,13 +312,13 @@ function drawChart(canvas, pts) {
 
 // ---------------------------------------------------------------- reverse engineering
 $("#rec-start").addEventListener("click", async () => {
-  await post("/api/record/start", { name: $("#rec-name").value || "cattura" });
+  await post("/api/record/start", { name: $("#rec-name").value || t("capture") });
   $("#rec-start").disabled = true; $("#rec-stop").disabled = false;
 });
 $("#rec-stop").addEventListener("click", async () => {
   try {
     const r = await post("/api/record/stop");
-    $("#rec-state").textContent = `Salvata: ${r.file}`;
+    $("#rec-state").textContent = t("saved_file", { f: r.file });
   } catch (e) { alert(e.message); }
   $("#rec-start").disabled = false; $("#rec-stop").disabled = true;
   loadCaptures();
@@ -337,11 +337,11 @@ $("#compare").addEventListener("click", async () => {
     const r = await post("/api/compare", { baselines: sel("#cmp-base"), actions: sel("#cmp-action") });
     candidates = r.candidates;
     $("#candidates tbody").innerHTML = candidates.length ? candidates.map((c, i) =>
-      `<tr><td class="mono">${esc(c.id_hex)}${c.new_id ? " <span class='hint'>(compare solo con l'azione)</span>" : ""}</td>
+      `<tr><td class="mono">${esc(c.id_hex)}${c.new_id ? ` <span class='hint'>${t("only_action")}</span>` : ""}</td>
        <td class="mono">${esc(c.bits.join(", ") || "—")}</td><td>${c.distinct_values}</td><td>${c.toggles}</td>
-       <td>${c.known.length ? esc(c.known.join(", ")) : "<span class='hint'>no</span>"}</td>
-       <td>${c.suggest ? `<button class="small" data-plot="${i}">📈</button> <button class="small" data-save="${i}">Salva come segnale</button>` : ""}</td></tr>`).join("")
-      : "<tr><td colspan=6>Nessuna differenza trovata</td></tr>";
+       <td>${c.known.length ? esc(c.known.join(", ")) : `<span class='hint'>${t("no")}</span>`}</td>
+       <td>${c.suggest ? `<button class="small" data-plot="${i}">📈</button> <button class="small" data-save="${i}">${t("save_signal")}</button>` : ""}</td></tr>`).join("")
+      : `<tr><td colspan=6>${t("no_diff")}</td></tr>`;
     $$("#candidates [data-save]").forEach((b) => b.addEventListener("click", () => openSaveForm(candidates[+b.dataset.save])));
     $$("#candidates [data-plot]").forEach((b) => b.addEventListener("click", () => {
       const c = candidates[+b.dataset.plot];
@@ -368,7 +368,7 @@ $("#sf-save").addEventListener("click", async () => {
       factor: +$("#sf-factor").value, offset: +$("#sf-offset").value, units: $("#sf-units").value,
       label_it: $("#sf-label").value, comment_it: $("#sf-comment").value,
     });
-    $("#sf-msg").innerHTML = `<span class="ok">Salvato in ${esc(r.file)}</span>`;
+    $("#sf-msg").innerHTML = `<span class="ok">${esc(t("saved_in", { f: r.file }))}</span>`;
   } catch (e) { $("#sf-msg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 });
 
@@ -380,7 +380,7 @@ $("#db-q").addEventListener("input", () => {
     const res = await api(`/api/signals/search?q=${encodeURIComponent($("#db-q").value)}`);
     $("#db-results tbody").innerHTML = res.map((r) =>
       `<tr><td class="mono">${esc(r.id_hex)}</td><td>${esc(r.frame)}</td><td class="mono">${esc(r.signal)}</td><td>${esc(r.label)}</td><td class="mono">${esc(r.position)}</td><td>${esc(r.units)}</td></tr>`).join("")
-      || "<tr><td colspan=6 class='hint'>Nessun risultato</td></tr>";
+      || `<tr><td colspan=6 class='hint'>${t("no_results")}</td></tr>`;
   }, 250);
 });
 
@@ -403,6 +403,29 @@ $("#platform").addEventListener("change", async (ev) => {
   }
 });
 
-loadStatus().then(loadEcus);
-loadPlatforms();
-pollFrames();
+// ---------------------------------------------------------------- lingua
+$("#language").addEventListener("change", async (ev) => {
+  localStorage.setItem("openmqb-lang", ev.target.value);
+  applyLanguage(ev.target.value);
+  try { await post("/api/language", { language: LANG }); } catch (e) { /* resta la scelta del browser */ }
+  await loadStatus();
+  await loadEcus();
+  loadPlatforms();
+  if (currentEcu && !$("#ecu-detail").classList.contains("hidden")) openEcu(currentEcu, $(`#ecus tr[data-addr="${currentEcu}"]`)?.dataset.name || "");
+  if (activeTab === "re") loadCaptures();
+  if ($("#db-q").value) $("#db-q").dispatchEvent(new Event("input"));
+});
+
+async function start() {
+  applyLanguage(localStorage.getItem("openmqb-lang") || "it");
+  await loadStatus();
+  if (!localStorage.getItem("openmqb-lang") && status.language !== LANG) {
+    applyLanguage(status.language);
+    await loadStatus();
+  }
+  $("#language").value = LANG;
+  await loadEcus();
+  loadPlatforms();
+  pollFrames();
+}
+start();

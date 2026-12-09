@@ -16,6 +16,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER:
     start: 8
     length: 4
@@ -25,6 +26,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   BCM1_Kurvenlicht_links_Anf:
     start: 12
     length: 1

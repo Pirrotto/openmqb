@@ -13,20 +13,26 @@ from pydantic import BaseModel, Field
 from udsoncan.exceptions import NegativeResponseException, TimeoutException
 
 from ..app import App
-from ..config import db_root, save_platform
+from ..config import db_root, save_platform, save_setting
 from ..database import Signal, list_platforms, text
 from ..dbc import write_dbc
-from ..diag import WriteDisabled, WriteError, explain_nrc
+from ..diag import WriteDisabled, WriteError
+from ..i18n import LanguageMiddleware, lang, tr
 from ..sniffer import compare_captures, read_capture
 
 STATIC = Path(__file__).parent / "static"
-CONFIRM_WORD = "SCRIVI"
+CONFIRM_WORDS = {"SCRIVI", "WRITE"}  # italiano / inglese
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
 
 
 class PlatformBody(BaseModel):
     platform: str
     save: bool = True  # ricordala in config.yaml
+
+
+class LanguageBody(BaseModel):
+    language: str
+    save: bool = True
 
 
 class RecordStart(BaseModel):
@@ -74,45 +80,46 @@ class SignalBody(BaseModel):
 
 def create_app(core: App) -> FastAPI:
     api = FastAPI(title="OpenMQB", docs_url=None, redoc_url=None)
+    api.add_middleware(LanguageMiddleware, default=lang(core.cfg.get("language")))
 
     def need_diag():
         if core.diag is None:
-            raise HTTPException(409, "modalità solo ascolto: la diagnosi è disattivata (vedi 'mode' in config.yaml)")
+            raise HTTPException(409, tr("listen_only"))
         return core.diag
 
     def ecu_or_404(address: str):
         try:
             return core.db.ecu(address)
         except KeyError as e:
-            raise HTTPException(404, str(e)) from e
+            raise HTTPException(404, e.args[0]) from e
 
     def run_diag(fn, *args):
         try:
             return fn(*args)
         except WriteDisabled as e:
-            raise HTTPException(403, str(e)) from e
+            raise HTTPException(403, e.render()) from e
         except WriteError as e:
-            raise HTTPException(409, str(e)) from e
+            raise HTTPException(409, e.render()) from e
         except TimeoutException as e:
-            raise HTTPException(504, "la centralina non risponde") from e
+            raise HTTPException(504, tr("no_response")) from e
         except NegativeResponseException as e:
-            raise HTTPException(502, f"risposta negativa: {explain_nrc(e)}") from e
+            raise HTTPException(502, tr("negative", nrc=e)) from e
 
     def capture_path(name: str) -> Path:
         path = (core.captures_dir / name).resolve()
         if path.parent != core.captures_dir.resolve() or not path.exists():
-            raise HTTPException(404, f"cattura non trovata: {name}")
+            raise HTTPException(404, tr("capture_missing", name=name))
         return path
 
     def parse_hex(value: str) -> bytes:
         try:
             return bytes.fromhex(value.replace(" ", "").replace(":", ""))
         except ValueError as e:
-            raise HTTPException(400, "valore esadecimale non valido") from e
+            raise HTTPException(400, tr("bad_hex")) from e
 
     def check_confirm(word: str):
-        if word.strip().upper() != CONFIRM_WORD:
-            raise HTTPException(400, f"per scrivere serve la conferma: digita {CONFIRM_WORD}")
+        if word.strip().upper() not in CONFIRM_WORDS:
+            raise HTTPException(400, tr("confirm_needed", word="WRITE" if lang() == "en" else "SCRIVI"))
 
     @api.get("/")
     def index():
@@ -136,6 +143,7 @@ def create_app(core: App) -> FastAPI:
             "bus_label": text(core.db.buses.get(core.bus_name, {}).get("label")),
             "frames_in_db": len(core.db.frames.get(core.bus_name, {})),
             "write_enabled": bool(core.writer and core.writer.enabled),
+            "language": lang(core.cfg.get("language")),
         }
 
     # --- dati live ---
@@ -154,7 +162,7 @@ def create_app(core: App) -> FastAPI:
         frame = core.db.frame(core.bus_name, fid, ext)
         stats = core.sniffer.frames.get((fid, ext))
         if stats is None:
-            raise HTTPException(404, "frame non ricevuto")
+            raise HTTPException(404, tr("frame_missing"))
         data = stats.data
         return {
             "id_hex": id_hex.upper(), "name": frame.name if frame else None, "label": text(frame.label) if frame else "",
@@ -171,11 +179,11 @@ def create_app(core: App) -> FastAPI:
             frame = core.db.frame(core.bus_name, fid, ext)
             sig = next((s for s in frame.signals if s.name == signal), None) if frame else None
             if sig is None:
-                raise HTTPException(404, f"segnale {signal} non trovato")
+                raise HTTPException(404, tr("signal_missing", name=signal))
         elif start is not None and length:
             sig = Signal(name="raw", start=start, length=length)
         else:
-            raise HTTPException(400, "indica 'signal' oppure 'start' e 'length'")
+            raise HTTPException(400, tr("series_args"))
         out = []
         for t, data in points[-1500:]:
             raw = sig.decode_raw(data)
@@ -203,16 +211,16 @@ def create_app(core: App) -> FastAPI:
     @api.post("/api/signals")
     def save_signal(body: SignalBody):
         if not NAME_RE.match(body.name):
-            raise HTTPException(400, "nome non valido: lettere, numeri e _ (es. SEAT_HEATING_DRIVER)")
+            raise HTTPException(400, tr("bad_name"))
         if body.frame_name and not NAME_RE.match(body.frame_name):
-            raise HTTPException(400, "nome del frame non valido")
+            raise HTTPException(400, tr("bad_frame_name"))
         if not (1 <= body.length <= 64) or body.start < 0 or body.start + body.length > body.frame_length * 8:
-            raise HTTPException(400, "posizione o lunghezza fuori dal frame")
+            raise HTTPException(400, tr("bad_position"))
         sig = Signal(
             name=body.name, start=body.start, length=body.length, byte_order=body.byte_order,
             type="bool" if body.length == 1 else body.type, factor=body.factor, offset=body.offset,
-            units=body.units, label={"it": body.label_it} if body.label_it else None,
-            comment={"it": body.comment_it} if body.comment_it else None,
+            units=body.units, label={lang(): body.label_it} if body.label_it else None,  # nella lingua dell'interfaccia
+            comment={lang(): body.comment_it} if body.comment_it else None,
         )
         frame = core.db.save_signal(core.bus_name, body.id, body.extended, body.frame_length, sig, body.frame_name)
         return {"ok": True, "frame": frame.name, "file": str(frame.path.relative_to(core.db.path))}
@@ -235,7 +243,7 @@ def create_app(core: App) -> FastAPI:
     def record_stop():
         path = core.sniffer.stop_recording(core.captures_dir)
         if path is None:
-            raise HTTPException(409, "nessuna registrazione in corso")
+            raise HTTPException(409, tr("not_recording"))
         return {"file": path.name}
 
     @api.get("/api/captures")
@@ -247,9 +255,9 @@ def create_app(core: App) -> FastAPI:
         bases = body.baselines + ([body.baseline] if body.baseline else [])
         acts = body.actions + ([body.action] if body.action else [])
         if not bases or not acts:
-            raise HTTPException(400, "scegli almeno una cattura a riposo e una con l'azione")
+            raise HTTPException(400, tr("compare_args"))
         if set(bases) & set(acts):
-            raise HTTPException(400, "la stessa cattura non può essere sia 'a riposo' sia 'azione'")
+            raise HTTPException(400, tr("compare_same"))
         base = [read_capture(capture_path(b)) for b in bases]
         action = [read_capture(capture_path(a)) for a in acts]
         return {"baselines": len(base), "actions": len(action),
@@ -276,7 +284,7 @@ def create_app(core: App) -> FastAPI:
     @api.post("/api/ecus/{address}/dtcs/clear")
     def clear_dtcs(address: str, body: Confirm):
         if not body.confirm:
-            raise HTTPException(400, "serve la conferma esplicita (confirm: true)")
+            raise HTTPException(400, tr("clear_confirm"))
         run_diag(need_diag().clear_dtcs, ecu_or_404(address))
         return {"ok": True}
 
@@ -287,7 +295,7 @@ def create_app(core: App) -> FastAPI:
         meta = core.db.did(num)
         return {"did": f"{num:04X}", "raw": raw.hex(" ").upper(), "length": len(raw),
                 "value": meta.decode(raw) if meta else raw.hex(" ").upper(),
-                "label": meta.label.get("it", meta.name) if meta else ""}
+                "label": meta.text_label() if meta else ""}
 
     @api.post("/api/ecus/{address}/did/{did}/write")
     def write_did(address: str, did: str, body: WriteBody):
@@ -306,6 +314,14 @@ def create_app(core: App) -> FastAPI:
         return run_diag(core.writer.restore, ecu_or_404(address), body.file)
 
     # --- simulatore ---
+    # --- lingua ---
+    @api.post("/api/language")
+    def set_language(body: LanguageBody):
+        value = lang(body.language)
+        core.cfg["language"] = value
+        saved = save_setting("language", value) if body.save else False
+        return {"language": value, "saved": saved}
+
     # --- piattaforma ---
     @api.get("/api/platforms")
     def platforms():
@@ -314,7 +330,7 @@ def create_app(core: App) -> FastAPI:
     @api.post("/api/platform")
     def set_platform(body: PlatformBody):
         if body.platform not in {p["id"] for p in list_platforms(db_root())}:
-            raise HTTPException(404, f"piattaforma {body.platform!r} non trovata")
+            raise HTTPException(404, tr("platform_missing", name=body.platform))
         try:
             db = core.set_platform(body.platform)
         except ValueError as e:
@@ -325,7 +341,7 @@ def create_app(core: App) -> FastAPI:
     @api.post("/api/sim")
     def sim(body: dict):
         if core.sim is None:
-            raise HTTPException(409, "simulatore non attivo")
+            raise HTTPException(409, tr("sim_off"))
         for k, v in body.items():
             if k in core.sim.state:
                 core.sim.state[k] = bool(v)

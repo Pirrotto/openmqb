@@ -9,70 +9,71 @@
 <body>
 <header>
   <h1>OpenMQB</h1>
-  <span id="status" class="pill">connessione…</span>
-  <select id="platform" title="Piattaforma dell'auto: cambia il database di centraline e messaggi"></select>
+  <span id="status" class="pill" data-i18n="connecting">connessione…</span>
+  <select id="platform" data-i18n-title="platform_title" title="Piattaforma dell'auto: cambia il database di centraline e messaggi"></select>
+  <select id="language" title="Lingua / Language"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option></select>
   <nav>
-    <button data-tab="diag" class="active">Diagnosi</button>
-    <button data-tab="live">Dati live</button>
-    <button data-tab="re">Reverse engineering</button>
-    <button data-tab="db">Database</button>
+    <button data-tab="diag" class="active" data-i18n="tab_diag">Diagnosi</button>
+    <button data-tab="live" data-i18n="tab_live">Dati live</button>
+    <button data-tab="re" data-i18n="tab_re">Reverse engineering</button>
+    <button data-tab="db" data-i18n="tab_db">Database</button>
   </nav>
 </header>
 
 <main>
   <!-- ======================= DIAGNOSI ======================= -->
   <section id="tab-diag" class="tab active">
-    <div id="diag-disabled" class="notice hidden">Modalità solo ascolto: la diagnosi è disattivata. Per usarla collegati alla presa OBD e imposta <code>mode: diag</code> in <code>config.yaml</code>.</div>
+    <div id="diag-disabled" class="notice hidden" data-i18n-html="diag_disabled">Modalità solo ascolto: la diagnosi è disattivata. Per usarla collegati alla presa OBD e imposta <code>mode: diag</code> in <code>config.yaml</code>.</div>
     <div class="toolbar">
-      <button id="scan">Cerca centraline</button>
-      <span class="hint">Quadro acceso, motore spento.</span>
+      <button id="scan" data-i18n="scan">Cerca centraline</button>
+      <span class="hint" data-i18n="scan_hint">Quadro acceso, motore spento.</span>
     </div>
     <table id="ecus">
-      <thead><tr><th>Ind.</th><th>Centralina</th><th>ID CAN</th><th>Stato</th><th></th></tr></thead>
+      <thead><tr><th data-i18n="th_addr">Ind.</th><th data-i18n="th_ecu">Centralina</th><th data-i18n="th_canid">ID CAN</th><th data-i18n="th_state">Stato</th><th></th></tr></thead>
       <tbody></tbody>
     </table>
 
     <div id="ecu-detail" class="hidden">
       <h2 id="ecu-title"></h2>
       <div class="subtabs">
-        <button data-sub="ident" class="active">Identificazione</button>
-        <button data-sub="dtc">Codici guasto</button>
-        <button data-sub="coding">Codifica</button>
-        <button data-sub="did">DID / adattamenti</button>
-        <button data-sub="backup">Backup</button>
+        <button data-sub="ident" class="active" data-i18n="sub_ident">Identificazione</button>
+        <button data-sub="dtc" data-i18n="sub_dtc">Codici guasto</button>
+        <button data-sub="coding" data-i18n="sub_coding">Codifica</button>
+        <button data-sub="did" data-i18n="sub_did">DID / adattamenti</button>
+        <button data-sub="backup" data-i18n="sub_backup">Backup</button>
       </div>
 
       <div id="sub-ident" class="sub active"><table id="dids"><tbody></tbody></table></div>
 
       <div id="sub-dtc" class="sub">
-        <div class="toolbar"><button id="dtc-reload">Rileggi</button><button id="dtc-clear" class="danger">Cancella codici guasto</button></div>
-        <table id="dtcs"><thead><tr><th>Codice</th><th>Grezzo</th><th>Stato</th></tr></thead><tbody></tbody></table>
+        <div class="toolbar"><button id="dtc-reload" data-i18n="reload">Rileggi</button><button id="dtc-clear" class="danger" data-i18n="dtc_clear">Cancella codici guasto</button></div>
+        <table id="dtcs"><thead><tr><th data-i18n="th_code">Codice</th><th data-i18n="th_raw">Grezzo</th><th data-i18n="th_state">Stato</th></tr></thead><tbody></tbody></table>
       </div>
 
       <div id="sub-coding" class="sub">
-        <div class="write-off notice hidden">Scrittura disattivata. Per abilitarla imposta <code>allow_write: true</code> in <code>config.yaml</code> (sezione diagnostics). La lettura funziona comunque.</div>
-        <p class="hint">Codifica lunga (DID 0600). Ogni riga è un byte: spunta o togli i bit, oppure scrivi il valore esadecimale. Prima di scrivere viene salvato un backup; dopo, il valore viene riletto e confrontato.</p>
-        <div class="toolbar"><button id="coding-read">Leggi codifica</button><span id="coding-orig" class="mono hint"></span></div>
+        <div class="write-off notice hidden" data-i18n-html="write_off_coding">Scrittura disattivata. Per abilitarla imposta <code>allow_write: true</code> in <code>config.yaml</code> (sezione diagnostics). La lettura funziona comunque.</div>
+        <p class="hint" data-i18n="coding_hint">Codifica lunga (DID 0600). Ogni riga è un byte: spunta o togli i bit, oppure scrivi il valore esadecimale. Prima di scrivere viene salvato un backup; dopo, il valore viene riletto e confrontato.</p>
+        <div class="toolbar"><button id="coding-read" data-i18n="coding_read">Leggi codifica</button><span id="coding-orig" class="mono hint"></span></div>
         <table id="coding" class="hidden"><thead><tr><th>Byte</th><th>Hex</th><th class="bits">7 6 5 4 3 2 1 0</th></tr></thead><tbody></tbody></table>
-        <div class="toolbar"><span id="coding-diff" class="mono"></span><button id="coding-write" class="danger hidden">Scrivi codifica</button><button id="coding-reset" class="hidden">Annulla modifiche</button></div>
+        <div class="toolbar"><span id="coding-diff" class="mono"></span><button id="coding-write" class="danger hidden" data-i18n="coding_write">Scrivi codifica</button><button id="coding-reset" class="hidden" data-i18n="coding_reset">Annulla modifiche</button></div>
       </div>
 
       <div id="sub-did" class="sub">
-        <div class="write-off notice hidden">Scrittura disattivata (<code>allow_write: false</code>): puoi solo leggere.</div>
-        <p class="hint">Leggi qualsiasi identificatore (DID) in esadecimale, es. 0600 o F187. I canali di adattamento delle VW sono DID: per scriverli servono il numero giusto e il valore giusto, presi da una fonte affidabile.</p>
+        <div class="write-off notice hidden" data-i18n-html="write_off_did">Scrittura disattivata (<code>allow_write: false</code>): puoi solo leggere.</div>
+        <p class="hint" data-i18n="did_hint">Leggi qualsiasi identificatore (DID) in esadecimale, es. 0600 o F187. I canali di adattamento delle VW sono DID: per scriverli servono il numero giusto e il valore giusto, presi da una fonte affidabile.</p>
         <div class="toolbar">
           <label>DID <input id="did-num" size="6" placeholder="0600"></label>
-          <button id="did-read">Leggi</button>
+          <button id="did-read" data-i18n="read">Leggi</button>
         </div>
         <div id="did-result" class="hidden">
           <p><span id="did-label"></span> <span class="mono" id="did-value"></span></p>
-          <div class="toolbar"><label>Nuovo valore (hex) <input id="did-new" class="mono" size="40"></label><button id="did-write" class="danger">Scrivi</button></div>
+          <div class="toolbar"><label><span data-i18n="new_value">Nuovo valore (hex)</span> <input id="did-new" class="mono" size="40"></label><button id="did-write" class="danger" data-i18n="write">Scrivi</button></div>
         </div>
       </div>
 
       <div id="sub-backup" class="sub">
-        <p class="hint">Backup salvati automaticamente prima di ogni scrittura, nella cartella <code>backups/</code>. Il ripristino controlla che il codice ricambio della centralina sia lo stesso.</p>
-        <table id="backups"><thead><tr><th>Data</th><th>DID</th><th>Valore salvato</th><th>Codice ricambio</th><th>Nota</th><th></th></tr></thead><tbody></tbody></table>
+        <p class="hint" data-i18n-html="backup_hint">Backup salvati automaticamente prima di ogni scrittura, nella cartella <code>backups/</code>. Il ripristino controlla che il codice ricambio della centralina sia lo stesso.</p>
+        <table id="backups"><thead><tr><th data-i18n="th_date">Data</th><th>DID</th><th data-i18n="th_saved">Valore salvato</th><th data-i18n="th_part">Codice ricambio</th><th data-i18n="th_note">Nota</th><th></th></tr></thead><tbody></tbody></table>
       </div>
     </div>
   </section>
@@ -81,23 +82,23 @@
   <section id="tab-live" class="tab">
     <div class="toolbar">
       <span id="live-stats"></span>
-      <input id="filter" placeholder="Filtra (ID o nome)">
-      <label><input type="checkbox" id="only-unknown"> solo sconosciuti</label>
-      <button id="reset-changes">Azzera bit cambiati</button>
-      <button id="clear-frames">Svuota</button>
+      <input id="filter" placeholder="Filtra (ID o nome)" data-i18n-placeholder="filter">
+      <label><input type="checkbox" id="only-unknown"> <span data-i18n="only_unknown">solo sconosciuti</span></label>
+      <button id="reset-changes" data-i18n="reset_changes">Azzera bit cambiati</button>
+      <button id="clear-frames" data-i18n="clear_frames">Svuota</button>
     </div>
-    <p class="hint">Clicca un messaggio per vedere i segnali decodificati. In giallo i byte cambiati nell'ultimo secondo.</p>
+    <p class="hint" data-i18n="live_hint">Clicca un messaggio per vedere i segnali decodificati. In giallo i byte cambiati nell'ultimo secondo.</p>
     <div class="live-grid">
       <div class="scroll">
         <table id="frames">
-          <thead><tr><th>ID</th><th>Nome</th><th>Dati</th><th>Periodo</th><th>N.</th><th>Bit cambiati</th></tr></thead>
+          <thead><tr><th>ID</th><th data-i18n="th_name">Nome</th><th data-i18n="th_data">Dati</th><th data-i18n="th_period">Periodo</th><th data-i18n="th_count">N.</th><th data-i18n="th_changed">Bit cambiati</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <div id="decode-panel" class="panel hidden">
         <h3 id="decode-title"></h3>
         <p class="hint" id="decode-source"></p>
-        <table id="decoded"><thead><tr><th>Segnale</th><th>Valore</th><th></th></tr></thead><tbody></tbody></table>
+        <table id="decoded"><thead><tr><th data-i18n="th_signal">Segnale</th><th data-i18n="th_value">Valore</th><th></th></tr></thead><tbody></tbody></table>
       </div>
     </div>
     <div id="charts"></div>
@@ -105,44 +106,44 @@
 
   <!-- ======================= REVERSE ENGINEERING ======================= -->
   <section id="tab-re" class="tab">
-    <h2>1. Registra</h2>
-    <p class="hint">Registra alcune catture <b>a riposo</b> (non toccare niente) e alcune mentre fai <b>una sola azione</b> più volte. Più catture fai, meno falsi positivi ottieni.</p>
+    <h2 data-i18n="re_record">1. Registra</h2>
+    <p class="hint" data-i18n-html="re_record_hint">Registra alcune catture <b>a riposo</b> (non toccare niente) e alcune mentre fai <b>una sola azione</b> più volte. Più catture fai, meno falsi positivi ottieni.</p>
     <div class="toolbar">
-      <input id="rec-name" placeholder="Nome (es. riposo, sedile)">
-      <button id="rec-start">Avvia registrazione</button>
-      <button id="rec-stop" disabled>Ferma e salva</button>
+      <input id="rec-name" placeholder="Nome (es. riposo, sedile)" data-i18n-placeholder="rec_name">
+      <button id="rec-start" data-i18n="rec_start">Avvia registrazione</button>
+      <button id="rec-stop" disabled data-i18n="rec_stop">Ferma e salva</button>
       <span id="rec-state"></span>
     </div>
     <div id="sim-controls" class="toolbar hidden"><b>Simulatore:</b></div>
 
-    <h2>2. Confronta</h2>
+    <h2 data-i18n="re_compare">2. Confronta</h2>
     <div class="compare-grid">
-      <label>A riposo (una o più)<select id="cmp-base" multiple size="6"></select></label>
-      <label>Con l'azione (una o più)<select id="cmp-action" multiple size="6"></select></label>
+      <label><span data-i18n="cmp_base">A riposo (una o più)</span><select id="cmp-base" multiple size="6"></select></label>
+      <label><span data-i18n="cmp_action">Con l'azione (una o più)</span><select id="cmp-action" multiple size="6"></select></label>
     </div>
-    <div class="toolbar"><button id="compare">Confronta</button><span class="hint">Ctrl+clic per selezionarne più di una.</span></div>
-    <p class="hint">Risultato: bit che si muovono in <b>tutte</b> le catture con l'azione e in <b>nessuna</b> a riposo. In alto i candidati "acceso/spento" che cambiano molte volte in ogni cattura: ripeti l'azione almeno 3 volte per registrazione. Notazione <code>byte.bit</code>, byte da 1.</p>
+    <div class="toolbar"><button id="compare" data-i18n="compare">Confronta</button><span class="hint" data-i18n="ctrl_click">Ctrl+clic per selezionarne più di una.</span></div>
+    <p class="hint" data-i18n-html="cmp_hint">Risultato: bit che si muovono in <b>tutte</b> le catture con l'azione e in <b>nessuna</b> a riposo. In alto i candidati "acceso/spento" che cambiano molte volte in ogni cattura: ripeti l'azione almeno 3 volte per registrazione. Notazione <code>byte.bit</code>, byte da 1.</p>
     <table id="candidates">
-      <thead><tr><th>ID</th><th>Bit candidati</th><th>Valori diversi</th><th>Cambi</th><th>Già nel database</th><th></th></tr></thead>
+      <thead><tr><th>ID</th><th data-i18n="th_bits">Bit candidati</th><th data-i18n="th_distinct">Valori diversi</th><th data-i18n="th_toggles">Cambi</th><th data-i18n="th_known">Già nel database</th><th></th></tr></thead>
       <tbody></tbody>
     </table>
 
     <div id="save-form" class="panel hidden">
-      <h3>Salva come segnale nel database</h3>
+      <h3 data-i18n="sf_title">Salva come segnale nel database</h3>
       <div class="form">
         <label>Frame <span class="mono" id="sf-frame"></span></label>
-        <label>Nome frame (se nuovo) <input id="sf-frame-name" placeholder="es. SITZHEIZUNG_01"></label>
-        <label>Nome segnale <input id="sf-name" placeholder="es. SEAT_HEATING_DRIVER"></label>
-        <label>Descrizione <input id="sf-label" placeholder="es. Riscaldamento sedile conducente"></label>
-        <label>Bit iniziale (DBC) <input id="sf-start" type="number" min="0"></label>
-        <label>Lunghezza (bit) <input id="sf-length" type="number" min="1" max="64"></label>
-        <label>Fattore <input id="sf-factor" type="number" step="any" value="1"></label>
+        <label><span data-i18n="sf_frame_name">Nome frame (se nuovo)</span> <input id="sf-frame-name" placeholder="es. SITZHEIZUNG_01" data-i18n-placeholder="ph_frame"></label>
+        <label><span data-i18n="sf_name">Nome segnale</span> <input id="sf-name" placeholder="es. SEAT_HEATING_DRIVER" data-i18n-placeholder="ph_signal"></label>
+        <label><span data-i18n="sf_label">Descrizione</span> <input id="sf-label" placeholder="es. Riscaldamento sedile conducente" data-i18n-placeholder="ph_label"></label>
+        <label><span data-i18n="sf_start">Bit iniziale (DBC)</span> <input id="sf-start" type="number" min="0"></label>
+        <label><span data-i18n="sf_length">Lunghezza (bit)</span> <input id="sf-length" type="number" min="1" max="64"></label>
+        <label><span data-i18n="sf_factor">Fattore</span> <input id="sf-factor" type="number" step="any" value="1"></label>
         <label>Offset <input id="sf-offset" type="number" step="any" value="0"></label>
-        <label>Unità <input id="sf-units" placeholder="es. km/h"></label>
-        <label>Note <input id="sf-comment" placeholder="come l'hai trovato, su che auto"></label>
+        <label><span data-i18n="sf_units">Unità</span> <input id="sf-units" placeholder="es. km/h" data-i18n-placeholder="ph_units"></label>
+        <label><span data-i18n="sf_comment">Note</span> <input id="sf-comment" placeholder="come l'hai trovato, su che auto" data-i18n-placeholder="ph_comment"></label>
       </div>
-      <p class="hint">Il bit iniziale è nella numerazione DBC little endian: byte <i>b</i>, bit <i>k</i> → (b−1)×8 + k.</p>
-      <div class="toolbar"><button id="sf-save">Salva</button><button id="sf-cancel">Annulla</button><span id="sf-msg"></span></div>
+      <p class="hint" data-i18n-html="sf_hint">Il bit iniziale è nella numerazione DBC little endian: byte <i>b</i>, bit <i>k</i> → (b−1)×8 + k.</p>
+      <div class="toolbar"><button id="sf-save" data-i18n="save">Salva</button><button id="sf-cancel" data-i18n="cancel">Annulla</button><span id="sf-msg"></span></div>
     </div>
   </section>
 
@@ -150,17 +151,18 @@
   <section id="tab-db" class="tab">
     <p id="db-info"></p>
     <div class="toolbar">
-      <input id="db-q" placeholder="Cerca segnale (es. freno, velocità, Blinker)" size="40">
-      <a id="export-dbc" href="/api/export/dbc"><button>Esporta DBC (SavvyCAN, CANoe…)</button></a>
+      <input id="db-q" placeholder="Cerca segnale (es. freno, velocità, Blinker)" size="40" data-i18n-placeholder="db_search">
+      <a id="export-dbc" href="/api/export/dbc"><button data-i18n="export_dbc">Esporta DBC (SavvyCAN, CANoe…)</button></a>
     </div>
-    <table id="db-results"><thead><tr><th>ID</th><th>Frame</th><th>Segnale</th><th>Descrizione</th><th>Posizione</th><th>Unità</th></tr></thead><tbody></tbody></table>
+    <table id="db-results"><thead><tr><th>ID</th><th>Frame</th><th data-i18n="th_signal">Segnale</th><th data-i18n="th_desc">Descrizione</th><th data-i18n="th_pos">Posizione</th><th data-i18n="th_units">Unità</th></tr></thead><tbody></tbody></table>
   </section>
 </main>
 <footer>
-  <span id="version">OpenMQB</span> · creato da <b>Pirrotto</b> · open source, licenza GPL-3.0 ·
+  <span id="version">OpenMQB</span> · <span data-i18n-html="footer">creato da <b>Pirrotto</b> · open source, licenza GPL-3.0</span> ·
   <a href="https://github.com/Pirrotto/openmqb" target="_blank" rel="noopener">GitHub</a> ·
-  <a href="https://github.com/Pirrotto/openmqb/issues/new/choose" target="_blank" rel="noopener">segnala un bug</a>
+  <a href="https://github.com/Pirrotto/openmqb/issues/new/choose" target="_blank" rel="noopener" data-i18n="report_bug">segnala un bug</a>
 </footer>
+<script src="/static/i18n.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

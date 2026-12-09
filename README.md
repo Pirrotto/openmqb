@@ -17,7 +17,7 @@ Created by **[Pirrotto](https://github.com/Pirrotto)** · Open source under the 
 > reading. The program comes with no warranty of any kind (see [LICENSE](LICENSE)).
 
 > [!NOTE]
-> The user interface is currently **in Italian**. An English interface is on the [roadmap](ROADMAP.md).
+> The interface is available in **English and Italian**: choose the language at the top of the page.
 > Issues and pull requests are welcome in English or Italian.
 
 ---
@@ -26,7 +26,7 @@ Created by **[Pirrotto](https://github.com/Pirrotto)** · Open source under the 
 
 OpenMQB is made for Volkswagen Group cars on the **MQB Evo** platform (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
 Audi A3 8Y…) and the **MQB** platform (Golf 7, Skoda Octavia III, Leon III, Audi A3 8V, Passat B8, Tiguan II…).
-You pick the platform at the top of the interface. It runs in your browser and combines four tools:
+You pick the platform and the language (English / Italian) at the top of the interface. It runs in your browser and combines four tools:
 
 | | |
 |---|---|
@@ -42,14 +42,14 @@ You pick the platform at the top of the interface. It runs in your browser and c
 | **Reverse engineering** | **Database** |
 | ![Reverse engineering](docs/img/reverse-engineering.png) | ![Database](docs/img/database.png) |
 
-🎥 **Demo video**: [docs/openmqb-demo.mp4](docs/openmqb-demo.mp4) (2½ minutes, with the simulated car, Italian captions)
+🎥 **Demo video**: [docs/openmqb-demo.mp4](docs/openmqb-demo.mp4) (2½ minutes, with the simulated car, Italian interface and captions)
 
 ## Safety
 
 - **Writing is disabled by default**: to write coding or DIDs you have to enable it on purpose in `config.yaml`
 - **Backup before every write** in `backups/`, together with part number, software version and VIN
 - **Verification**: after writing, the value is read back and compared
-- **Explicit confirmation**: every write requires typing `SCRIVI` ("write")
+- **Explicit confirmation**: every write requires typing `WRITE` (`SCRIVI` in Italian)
 - **One-click restore**, only on the same ECU (same part number)
 - **Listen-only** on internal buses: the program transmits nothing. Both the adapter and the software enforce it
 - **No SFD bypass**: protected ECUs refuse writes and the program explains why.
@@ -115,11 +115,11 @@ python -m openmqb               # with the adapter
    - `type: slcan` with `channel: COM5` (your port) for CANable
    - `type: j2534` with `channel: VAS` for VAS and other J2534 interfaces (see below)
 2. Plug the adapter into the OBD port and **switch the ignition on** (engine off)
-3. **Diagnosi** tab → **Cerca centraline** (scan ECUs), then open an ECU:
-   - **Identificazione**: part number, software, serial number, ODX file, coding
-   - **Codici guasto**: read and clear fault codes, with confirmation
-   - **Codifica**: *Leggi codifica* (read), change the bits, *Scrivi codifica* (write)
-   - **DID / adattamenti**: read and write any identifier
+3. **Diagnostics** tab → **Scan ECUs**, then open an ECU:
+   - **Identification**: part number, software, serial number, ODX file, coding
+   - **Fault codes**: read and clear fault codes, with confirmation
+   - **Coding**: *Read coding*, change the bits, *Write coding*
+   - **DID / adaptations**: read and write any identifier
    - **Backup**: list of backups and restore
 
 To write, set `allow_write: true` in `config.yaml`.
@@ -179,19 +179,19 @@ From the OBD port you only see diagnostics: the gateway does not forward the car
 1. Connect to a bus behind the gateway with a Y-harness
 2. In `config.yaml`: **`mode: listen`**. On MQB Evo also **`fd: true`** (needs a PCAN-USB FD); on MQB the CAN is
    classic and `fd` stays `false`
-3. **Dati live** tab: click a message to see its signals, and 📈 for the chart
+3. **Live data** tab: click a message to see its signals, and 📈 for the chart
 
 ### 3. Reverse engineering
 
 1. **Reverse engineering** tab: record **2 or more captures at rest**, touching nothing
 2. Record **2 or more captures** doing **one single action**, repeated at least 3 times (for example seat heating)
-3. Select the captures and press **Confronta** (compare): the bits that change only with the action come first
-4. **Salva come segnale** (save as signal): the signal goes into the database and from then on appears in live data
+3. Select the captures and press **Compare**: the bits that change only with the action come first
+4. **Save as signal**: the signal goes into the database and from then on appears in live data
 
 ### 4. Database
 
-**Database** tab: search for a signal and export the DBC. Labels are in Italian (for example "porta" = door,
-"velocità" = speed); VW signal names (German) work too.
+**Database** tab: search for a signal (for example "door" or "speed") and export the DBC. VW signal names
+(German) work too. The main signals have English and Italian descriptions; the others keep their VW name.
 
 ## Configuration
 
@@ -203,6 +203,7 @@ Everything is in `config.yaml`, next to the executable:
 | `interface.channel` | `PCAN_USBBUS1`, the COM port for slcan (e.g. `COM5`), or part of the name for j2534 (e.g. `VAS`) |
 | `interface.dll` | j2534 only, optional: DLL path if the driver is not registered |
 | `interface.fd` | `false` for the OBD port, `true` for the MQB Evo CAN FD internal buses |
+| `language` | `en` or `it`. Can also be changed at the top of the interface |
 | `mode` | `diag` (OBD port) or `listen` (listen-only) |
 | `platform` | `mqb_evo` (Golf 8, Octavia IV…) or `mqb` (Golf 7, Octavia III…). Can also be changed from the interface, or with `--platform mqb` |
 | `bus` | the bus you are connected to, used to name the messages (currently `ext`) |
@@ -222,8 +223,8 @@ db/<platform>/buses/<bus>/<ID>.yml   one message per file, with its signals
 - **Origin of the messages**: the `ext` bus messages come from [opendbc](https://github.com/commaai/opendbc)
   (comma.ai, MIT license), which observed them at the driver-assistance camera connector (`vw_mqbevo.dbc` for MQB Evo,
   `vw_mqb.dbc` for MQB)
-- **Names**: signals keep their VW names, in German. The main ones have an Italian description (`label.it`);
-  English descriptions are welcome
+- **Names**: signals keep their VW names, in German. The main ones have an English and an Italian description
+  (`label.en`, `label.it`); more translations are welcome
 - **Verification**: everything is marked `verified: false` until someone confirms it on a real car.
   If you do, [report it](https://github.com/Pirrotto/openmqb/issues/new?template=signal.yml)
 - **Format**: inspired by [PSA-RE](https://github.com/prototux/PSA-RE). Positions as in DBC files: `start` and

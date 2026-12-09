@@ -22,6 +22,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   ACCEL_PEDAL:
     start: 12
     length: 8

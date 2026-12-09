@@ -8,6 +8,7 @@ source: opendbc (vw_mqbevo.dbc, MIT)
 verified: false
 label:
   it: Angolo volante
+  en: Steering angle
 signals:
   CHECKSUM:
     start: 0
@@ -18,6 +19,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER:
     start: 8
     length: 4
@@ -27,6 +29,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   LWI_Sensorstatus:
     start: 12
     length: 1
@@ -53,6 +56,7 @@ signals:
     units: °
     label:
       it: Angolo volante
+      en: Steering angle
     comment:
       en: Steering angle WITH variable ratio effect included
   LWI_VZ_Lenkradwinkel:
@@ -62,6 +66,7 @@ signals:
     type: bool
     label:
       it: Segno angolo volante (1 = negativo)
+      en: Steering angle sign (1 = negative)
   LWI_VZ_Lenkradw_Geschw:
     start: 30
     length: 1
@@ -69,6 +74,7 @@ signals:
     type: bool
     label:
       it: Segno velocità volante
+      en: Steering speed sign
   LWI_Lenkradw_Geschw:
     start: 31
     length: 9
@@ -80,6 +86,7 @@ signals:
     units: °/s
     label:
       it: Velocità di rotazione volante
+      en: Steering rotation speed
   LWI_Sub_Daten:
     start: 40
     length: 16

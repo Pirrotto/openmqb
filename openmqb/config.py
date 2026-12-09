@@ -28,6 +28,7 @@ DEFAULTS: dict[str, Any] = {
         "dll": "",
     },
     "mode": "diag",
+    "language": "it",
     "platform": "mqb_evo",
     "database": "",
     "bus": "ext",
@@ -55,6 +56,9 @@ def load_config(path: str | Path | None = None, platform: str | None = None) -> 
         raise ValueError(f"mode deve essere 'diag' o 'listen', non {cfg['mode']!r}")
     if platform:  # da riga di comando: ha la precedenza su config.yaml
         cfg["platform"], cfg["database"] = platform, ""
+    cfg["language"] = str(cfg.get("language") or "it").lower()[:2]
+    if cfg["language"] not in ("it", "en"):
+        cfg["language"] = "it"
     cfg["platform"] = str(cfg.get("platform") or "mqb_evo").lower().replace("-", "_").replace(" ", "_")
     cfg["database"] = str(database_path(cfg["database"] or f"db/{cfg['platform']}"))
     return cfg
@@ -74,16 +78,20 @@ def db_root() -> Path:
     return ROOT / "db" if (ROOT / "db").is_dir() else BUNDLE / "db"
 
 
-def save_platform(platform: str, path: str | Path | None = None) -> bool:
-    """Scrive la piattaforma scelta in config.yaml, cambiando solo quella riga. False se non c'è la riga."""
+def save_setting(key: str, value: str, path: str | Path | None = None) -> bool:
+    """Scrive una voce di primo livello in config.yaml, cambiando solo quella riga. False se non c'è la riga."""
     path = Path(path) if path else ROOT / "config.yaml"
     if not path.exists():
         return False
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     for i, line in enumerate(lines):
-        if line.startswith("platform:"):
+        if line.startswith(f"{key}:"):
             comment = line[line.index("#"):].rstrip("\n") if "#" in line else ""
-            lines[i] = f"platform: {platform}" + (f"   {comment}" if comment else "") + "\n"
+            lines[i] = f"{key}: {value}" + (f"   {comment}" if comment else "") + "\n"
             path.write_text("".join(lines), encoding="utf-8")
             return True
     return False
+
+
+def save_platform(platform: str, path: str | Path | None = None) -> bool:
+    return save_setting("platform", platform, path)

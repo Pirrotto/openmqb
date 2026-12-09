@@ -1,5 +1,8 @@
 # Configurazione di OpenMQB
 
+# Lingua dell'interfaccia: it = italiano, en = English (si cambia anche dall'interfaccia, in alto)
+language: it
+
 interface:
   # pcan    = PEAK PCAN-USB / PCAN-USB FD (consigliato su Windows)
   # slcan   = CANable / adattatori seriali slcan (porta COM)

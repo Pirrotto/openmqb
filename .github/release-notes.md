@@ -1,5 +1,5 @@
 > **Alpha version**: tested only with the built-in simulator. Use it at your own risk and read the [testing guide](https://github.com/Pirrotto/openmqb/blob/main/TESTING.md).
-> The user interface is in Italian for now.
+> The interface is available in English and Italian (choose it at the top of the page).
 
 ## Installation
 

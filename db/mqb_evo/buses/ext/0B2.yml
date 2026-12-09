@@ -8,6 +8,7 @@ source: opendbc (vw_mqbevo.dbc, MIT)
 verified: false
 label:
   it: Velocità delle ruote
+  en: Wheel speeds
 signals:
   ESP_HL_Radgeschw_02:
     start: 0
@@ -20,6 +21,7 @@ signals:
     units: km/h
     label:
       it: Velocità ruota posteriore sinistra
+      en: Rear left wheel speed
   ESP_HR_Radgeschw_02:
     start: 16
     length: 16
@@ -31,6 +33,7 @@ signals:
     units: km/h
     label:
       it: Velocità ruota posteriore destra
+      en: Rear right wheel speed
   ESP_VL_Radgeschw_02:
     start: 32
     length: 16
@@ -42,6 +45,7 @@ signals:
     units: km/h
     label:
       it: Velocità ruota anteriore sinistra
+      en: Front left wheel speed
   ESP_VR_Radgeschw_02:
     start: 48
     length: 16
@@ -53,3 +57,4 @@ signals:
     units: km/h
     label:
       it: Velocità ruota anteriore destra
+      en: Front right wheel speed

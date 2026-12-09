@@ -26,7 +26,9 @@ from udsoncan.connections import PythonIsoTpConnection
 from udsoncan.exceptions import NegativeResponseException, TimeoutException
 
 from .database import Database, Ecu  # noqa: F401
+from . import i18n
 from .dtc import describe_status, sae_code
+from .i18n import LocalizedError, tr
 
 log = logging.getLogger(__name__)
 
@@ -97,7 +99,7 @@ class Diagnostics:
                 entry: dict[str, Any] = {"did": f"{did:04X}"}
                 meta = self.db.did(did)
                 entry["name"] = meta.name if meta else f"DID_{did:04X}"
-                entry["label"] = meta.label.get("it", meta.name) if meta else ""
+                entry["label"] = meta.text_label() if meta else ""
                 try:
                     resp = client.read_data_by_identifier(did)
                     raw = resp.service_data.values[did]
@@ -106,7 +108,7 @@ class Diagnostics:
                 except NegativeResponseException as e:
                     entry["error"] = e.response.code_name
                 except TimeoutException:
-                    entry["error"] = "nessuna risposta"
+                    entry["error"] = tr("no_answer")
                 out.append(entry)
         return out
 
@@ -128,21 +130,7 @@ class Diagnostics:
             client.clear_dtc(0xFFFFFF)
 
 
-# Spiegazioni dei rifiuti più comuni in scrittura
-NRC_IT = {
-    0x11: "servizio non supportato da questa centralina",
-    0x12: "funzione non supportata",
-    0x13: "lunghezza dei dati errata: il valore deve avere la stessa lunghezza dell'originale",
-    0x22: "condizioni non corrette (es. motore acceso, velocità, tensione batteria): riprova a quadro acceso e motore spento",
-    0x31: "identificatore non supportato o valore fuori intervallo",
-    0x33: "accesso negato: centralina protetta (SFD o codice di accesso). Serve lo sblocco ufficiale; OpenMQB non lo aggira",
-    0x72: "errore di programmazione della centralina durante la scrittura",
-    0x7E: "funzione non supportata nella sessione attuale",
-    0x7F: "servizio non supportato nella sessione attuale",
-}
-
-
-class WriteError(RuntimeError):
+class WriteError(LocalizedError):
     pass
 
 
@@ -150,9 +138,8 @@ class WriteDisabled(WriteError):
     pass
 
 
-def explain_nrc(e: NegativeResponseException) -> str:
-    code = e.response.code
-    return f"{NRC_IT.get(code, e.response.code_name)} (codice 0x{code:02X})"
+def explain_nrc(e: NegativeResponseException, language: str | None = None) -> str:
+    return i18n.explain_nrc(e.response.code, e.response.code_name, language)
 
 
 class Writer:
@@ -187,16 +174,16 @@ class Writer:
 
     def write(self, ecu: Ecu, did: int, value: bytes, note: str = "") -> dict:
         if not self.enabled:
-            raise WriteDisabled("scrittura disattivata: imposta 'allow_write: true' in config.yaml (sezione diagnostics)")
+            raise WriteDisabled("write_disabled")
         d = self.diag
         with d._lock, d._client(ecu, float(d.cfg["request_timeout"])) as client:
             try:
                 ident = self._identity(client)
                 old = bytes(client.read_data_by_identifier(did).service_data.values[did])
             except NegativeResponseException as e:
-                raise WriteError(f"impossibile leggere il valore attuale, scrittura annullata: {explain_nrc(e)}") from e
+                raise WriteError("write_read_failed", nrc=e) from e
             if len(old) != len(value):
-                raise WriteError(f"il nuovo valore ha {len(value)} byte, quello attuale {len(old)}: scrittura annullata")
+                raise WriteError("write_length", new=len(value), old=len(old))
             if old == value:
                 return {"changed": False, "backup": None, "old": old.hex(" ").upper(), "new": value.hex(" ").upper()}
 
@@ -214,9 +201,9 @@ class Writer:
                 client.change_session(0x03)
                 client.write_data_by_identifier(did, value)
             except NegativeResponseException as e:
-                raise WriteError(f"la centralina ha rifiutato la scrittura: {explain_nrc(e)}. Nulla è cambiato.") from e
+                raise WriteError("write_refused", nrc=e) from e
             except TimeoutException as e:
-                raise WriteError(f"nessuna risposta durante la scrittura. Rileggi il valore; il backup è in {backup.name}") from e
+                raise WriteError("write_timeout", backup=backup.name) from e
             finally:
                 try:
                     client.change_session(0x01)
@@ -229,21 +216,21 @@ class Writer:
             except (NegativeResponseException, TimeoutException):
                 now = None
         if now != value:
-            raise WriteError(f"verifica fallita: letto {now.hex(' ').upper() if now else 'niente'}. Backup: {backup.name}")
+            raise WriteError("write_verify", read=now.hex(" ").upper() if now else tr("nothing"), backup=backup.name)
         log.info("scritto %s DID %04X, backup %s", ecu.address, did, backup.name)
         return {"changed": True, "backup": backup.name, "old": old.hex(" ").upper(), "new": value.hex(" ").upper()}
 
     def restore(self, ecu: Ecu, backup_file: str) -> dict:
         path = (self.backup_dir / backup_file).resolve()
         if path.parent != self.backup_dir.resolve() or not path.exists():
-            raise WriteError(f"backup non trovato: {backup_file}")
+            raise WriteError("backup_missing", name=backup_file)
         doc = json.loads(path.read_text(encoding="utf-8"))
         if doc["address"] != ecu.address:
-            raise WriteError(f"questo backup è della centralina {doc['address']}, non della {ecu.address}")
+            raise WriteError("backup_other_ecu", other=doc["address"], ecu=ecu.address)
         d = self.diag
         if doc.get("part_number"):
             with d._lock, d._client(ecu, float(d.cfg["request_timeout"])) as client:
                 current = self._identity(client).get("part_number")
             if current and current != doc["part_number"]:
-                raise WriteError(f"codice ricambio diverso ({current} invece di {doc['part_number']}): ripristino annullato")
+                raise WriteError("backup_part", current=current, saved=doc["part_number"])
         return self.write(ecu, int(doc["did"], 16), bytes.fromhex(doc["value"]), note=f"ripristino di {backup_file}")

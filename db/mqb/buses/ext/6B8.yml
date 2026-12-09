@@ -7,6 +7,7 @@ source: opendbc (vw_mqb.dbc, MIT)
 verified: false
 label:
   it: 'Quadro strumenti: carburante'
+  en: 'Instrument cluster: fuel'
 signals:
   KBI_Reifenumfang:
     start: 0
@@ -69,6 +70,7 @@ signals:
     units: '%'
     label:
       it: Livello carburante
+      en: Fuel level
     comment:
       de: Tankfüllstand in %
     values:
@@ -95,6 +97,7 @@ signals:
     units: l
     label:
       it: Carburante nel serbatoio
+      en: Fuel in the tank
     comment:
       de: angezeigter Tankinhalt hochauflösend zur Restreichweitenberechnung
     values:
@@ -110,6 +113,7 @@ signals:
     max: 126.5
     label:
       it: Capacità serbatoio
+      en: Tank capacity
     comment:
       de: Mitteilung des maximalen Tankinhalts an das Reichweitenmodul
     values:

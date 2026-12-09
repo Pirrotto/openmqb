@@ -15,6 +15,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER:
     start: 8
     length: 4
@@ -24,6 +25,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   AWV1_Anf_Prefill:
     start: 16
     length: 1

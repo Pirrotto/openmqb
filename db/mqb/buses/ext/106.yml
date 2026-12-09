@@ -8,6 +8,7 @@ source: opendbc (vw_mqb.dbc, MIT)
 verified: false
 label:
   it: 'ESP: freno e retromarcia'
+  en: 'ESP: brake and reverse'
 signals:
   CHECKSUM:
     start: 0
@@ -18,6 +19,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER:
     start: 8
     length: 4
@@ -27,6 +29,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   ESP_QBit_Bremsdruck:
     start: 12
     length: 1
@@ -126,6 +129,7 @@ signals:
     type: bool
     label:
       it: Retromarcia rilevata
+      en: Reverse detected
   ESP_Status_Anfahrhilfe:
     start: 40
     length: 1

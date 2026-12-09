@@ -22,6 +22,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   NEW_SIGNAL_1:
     start: 36
     length: 1

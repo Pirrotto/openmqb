@@ -8,6 +8,7 @@ source: opendbc (vw_mqb.dbc, MIT)
 verified: false
 label:
   it: Giri motore
+  en: Engine RPM
 signals:
   Motor_12_CRC:
     start: 0
@@ -73,3 +74,4 @@ signals:
     units: 1/min
     label:
       it: Giri motore
+      en: Engine RPM

@@ -8,6 +8,7 @@ source: opendbc (vw_mqbevo.dbc, MIT)
 verified: false
 label:
   it: 'Quadro strumenti: chilometraggio'
+  en: 'Instrument cluster: mileage'
 signals:
   KBI_Kilometerstand:
     start: 0
@@ -19,6 +20,7 @@ signals:
     units: km
     label:
       it: Chilometraggio
+      en: Mileage
   KBI_Standzeit_02:
     start: 20
     length: 17

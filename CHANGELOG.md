@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-alpha
+
+- **English interface**: choose English or Italian at the top of the page (saved in `config.yaml` as `language`).
+  Error messages, fault code status and the main signal descriptions are translated too
+- Write confirmation accepts `WRITE` as well as `SCRIVI`
+- Signals saved from reverse engineering keep their description in the interface language
+
 ## 0.2.0-alpha
 
 First public version. Tested only with the simulator.

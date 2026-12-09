@@ -16,6 +16,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER_DISABLED:
     start: 8
     length: 4

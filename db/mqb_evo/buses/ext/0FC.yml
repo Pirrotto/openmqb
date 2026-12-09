@@ -22,6 +22,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   WHEEL_SPEED_RL:
     start: 64
     length: 16

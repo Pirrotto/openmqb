@@ -8,6 +8,7 @@ source: opendbc (vw_mqb.dbc, MIT)
 verified: false
 label:
   it: Porte, leve al volante, temperatura esterna
+  en: Doors, steering column stalks, outside temperature
 signals:
   BCM_01_alt:
     start: 0
@@ -66,6 +67,7 @@ signals:
     type: bool
     label:
       it: Porta posteriore sinistra aperta
+      en: Rear left door open
   ZV_HBFS_offen:
     start: 21
     length: 1
@@ -73,6 +75,7 @@ signals:
     type: bool
     label:
       it: Porta posteriore destra aperta
+      en: Rear right door open
   VS_VD_offen_ver:
     start: 22
     length: 1
@@ -90,6 +93,7 @@ signals:
     type: bool
     label:
       it: Porta passeggero aperta
+      en: Passenger door open
   BCM1_Rueckfahrlicht_Schalter:
     start: 25
     length: 1
@@ -97,6 +101,7 @@ signals:
     type: bool
     label:
       it: Interruttore retromarcia
+      en: Reverse light switch
   ZV_FT_offen:
     start: 26
     length: 1
@@ -104,6 +109,7 @@ signals:
     type: bool
     label:
       it: Porta conducente aperta
+      en: Driver door open
   Wischer_vorne_aktiv:
     start: 27
     length: 1
@@ -111,6 +117,7 @@ signals:
     type: bool
     label:
       it: Tergicristallo anteriore attivo
+      en: Front wiper active
   AAG_Anhaenger_erkannt:
     start: 28
     length: 1
@@ -128,6 +135,7 @@ signals:
     type: bool
     label:
       it: Portellone aperto
+      en: Tailgate open
   Waschen_vorne_aktiv:
     start: 31
     length: 1
@@ -164,6 +172,7 @@ signals:
     type: bool
     label:
       it: Leva abbaglianti
+      en: High beam stalk
   BH_Blinker_li:
     start: 50
     length: 1
@@ -171,6 +180,7 @@ signals:
     type: bool
     label:
       it: Leva freccia sinistra
+      en: Left indicator stalk
   BH_Blinker_re:
     start: 51
     length: 1
@@ -178,6 +188,7 @@ signals:
     type: bool
     label:
       it: Leva freccia destra
+      en: Right indicator stalk
   BCM1_OBD_FStatus_ATemp:
     start: 52
     length: 4
@@ -197,3 +208,4 @@ signals:
     units: °C
     label:
       it: Temperatura esterna (non filtrata)
+      en: Outside temperature (unfiltered)

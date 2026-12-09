@@ -72,6 +72,44 @@ SIGNALS_IT = {
     "ESP_Rueckwaertsfahrt_erkannt": "Retromarcia rilevata", "CHECKSUM": "Checksum", "COUNTER": "Contatore messaggio",
 }
 
+FRAMES_EN = {
+    "ESP_21": "Vehicle speed and ESP interventions", "ESP_19": "Wheel speeds", "LWI_01": "Steering angle",
+    "Motor_12": "Engine RPM", "Motor_14": "Engine status, brake, start-stop", "Motor_20": "Accelerator pedal",
+    "Motor_07": "Engine temperatures", "Blinkmodi_02": "Indicators and hazard lights",
+    "Kombi_01": "Instrument cluster: warning lamps and displayed speed", "Kombi_02": "Instrument cluster: mileage",
+    "Kombi_03": "Instrument cluster: fuel", "Gateway_72": "Doors, steering column stalks, outside temperature",
+    "Klemmen_Status_01": "Ignition status (terminals)", "ESP_05": "ESP: brake and reverse",
+}
+SIGNALS_EN = {
+    "ESP_v_Signal": "Vehicle speed", "ESP_QBit_v_Signal": "Vehicle speed invalid",
+    "ESP_HL_Radgeschw_02": "Rear left wheel speed", "ESP_HR_Radgeschw_02": "Rear right wheel speed",
+    "ESP_VL_Radgeschw_02": "Front left wheel speed", "ESP_VR_Radgeschw_02": "Front right wheel speed",
+    "LWI_Lenkradwinkel": "Steering angle", "LWI_VZ_Lenkradwinkel": "Steering angle sign (1 = negative)",
+    "LWI_Lenkradw_Geschw": "Steering rotation speed", "LWI_VZ_Lenkradw_Geschw": "Steering speed sign",
+    "MO_Drehzahl_01": "Engine RPM", "MO_Fahrer_bremst": "Brake pedal pressed (driver braking)",
+    "MO_BLS": "Brake light switch (brake pedal)", "MO_Motor_laeuft": "Engine running", "MO_Kickdown": "Kickdown",
+    "MO_Kuppl_schalter": "Clutch pedal pressed", "MO_Gangposition": "Gear", "MO_StartStopp_Status": "Start-stop status",
+    "MO_Fahrpedalrohwert_01": "Accelerator pedal", "MO_Oel_Temp": "Oil temperature",
+    "MO_Kuehlmittel_Temp": "Coolant temperature", "MO_Ansaugluft_Temp": "Intake air temperature",
+    "Hazard_Switch": "Hazard lights on", "Comfort_Signal_Left": "Comfort indicator left",
+    "Comfort_Signal_Right": "Comfort indicator right", "Left_Turn_Exterior_Bulb_1": "Left indicator (front?)",
+    "Right_Turn_Exterior_Bulb_1": "Right indicator (front?)", "Left_Turn_Exterior_Bulb_2": "Left indicator (rear?)",
+    "Right_Turn_Exterior_Bulb_2": "Right indicator (rear?)",
+    "KBI_ABS_Lampe": "ABS warning lamp", "KBI_ESP_Lampe": "ESP warning lamp", "KBI_Airbag_Lampe": "Airbag warning lamp",
+    "KBI_Handbremse": "Parking brake", "KBI_Tankwarnung": "Low fuel warning",
+    "KBI_Oeldruckwarnung": "Oil pressure warning", "KBI_angez_Geschw": "Speed shown on the cluster",
+    "KBI_Kilometerstand": "Mileage", "KBI_Tankfuellstand_Prozent": "Fuel level",
+    "KBI_Tankinhalt_hochaufl": "Fuel in the tank", "KBI_Max_Tankinhalt": "Tank capacity",
+    "ZV_FT_offen": "Driver door open", "ZV_BT_offen": "Passenger door open",
+    "ZV_HFS_offen": "Rear left door open", "ZV_HBFS_offen": "Rear right door open",
+    "ZV_HD_offen": "Tailgate open", "BH_Blinker_li": "Left indicator stalk", "BH_Blinker_re": "Right indicator stalk",
+    "BH_Fernlicht": "High beam stalk", "BCM1_Rueckfahrlicht_Schalter": "Reverse light switch",
+    "Wischer_vorne_aktiv": "Front wiper active", "BCM1_Aussen_Temp_ungef": "Outside temperature (unfiltered)",
+    "ZAS_Kl_S": "Key present (terminal S)", "ZAS_Kl_15": "Ignition on (terminal 15)",
+    "ZAS_Kl_X": "Accessories on (terminal X)", "ZAS_Kl_50": "Cranking (terminal 50)",
+    "ESP_Rueckwaertsfahrt_erkannt": "Reverse detected", "CHECKSUM": "Checksum", "COUNTER": "Message counter",
+}
+
 
 def convert(msg, bus: str, source: str) -> dict:
     doc: dict = {
@@ -85,7 +123,7 @@ def convert(msg, bus: str, source: str) -> dict:
         "verified": False,
     }
     if msg.name in FRAMES_IT:
-        doc["label"] = {"it": FRAMES_IT[msg.name]}
+        doc["label"] = {"it": FRAMES_IT[msg.name], "en": FRAMES_EN.get(msg.name, "")}
     if msg.comment:
         doc["comment"] = {"en": msg.comment}
     if msg.cycle_ms:
@@ -107,7 +145,7 @@ def convert(msg, bus: str, source: str) -> dict:
         if s.unit:
             sig["units"] = UNITS.get(s.unit, s.unit)
         if s.name in SIGNALS_IT:
-            sig["label"] = {"it": SIGNALS_IT[s.name]}
+            sig["label"] = {"it": SIGNALS_IT[s.name], "en": SIGNALS_EN.get(s.name, "")}
         if s.comment:
             lang = "de" if any(w in s.comment for w in ("ä", "ö", "ü", " der ", " die ", " des ", " ist ")) else "en"
             sig["comment"] = {lang: s.comment}

@@ -8,6 +8,7 @@ source: opendbc (vw_mqb.dbc, MIT)
 verified: false
 label:
   it: Stato accensione (morsetti)
+  en: Ignition status (terminals)
 signals:
   CHECKSUM:
     start: 0
@@ -18,6 +19,7 @@ signals:
     max: 255
     label:
       it: Checksum
+      en: Checksum
   COUNTER:
     start: 8
     length: 4
@@ -27,6 +29,7 @@ signals:
     max: 15
     label:
       it: Contatore messaggio
+      en: Message counter
   ZAS_Kl_S:
     start: 16
     length: 1
@@ -34,6 +37,7 @@ signals:
     type: bool
     label:
       it: Chiave presente (morsetto S)
+      en: Key present (terminal S)
   ZAS_Kl_15:
     start: 17
     length: 1
@@ -41,6 +45,7 @@ signals:
     type: bool
     label:
       it: Quadro acceso (morsetto 15)
+      en: Ignition on (terminal 15)
     comment:
       en: Indicates ignition on
   ZAS_Kl_X:
@@ -50,6 +55,7 @@ signals:
     type: bool
     label:
       it: Utenze accese (morsetto X)
+      en: Accessories on (terminal X)
   ZAS_Kl_50:
     start: 19
     length: 1
@@ -57,3 +63,4 @@ signals:
     type: bool
     label:
       it: Avviamento (morsetto 50)
+      en: Cranking (terminal 50)

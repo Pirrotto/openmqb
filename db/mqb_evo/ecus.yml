@@ -3,7 +3,7 @@
 # request / response: ID CAN 11 bit della diagnosi UDS via OBD
 # verified: false = valore noto dalla comunità VW, da confermare sulla tua auto
 architecture: MQB_EVO
-label: {it: 'MQB Evo (Golf 8, Octavia IV, Leon IV, A3 8Y…)'}
+label: {it: 'MQB Evo (Golf 8, Octavia IV, Leon IV, A3 8Y…)', en: 'MQB Evo (Golf 8, Octavia IV, Leon IV, A3 8Y…)'}
 ecus:
   - {address: '01', name: {it: 'Elettronica motore', en: 'Engine electronics'}, request: 0x7E0, response: 0x7E8, verified: false}
   - {address: '02', name: {it: 'Elettronica cambio', en: 'Transmission electronics'}, request: 0x7E1, response: 0x7E9, verified: false}

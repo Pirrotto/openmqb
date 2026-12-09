@@ -8,6 +8,7 @@ source: opendbc (vw_mqbevo.dbc, MIT)
 verified: false
 label:
   it: 'Quadro strumenti: spie e velocità indicata'
+  en: 'Instrument cluster: warning lamps and displayed speed'
 signals:
   KBI_ABS_Lampe:
     start: 0
@@ -16,6 +17,7 @@ signals:
     type: bool
     label:
       it: Spia ABS
+      en: ABS warning lamp
   KBI_ESP_Lampe:
     start: 1
     length: 1
@@ -23,6 +25,7 @@ signals:
     type: bool
     label:
       it: Spia ESP
+      en: ESP warning lamp
   KBI_BKL_Lampe:
     start: 2
     length: 1
@@ -35,6 +38,7 @@ signals:
     type: bool
     label:
       it: Spia airbag
+      en: Airbag warning lamp
   KBI_SILA_gueltig:
     start: 4
     length: 1
@@ -86,6 +90,7 @@ signals:
     type: bool
     label:
       it: Spia riserva
+      en: Low fuel warning
   KBI_MFA_v_Einheit_01:
     start: 17
     length: 1
@@ -115,6 +120,7 @@ signals:
     type: bool
     label:
       it: Avviso pressione olio
+      en: Oil pressure warning
   KBI_Handbremse:
     start: 23
     length: 1
@@ -122,6 +128,7 @@ signals:
     type: bool
     label:
       it: Freno di stazionamento
+      en: Parking brake
   KBI_V_Digital:
     start: 24
     length: 9
@@ -157,6 +164,7 @@ signals:
     units: km/h
     label:
       it: Velocità indicata sul quadro
+      en: Speed shown on the cluster
   KBI_Einheit_Tacho:
     start: 58
     length: 1

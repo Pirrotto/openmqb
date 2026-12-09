@@ -8,6 +8,7 @@ source: opendbc (vw_mqbevo.dbc, MIT)
 verified: false
 label:
   it: Stato motore, freno, start&stop
+  en: Engine status, brake, start-stop
 signals:
   MO_StartStopp_Status:
     start: 12
@@ -18,6 +19,7 @@ signals:
     max: 3
     label:
       it: Stato start&stop
+      en: Start-stop status
   MO_StartStopp_Wiederstart:
     start: 14
     length: 1
@@ -54,6 +56,7 @@ signals:
     max: 15
     label:
       it: Marcia
+      en: Gear
   MO_StartStopp_Fahrerwunsch:
     start: 24
     length: 2
@@ -78,6 +81,7 @@ signals:
     type: bool
     label:
       it: Pedale freno premuto (il conducente frena)
+      en: Brake pedal pressed (driver braking)
   MO_QBit_Fahrer_bremst:
     start: 29
     length: 1
@@ -90,6 +94,7 @@ signals:
     type: bool
     label:
       it: Interruttore luci stop (pedale freno)
+      en: Brake light switch (brake pedal)
   MO_Konsistenz_Bremsped:
     start: 31
     length: 1
@@ -124,6 +129,7 @@ signals:
     type: bool
     label:
       it: Pedale frizione premuto
+      en: Clutch pedal pressed
   MO_Interlock:
     start: 38
     length: 1
@@ -136,6 +142,7 @@ signals:
     type: bool
     label:
       it: Motore in moto
+      en: Engine running
   MO_Kickdown:
     start: 40
     length: 1
@@ -143,6 +150,7 @@ signals:
     type: bool
     label:
       it: Kickdown
+      en: Kickdown
   MO_Status_Zylabschalt_01:
     start: 41
     length: 1

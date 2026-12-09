@@ -105,3 +105,33 @@ def test_anonymize():
 def test_pe_exports():
     info = pe_info(WINE_DLL)
     assert info["machine"].startswith("x86") and "inflate" in info["exports"]
+
+
+def test_english_language(tmp_path):
+    db_copy = tmp_path / "db"
+    shutil.copytree(ROOT / "db" / "mqb_evo", db_copy)
+    cfg = load_config()
+    cfg["database"] = str(db_copy)
+    app = App(cfg, simulate=True)
+    app.backups_dir = app.writer.backup_dir = tmp_path / "backups"
+    try:
+        from openmqb.web.server import create_app
+        with TestClient(create_app(app)) as c:
+            en = {"X-Lang": "en"}
+            import time
+            time.sleep(0.5)
+            dec = c.get("/api/frames/0FD/decode", headers=en).json()
+            speed = next(s for s in dec["signals"] if s["name"] == "ESP_v_Signal")
+            assert speed["label"] == "Vehicle speed"
+            it = c.get("/api/frames/0FD/decode").json()
+            assert next(s for s in it["signals"] if s["name"] == "ESP_v_Signal")["label"] == "Velocità veicolo"
+            assert c.get("/api/ecus", headers=en).json()[0]["name"] == "Engine electronics"
+            assert c.get("/api/ecus/19/dtcs", headers=en).json()[0]["status"]["summary"] == "stored"
+            r = c.post("/api/ecus/17/did/0600/write", headers=en, json={"value": "0102030405060709", "confirm": "WRITE"})
+            assert r.status_code == 409 and "access denied" in r.json()["detail"] and "SFD" in r.json()["detail"]
+            r = c.post("/api/ecus/09/did/0600/write", headers=en, json={"value": "01", "confirm": "nope"})
+            assert r.status_code == 400 and "type WRITE" in r.json()["detail"]
+            assert c.post("/api/language", json={"language": "en", "save": False}).json()["language"] == "en"
+            assert c.get("/api/signals/search?q=door", headers=en).json()[0]["label"].endswith("door open")
+    finally:
+        app.close()
