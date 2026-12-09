@@ -253,7 +253,9 @@ which car, what works, what does not and what you would improve.
 **[Issues](https://github.com/Pirrotto/openmqb/issues/new/choose)**, using the provided templates.
 Reports sent any other way (groups, private messages, email) will not be followed up.
 
-Always attach `logs/openmqb.log`, but **remove the full VIN**.
+Please attach the log file `logs/openmqb.log` to your report. **Before attaching it, hide your car's VIN**
+(the 17-character chassis number): open the file in a text editor, replace the VIN with `XXXXX` and save.
+The report is public, so never post the real VIN.
 
 ## Contributing
 

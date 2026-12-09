@@ -64,7 +64,9 @@ Reports are made **only on GitHub**: <https://github.com/Pirrotto/openmqb/issues
 - **Bug report**: something does not work or gives a wrong result
 - **Signal check**: you checked a database signal on your car
 
-Fill in the form and attach `logs\openmqb.log`. **Remove the full VIN** from the log and from screenshots.
+Fill in the form and attach the log file `logs\openmqb.log`. **Before attaching it, hide your car's VIN** (the
+17-character chassis number): open the file in a text editor, replace the VIN with `XXXXX` and save. Do the same
+in screenshots.
 Reports sent any other way (groups, private messages) will not be followed up: this way everyone can see
 what is already known.
 

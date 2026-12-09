@@ -8,7 +8,7 @@ body:
       value: |
         Thanks! Accepted codings go into the [coding database](https://github.com/Pirrotto/openmqb/tree/main/codings),
         licensed **CC BY-NC-SA 4.0** (free for everyone, selling is not allowed). English or Italian is fine.
-        Only codings **you have tried yourself**. Do not copy paid coding lists or data from ODIS/ElsaPro. **Do not write the full VIN.**
+        Only codings **you have tried yourself**. Do not copy paid coding lists or data from ODIS/ElsaPro. **Never post your car's VIN** (the 17-character chassis number).
   - type: input
     id: car
     attributes:
