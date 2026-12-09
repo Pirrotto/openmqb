@@ -47,6 +47,7 @@ You pick the platform and the language (English / Italian) at the top of the int
 ## Safety
 
 - **Writing is disabled by default**: to write coding or DIDs you have to enable it on purpose in `config.yaml`
+- **Back up now** button, plus a reminder and a warning before writing if the current value has no backup
 - **Backup before every write** in `backups/`, together with part number, software version and VIN (hide the VIN before sharing a backup)
 - **Verification**: after writing, the value is read back and compared
 - **Explicit confirmation**: every write requires typing `WRITE` (`SCRIVI` in Italian)
@@ -120,7 +121,7 @@ python -m openmqb               # with the adapter
    - **Fault codes**: read and clear fault codes, with confirmation
    - **Coding**: *Read coding*, change the bits, *Write coding*
    - **DID / adaptations**: read and write any identifier
-   - **Backup**: list of backups and restore
+   - **Backup**: *Back up now* button, list of backups and restore
 
 To write, set `allow_write: true` in `config.yaml`.
 

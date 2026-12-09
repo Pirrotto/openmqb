@@ -172,6 +172,46 @@ class Writer:
             out.append({"file": f.name, **{k: doc.get(k) for k in ("address", "ecu", "did", "value", "date", "part_number", "note")}})
         return out
 
+    def _save(self, ecu: Ecu, did: int, value: bytes, ident: dict, note: str = "", new: bytes | None = None,
+              kind: str = "auto") -> Path:
+        self.backup_dir.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        path = self.backup_dir / f"{stamp}_{ecu.address}_{did:04X}.json"
+        n = 1
+        while path.exists():  # due backup nello stesso secondo
+            path = self.backup_dir / f"{stamp}-{n}_{ecu.address}_{did:04X}.json"
+            n += 1
+        doc = {"address": ecu.address, "ecu": ecu.label(), "did": f"{did:04X}", "value": value.hex().upper(),
+               "date": time.strftime("%Y-%m-%d %H:%M:%S"), "note": note, "kind": kind, **ident}
+        if new is not None:
+            doc["new_value"] = new.hex().upper()
+        path.write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def _read_current(self, ecu: Ecu, did: int) -> tuple[bytes, dict]:
+        d = self.diag
+        with d._lock, d._client(ecu, float(d.cfg["request_timeout"])) as client:
+            try:
+                ident = self._identity(client)
+                return bytes(client.read_data_by_identifier(did).service_data.values[did]), ident
+            except NegativeResponseException as e:
+                raise WriteError("write_read_failed", nrc=e) from e
+
+    def snapshot(self, ecu: Ecu, did: int = 0x0600, note: str = "") -> dict:
+        """Backup manuale: legge il valore attuale e lo salva, senza scrivere nulla (funziona anche con la scrittura disattivata)."""
+        value, ident = self._read_current(ecu, did)
+        path = self._save(ecu, did, value, ident, note, kind="manual")
+        log.info("backup manuale %s DID %04X: %s", ecu.address, did, path.name)
+        return {"backup": path.name, "value": value.hex(" ").upper(), "date": time.strftime("%Y-%m-%d %H:%M:%S")}
+
+    def backup_status(self, ecu: Ecu, did: int = 0x0600) -> dict:
+        """C'è già un backup che corrisponde al valore attuale? (così si sa se si può tornare indietro)"""
+        value, _ = self._read_current(ecu, did)
+        for b in self.list_backups(ecu.address):  # dal più recente
+            if b.get("did") == f"{did:04X}" and (b.get("value") or "").upper() == value.hex().upper():
+                return {"saved": True, "date": b.get("date"), "file": b["file"], "value": value.hex(" ").upper()}
+        return {"saved": False, "date": None, "file": None, "value": value.hex(" ").upper()}
+
     def write(self, ecu: Ecu, did: int, value: bytes, note: str = "") -> dict:
         if not self.enabled:
             raise WriteDisabled("write_disabled")
@@ -188,13 +228,7 @@ class Writer:
                 return {"changed": False, "backup": None, "old": old.hex(" ").upper(), "new": value.hex(" ").upper()}
 
             # 1. backup su file PRIMA di toccare la centralina
-            self.backup_dir.mkdir(parents=True, exist_ok=True)
-            stamp = time.strftime("%Y%m%d-%H%M%S")
-            backup = self.backup_dir / f"{stamp}_{ecu.address}_{did:04X}.json"
-            backup.write_text(json.dumps({
-                "address": ecu.address, "ecu": ecu.label(), "did": f"{did:04X}", "value": old.hex().upper(),
-                "new_value": value.hex().upper(), "date": time.strftime("%Y-%m-%d %H:%M:%S"), "note": note, **ident,
-            }, indent=2, ensure_ascii=False), encoding="utf-8")
+            backup = self._save(ecu, did, old, ident, note, new=value)
 
             # 2. sessione estesa e scrittura
             try:

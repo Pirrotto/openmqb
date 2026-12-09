@@ -84,6 +84,7 @@ $("#scan").addEventListener("click", async () => {
   btn.disabled = false; btn.textContent = t("scan");
 });
 
+const reminderDismissed = new Set();
 async function openEcu(addr, name) {
   if (status.mode === "listen") return;
   currentEcu = addr;
@@ -93,6 +94,8 @@ async function openEcu(addr, name) {
   $("#coding").classList.add("hidden"); $("#coding-write").classList.add("hidden"); $("#coding-reset").classList.add("hidden");
   $("#coding-orig").textContent = ""; $("#coding-diff").textContent = ""; $("#did-result").classList.add("hidden");
   $("#known-codings").classList.add("hidden"); known = []; currentPart = "";
+  $("#backup-last").textContent = "";
+  $("#backup-reminder").classList.toggle("hidden", !status.write_enabled || reminderDismissed.has(addr));
   $("#dids tbody").innerHTML = `<tr><td>${t("reading")}</td></tr>`;
   try {
     const dids = await api(`/api/ecus/${addr}/info`);
@@ -116,6 +119,39 @@ $("#dtc-reload").addEventListener("click", loadDtcs);
 $("#dtc-clear").addEventListener("click", async () => {
   if (!confirm(t("dtc_confirm", { ecu: currentEcu }))) return;
   try { await post(`/api/ecus/${currentEcu}/dtcs/clear`, { confirm: true }); loadDtcs(); } catch (e) { alert(e.message); }
+});
+
+// Backup manuale del valore attuale (codifica lunga, DID 0600)
+async function backupNow(did = "0600") {
+  try {
+    const r = await post(`/api/ecus/${currentEcu}/backup?did=${did}`, {});
+    $("#backup-last").textContent = t("backup_last", { d: r.date });
+    $("#backup-reminder").classList.add("hidden");
+    reminderDismissed.add(currentEcu);
+    if ($("#sub-backup").classList.contains("active")) loadBackups();
+    return r;
+  } catch (e) { alert(t("backup_failed", { e: e.message })); return null; }
+}
+// Prima di una scrittura: se non c'è un backup dello stato attuale, proponilo. false = interrompi.
+async function ensureBackup(did) {
+  try {
+    const st = await api(`/api/ecus/${currentEcu}/backup-status?did=${did}`);
+    if (st.saved) return true;
+  } catch (e) { return true; } // se non si riesce a leggere, ci pensa la scrittura con il backup automatico
+  if (!confirm(t("backup_ask", { did }))) return false;
+  return !!(await backupNow(did));
+}
+$("#backup-now").addEventListener("click", async () => {
+  const r = await backupNow();
+  if (r) { alert(t("backup_made", { b: r.backup, v: r.value })); loadBackups(); }
+});
+$("#backup-reminder-now").addEventListener("click", async () => {
+  const r = await backupNow();
+  if (r) alert(t("backup_made", { b: r.backup, v: r.value }));
+});
+$("#backup-reminder-close").addEventListener("click", () => {
+  reminderDismissed.add(currentEcu);
+  $("#backup-reminder").classList.add("hidden");
 });
 
 function askConfirm(msg) {
@@ -197,6 +233,7 @@ function renderKnown() {
   }));
 }
 $("#coding-write").addEventListener("click", async () => {
+  if (!(await ensureBackup("0600"))) return;
   const diff = codingNow.map((v, i) => v !== codingOrig[i] ? `byte ${i}: ${hex2(codingOrig[i])} → ${hex2(v)}` : null).filter(Boolean).join("\n");
   const word = askConfirm(t("coding_confirm", { ecu: currentEcu, diff }));
   if (!word) return;
@@ -225,6 +262,7 @@ $("#did-read").addEventListener("click", async () => {
 });
 $("#did-write").addEventListener("click", async () => {
   const did = $("#did-num").value.trim();
+  if (!(await ensureBackup(did.toUpperCase().padStart(4, "0")))) return;
   const word = askConfirm(t("did_confirm", { v: $("#did-new").value, did, ecu: currentEcu }));
   if (!word) return;
   try {

@@ -317,6 +317,16 @@ def create_app(core: App) -> FastAPI:
                 raise HTTPException(428, tr("risk_ack", names=", ".join(text(e.name) or e.id for e in risky)))
         return run_diag(core.writer.write, ecu, num, value, body.note)
 
+    @api.post("/api/ecus/{address}/backup")
+    def make_backup(address: str, did: str = "0600"):
+        need_diag()
+        return run_diag(core.writer.snapshot, ecu_or_404(address), int(did, 16), tr("manual_backup_note"))
+
+    @api.get("/api/ecus/{address}/backup-status")
+    def backup_status(address: str, did: str = "0600"):
+        need_diag()
+        return run_diag(core.writer.backup_status, ecu_or_404(address), int(did, 16))
+
     @api.get("/api/backups")
     def backups(address: str | None = None):
         return core.writer.list_backups(address) if core.writer else []

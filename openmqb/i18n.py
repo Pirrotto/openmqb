@@ -60,6 +60,7 @@ MESSAGES: dict[str, dict[str, str]] = {
                       "en": "no response during the write. Read the value again; the backup is in {backup}"},
     "write_verify": {"it": "verifica fallita: letto {read}. Backup: {backup}", "en": "verification failed: read {read}. Backup: {backup}"},
     "nothing": {"it": "niente", "en": "nothing"},
+    "manual_backup_note": {"it": "backup manuale", "en": "manual backup"},
     "backup_missing": {"it": "backup non trovato: {name}", "en": "backup not found: {name}"},
     "backup_other_ecu": {"it": "questo backup è della centralina {other}, non della {ecu}",
                          "en": "this backup belongs to ECU {other}, not {ecu}"},

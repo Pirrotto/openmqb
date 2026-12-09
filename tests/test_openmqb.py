@@ -144,6 +144,29 @@ def test_sfd_locked_ecu_refuses_and_nothing_changes(client):
     assert client.get("/api/ecus/17/did/0600").json()["raw"] == "01 02 03 04 05 06 07 08"
 
 
+def test_manual_backup_and_status(client, core):
+    st = client.get("/api/ecus/09/backup-status").json()
+    assert st["saved"] is False
+    r = client.post("/api/ecus/09/backup").json()
+    assert r["value"] == "01 02 03 04 05 06 07 08"
+    doc = json.loads((core.backups_dir / r["backup"]).read_text())
+    assert doc["kind"] == "manual" and doc["did"] == "0600" and doc["value"] == "0102030405060708"
+    assert client.get("/api/ecus/09/backup-status").json()["saved"] is True
+    # due backup nello stesso secondo non si sovrascrivono
+    r2 = client.post("/api/ecus/09/backup").json()
+    assert r2["backup"] != r["backup"] and len(client.get("/api/backups?address=09").json()) == 2
+    # dopo una scrittura il valore attuale non ha più un backup
+    client.post("/api/ecus/09/did/0600/write", json={"value": "0102030405060709", "confirm": "SCRIVI"})
+    assert client.get("/api/ecus/09/backup-status").json()["saved"] is False
+    # il backup manuale si può ripristinare
+    assert client.post("/api/ecus/09/restore", json={"file": r["backup"], "confirm": "SCRIVI"}).json()["changed"]
+
+
+def test_manual_backup_works_with_write_disabled(client, core):
+    core.writer.enabled = False
+    assert client.post("/api/ecus/09/backup").status_code == 200
+
+
 def test_write_disabled(client, core):
     core.writer.enabled = False
     r = client.post("/api/ecus/09/did/0600/write", json={"value": "0102030405060709", "confirm": "SCRIVI"})

@@ -69,3 +69,5 @@ footer a { color:inherit; }
 .risk { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); }
 .risk-medium { border-color:#d4a017; color:#a07800; }
 .risk-high { border-color:#c0392b; color:#fff; background:#c0392b; font-weight:600; }
+
+.notice.warn { border-left-color:#d9a400; }

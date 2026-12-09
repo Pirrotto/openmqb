@@ -48,6 +48,7 @@ At the top of the page you can switch the interface to English. Button names bel
 - [ ] Set `allow_write: true`
 - [ ] Choose a change you know well and know how to undo, for example a coding you have already changed with VCDS or OBDeleven
 - [ ] First, save the original coding with your usual tool as well
+- [ ] Press *Back up now* in *Diagnostics → Backup* and check that a new row appears
 - [ ] Write with OpenMQB, then check that the backup appears in *Diagnostics → Backup*
 - [ ] Restore the backup and check with VCDS or OBDeleven that the value is back to the original
 - [ ] On an SFD-protected ECU, is the refusal message clear?
