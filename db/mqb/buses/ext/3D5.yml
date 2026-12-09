@@ -1,0 +1,152 @@
+id: 0x3D5
+name: Licht_Anf_01
+extended: false
+length: 8
+sender: Vector__XXX
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  BCM1_Kurvenlicht_links_Anf:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Kurvenlicht_rechts_Anf:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Standlicht_Anf:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Abblendlicht_Anf:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Fernlicht_Anf:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Nebellicht_Anf:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Parklicht_li_Anf:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Parklicht_re_Anf:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Nebelschluss_Ahg_Anf:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Nebelschluss_Fzg_Anf:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Schlusslicht_Anf:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM_Rueckfahrlicht_Anf:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Signaturlicht_Anf:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Umfeldleuchten_Anf:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Tagfahrlicht_Anf:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Regenlicht_Anf:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Autobahnlicht_Anf:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Touristen_Licht_Anf:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_CH_aktiv:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_LH_aktiv:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Gleitende_Leuchtw_Anf:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_GLW_Fernlicht_Anf:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Adaptive_Lichtvert_Anf:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_CH_LH_aktiv:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_Allwetterlicht_Anf:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool

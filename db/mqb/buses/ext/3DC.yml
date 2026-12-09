@@ -1,0 +1,57 @@
+id: 0x3DC
+name: Gateway_73
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  UNKNOWN_1:
+    start: 15
+    length: 2
+    byte_order: big_endian
+    type: uint
+    min: 0
+    max: 3
+  GE_Fahrstufe:
+    start: 40
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    values:
+      0: Zwischenstellung
+      1: Init
+      5: P
+      6: R
+      7: N
+      8: D
+      9: D
+      10: E
+      13: T
+      14: T
+      15: Fehler
+  EPB_Status:
+    start: 53
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: offen
+      1: geschlossen_Parken
+      2: teilgespannt_Halten
+      3: im_Lauf_oeffnen
+      4: im_Lauf_schliessen
+      5: tbd
+      6: Init
+      7: unbekannt
+  UNKNOWN_2:
+    start: 58
+    length: 3
+    byte_order: big_endian
+    type: uint
+    min: 0
+    max: 7

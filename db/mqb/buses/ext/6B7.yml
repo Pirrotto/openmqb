@@ -1,0 +1,57 @@
+id: 0x6B7
+name: Kombi_02
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: 'Quadro strumenti: chilometraggio'
+signals:
+  KBI_Kilometerstand:
+    start: 0
+    length: 20
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1048573
+    units: km
+    label:
+      it: Chilometraggio
+  KBI_Standzeit_02:
+    start: 20
+    length: 17
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 131068
+    units: s
+  KBI_Inhalt_Tank:
+    start: 40
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 125
+    units: l
+  KBI_FStatus_Tank:
+    start: 47
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_QBit_Aussen_Temp_gef:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KBI_Aussen_Temp_gef:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    offset: -50
+    min: -50
+    max: 75
+    units: °C

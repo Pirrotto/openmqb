@@ -1,0 +1,165 @@
+id: 0x122
+name: ACC_06
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ACC_limitierte_Anfahrdyn:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Limitierung
+      1: Limitierung_Anfahrdynamik_angefordert
+  ACC_nachtr_Stopp_Anf:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: nicht_angefordert
+      1: angefordert
+  ACC_DynErhoehung:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ACC_Freilaufstrategie_TSK:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ACC_zul_Regelabw_unten:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 0.024
+    min: 0
+    max: 1.512
+    units: m/s²
+  ACC_StartStopp_Info:
+    start: 22
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Motorlauf_langfristig_nicht_notwendig_Stoppfreigabe
+      1: Motoranlauf_nicht_zwingend_notwendig_Stoppverbot_keine_Startanforderung
+      2: Motoranlauf_zwingend_notwendig_Startanforderung
+      3: Systemfehler
+  ACC_Sollbeschleunigung_02:
+    start: 24
+    length: 11
+    byte_order: little_endian
+    type: uint
+    factor: 0.005
+    offset: -7.22
+    min: -7.22
+    max: 3.005
+    units: m/s²
+    values:
+      2046: Neutralwert
+      2047: Fehler
+  ACC_zul_Regelabw_oben:
+    start: 35
+    length: 5
+    byte_order: little_endian
+    type: uint
+    factor: 0.0625
+    min: 0
+    max: 1.9375
+    units: m/s²
+  ACC_neg_Sollbeschl_Grad_02:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.05
+    min: 0
+    max: 12.75
+    units: m/s³
+  ACC_pos_Sollbeschl_Grad_02:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.05
+    min: 0
+    max: 12.75
+    units: m/s³
+  ACC_Anfahren:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Anforderung_Anfahren
+      1: Anforderung_Anfahren
+  ACC_Anhalten:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kein_Anhalten_gewuenscht
+      1: Anhalten_gewuenscht
+  ACC_Typ:
+    start: 58
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Basis_ACC
+      1: ACC_mit_FollowToStop
+      2: ACC_mit_StopAndGo
+      3: ACC_nicht_codiert
+  ACC_Status_ACC:
+    start: 60
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: ACC_OFF_Hauptschalter_aus
+      1: ACC_INIT
+      2: ACC_STANDBY
+      3: ACC_AKTIV_regelt
+      4: ACC_OVERRIDE
+      5: ACC_Abschaltreaktion
+      6: reversibler_Fehler_im_ACC_System
+      7: irreversibler_Fehler_im_ACC_System
+  ACC_Minimale_Bremsung:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Anforderung_Minimale_Bremsung_nicht_aktiv
+      1: Anforderung_Minimale_Bremsung_aktiv

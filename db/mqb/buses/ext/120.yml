@@ -1,0 +1,150 @@
+id: 0x120
+name: TSK_06
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  TSK_Radbremsmom:
+    start: 12
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 8
+    min: 0
+    max: 32760
+    units: Nm
+  TSK_Status:
+    start: 24
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: init
+      1: disabled
+      2: enabled
+      3: regulating
+      4: accel_pedal_override
+      5: brake_only
+      6: temp_fault
+      7: perm_fault
+  TSK_v_Begrenzung_aktiv:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: inaktiv
+      1: aktiv
+  TSK_Standby_Anf_ESP:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Standby_Anforderung
+      1: Standby_Anforderung
+  TSK_Freig_WU:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: TSK_Uebersetzungswunsch_nicht_freigegeben
+      1: TSK_Uebersetzungswunsch_freigegeben
+  TSK_Freig_Verzoeg_Anf:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Verzoegerungsanforderung_nicht_freigegeben
+      1: Verzoegerungsanforderung_freigegeben
+  TSK_Limiter_ausgewaehlt:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kein_Limiter_ausgewaehlt
+      1: Limiter_ausgewaehlt
+  TSK_Wunsch_Uebersetz:
+    start: 32
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.0245
+    min: 0.0245
+    max: 25.0635
+    values:
+      0: Init
+  TSK_Hauptschalter_GRA_ACC:
+    start: 42
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Init
+      1: Aus
+      2: Ein
+      3: Fehler
+  TSK_SRBM_Anf_ASIL:
+    start: 44
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  TSK_ax_Getriebe_02:
+    start: 48
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 0.024
+    offset: -2.016
+    min: -2.016
+    max: 10.224
+    units: m/s²
+    values:
+      511: Neutralwert
+  TSK_Zwangszusch_ESP:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_ESP_ASR_Beeinflussung
+      1: ESP_ASR_Beeinflussung
+  TSK_zul_Regelabw:
+    start: 58
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 0.024
+    min: 0
+    max: 1.512
+    units: m/s²

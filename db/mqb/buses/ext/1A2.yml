@@ -1,0 +1,22 @@
+id: 0x1A2
+name: ESP_15
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  ESP_15_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_15_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

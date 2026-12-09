@@ -1,0 +1,185 @@
+id: 0x6B4
+name: VIN_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  VIN_01_MUX:
+    start: 0
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    mux: M
+  KS_Geheimnis_1:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_4:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_11:
+    start: 8
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2
+  KS_Geheimnis_2:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_5:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_12:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2
+  KS_Geheimnis_3:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_6:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_13:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2
+  KS_Geheimnis_4:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_7:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_14:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2
+  VIN_1:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_8:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_15:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2
+  VIN_2:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_9:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_16:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2
+  VIN_3:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m0
+  VIN_10:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m1
+  VIN_17:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    mux: m2

@@ -1,0 +1,188 @@
+id: 0x3C7
+name: Motor_26
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  MO_HYB_Status_HV_Ladung:
+    start: 8
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  WIV_Anzeige_aktiv:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Oelmin_Warn:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Sensorfehler:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Schieflage:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Oelstand:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    factor: 12.5
+    min: 0
+    max: 100
+    units: '%'
+  MO_Zustand_HWP:
+    start: 20
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  WIV_Oelsystem_aktiv:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_nicht_betriebswarm:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Ueberfuell_Warn:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_laufender_Motor:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Text_1:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Text_2:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Text_3:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Text_4:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Text_Motorstart:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_HYB_Text_5:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Text_6:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HYB_Text_7:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Text_Partikelfil_Reg:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Oelmenge:
+    start: 43
+    length: 5
+    byte_order: little_endian
+    type: uint
+    factor: 125
+    min: 0
+    max: 3875
+    units: ml
+  MO_Systemlampe:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_OBD2_Lampe:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Heissleuchte:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Partikel_Lampe:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Winterfahrprog:
+    start: 52
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Oelstand_nicht_vorhanden:
+    start: 53
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_nachfuellanzeige_ein:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Ueberfuell_deaktiv:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Unterfuell_Warn:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Tankdeckel_Lampe:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Text_Tankdeckelwarn:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WIV_Oeldr_Warn_Motor:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool

@@ -1,0 +1,161 @@
+id: 0x65D
+name: ESP_20
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  BR_Systemart:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_SpannungsAnf_02:
+    start: 14
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Zaehnezahl:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_Charisma_FahrPr:
+    start: 24
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_Charisma_Status:
+    start: 28
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Wiederstart_Anz_01:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Wiederstart_Anz_02:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Wiederstart_Anz_03:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Wiederstart_Anz_04:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_01:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_02:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_03:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_04:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_05:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_06:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_07:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stoppverbot_Anz_Std:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Dachrelingsensor:
+    start: 42
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Stoppverbot_Anz_08:
+    start: 44
+    length: 1
+    byte_order: little_endian
+    type: bool
+  HDC_Charisma_FahrPr:
+    start: 45
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  HDC_Charisma_Status:
+    start: 49
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BR_QBit_Reifenumfang:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BR_Reifenumfang:
+    start: 52
+    length: 12
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 4095
+    units: mm

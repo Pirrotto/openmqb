@@ -1,0 +1,114 @@
+id: 0x3DD
+name: Gateway_74
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  LH_EPS_01_alt:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Kessy_04_alt:
+    start: 1
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LIN_2_alt:
+    start: 2
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MFG_01_alt:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GW_74_va_14:
+    start: 4
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Klima_02_alt:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Parkhilfe_01_alt:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ELV_01_alt:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KY_StartStopp_Info:
+    start: 16
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  PH_StartStopp_Info:
+    start: 18
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPS_Lenkerposition:
+    start: 20
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ELV_Anf_Klemme_50:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MF_StartStopp_Info:
+    start: 25
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  KL_Geblaesespannung_Soll:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.05
+    offset: 0.5
+    min: 2
+    max: 13
+    units: V
+  KL_Umluftklappe_Status:
+    start: 48
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MFL_Tip_Down:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MFL_Tip_Up:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LS_Tiptronic_Fehler:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool

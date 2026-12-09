@@ -6,7 +6,7 @@ OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora
 
 - Diagnosi UDS dalla presa OBD: ricerca centraline, identificazione, codici guasto
 - Codifica e DID con backup, verifica e ripristino
-- Dati live con database di circa 1200 segnali MQB Evo, grafici, export DBC
+- Dati live con database di circa 1200 segnali MQB Evo e 1300 MQB, grafici, export DBC
 - Reverse engineering: confronto di più catture, salvataggio dei segnali trovati
 - Adattatori PCAN, CANable e interfacce J2534 (comprese le VAS con driver J2534)
 - Simulatore, eseguibile Windows a 64 e 32 bit, log per le segnalazioni
@@ -34,10 +34,11 @@ OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora
 - Aiuto per la codifica: descrizione dei byte e dei bit, raccolta dalla community
 
 ### 4. Più auto e più adattatori
-- Piattaforme MQB (prima dell'Evo), MLB e PQ: opendbc ha già i file di partenza
+- Altre piattaforme: MLB e PQ (opendbc ha già i file di partenza). MQB e MQB Evo ci sono già
 - Adattatori candleLight/gs_usb, Kvaser, Vector. ELM327 per la sola diagnosi di base
 - **Interfacce VAS tramite D-PDU API (ISO 22900-2)**: serve per la VAS 6154A e per le VAS senza driver J2534.
-  La D-PDU API supporta anche CAN FD e DoIP
+  La D-PDU API supporta anche CAN FD e DoIP. Primo passo fatto: `OpenMQBevo.exe interfaces --report` raccoglie
+  cosa installa il driver; serve chi ha una 6154A per inviare il rapporto e poi provare
 - Più bus contemporaneamente (più adattatori)
 
 ### 5. Comodità

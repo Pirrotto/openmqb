@@ -1,6 +1,6 @@
 # OpenMQBevo
 
-**Diagnosi, codifiche, dati CAN live e reverse engineering per le auto del gruppo VW su piattaforma MQB Evo, in un unico programma gratuito e open source.**
+**Diagnosi, codifiche, dati CAN live e reverse engineering per le auto del gruppo VW su piattaforma MQB e MQB Evo, in un unico programma gratuito e open source.**
 
 ![Stato: alpha](https://img.shields.io/badge/stato-alpha-orange)
 ![Licenza: GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-blue)
@@ -18,8 +18,9 @@ Creato da **[Pirrotto](https://github.com/Pirrotto)** · Open source con licenza
 
 ## Cosa fa
 
-OpenMQBevo è pensato per Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV, Audi A3 8Y e le altre auto su piattaforma
-**MQB Evo**. Si usa dal browser, in italiano, e mette insieme quattro strumenti:
+OpenMQBevo è pensato per le auto del gruppo VW su piattaforma **MQB Evo** (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
+Audi A3 8Y…) e **MQB** (Golf 7, Skoda Octavia III, Leon III, Audi A3 8V, Passat B8, Tiguan II…). La piattaforma si
+sceglie in alto nell'interfaccia. Si usa dal browser, in italiano, e mette insieme quattro strumenti:
 
 | | |
 |---|---|
@@ -27,7 +28,7 @@ OpenMQBevo è pensato per Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV, Audi A3 
 | ⚙️ **Codifiche e adattamenti** | Codifica lunga bit per bit, lettura e scrittura di qualsiasi DID, **backup automatico prima di ogni scrittura**, verifica e ripristino con un clic |
 | 📈 **Dati live** | Traffico CAN in tempo reale con i nomi di messaggi e segnali (velocità, giri, angolo volante, freno, frecce, porte, temperature…), valori in unità reali, grafici |
 | 🔍 **Reverse engineering** | Registra più catture a riposo e durante un'azione, le confronta, trova i bit giusti e li salva nel database |
-| 🗂️ **Database** | Circa 1200 segnali MQB Evo, ricerca, **export DBC** per SavvyCAN, CANoe e altri strumenti |
+| 🗂️ **Database** | Circa 1200 segnali MQB Evo e 1300 MQB, ricerca, **export DBC** per SavvyCAN, CANoe e altri strumenti |
 
 | Diagnosi e codifica | Dati live e grafici |
 |---|---|
@@ -134,6 +135,7 @@ Da sorgente, usa `python -m openmqbevo` al posto di `OpenMQBevo.exe`.
 Le interfacce VAS funzionano **solo se il loro driver installa la parte J2534 (PassThru)**, come qualsiasi altra
 interfaccia J2534. Per VAS 5054A e VAS 6154 dipende dal driver: `OpenMQBevo.exe interfaces` mostra se c'è.
 La **VAS 6154A** usa i driver di ODIS (D-PDU API) e non risulta avere un driver J2534: probabilmente non comparirà.
+Se ce l'hai, puoi aiutare ad aggiungerla: vedi [Aiutaci a supportare la tua interfaccia](#aiutaci-a-supportare-la-tua-interfaccia-vas-6154a).
 Nessuna di queste combinazioni è ancora stata provata: se hai una VAS, [segnala il risultato](https://github.com/Pirrotto/openmqbevo/issues/new/choose).
 
 1. Installa il driver dell'interfaccia, con la parte J2534
@@ -148,12 +150,28 @@ una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi ric
 niente. Con ODIS le VAS usano anche la D-PDU API, che OpenMQBevo per ora non supporta: se il driver non ha la parte
 J2534, l'interfaccia non compare.
 
+### Aiutaci a supportare la tua interfaccia (VAS 6154A)
+
+Per aggiungere un'interfaccia che non funziona ancora, come la VAS 6154A, serve sapere cosa installa il suo driver.
+Sul PC dove l'interfaccia funziona con ODIS:
+
+1. Apri un terminale nella cartella di OpenMQBevo ed esegui `OpenMQBevo.exe interfaces --report`
+2. Il programma scrive un file `logs/interfacce-<data>.txt` con: le interfacce J2534 e D-PDU API registrate in Windows,
+   le DLL e i nomi delle loro funzioni, i protocolli e i parametri dichiarati nei file del driver, i programmi di
+   diagnosi installati. Non apre l'interfaccia, non legge l'auto e non invia niente; il nome utente di Windows viene
+   nascosto
+3. Controlla il file e allegalo a una [segnalazione di tipo "Interfaccia"](https://github.com/Pirrotto/openmqbevo/issues/new?template=interfaccia.yml)
+
+Con queste informazioni si può scrivere il supporto; poi servirà chi la prova sull'auto con le versioni di prova.
+Non allegare DLL, file di ODIS o altri file protetti da copyright: bastano i nomi che il rapporto raccoglie.
+
 ### 2. Dati live (bus interni)
 
 Dalla presa OBD si vede solo la diagnosi: il gateway non lascia passare il traffico interno dell'auto.
 
 1. Collegati a un bus dietro il gateway, con il cablaggio a Y
-2. In `config.yaml`: **`mode: listen`** e **`fd: true`** (serve un PCAN-USB FD)
+2. In `config.yaml`: **`mode: listen`**. Sulle MQB Evo anche **`fd: true`** (serve un PCAN-USB FD); sulle MQB
+   il CAN è classico e `fd` resta `false`
 3. Scheda **Dati live**: clicca un messaggio per vederne i segnali, e 📈 per il grafico
 
 ### 3. Reverse engineering
@@ -178,20 +196,23 @@ Tutto è in `config.yaml`, accanto all'eseguibile:
 | `interface.dll` | solo j2534, facoltativo: percorso della DLL se il driver non è registrato |
 | `interface.fd` | `false` per la presa OBD, `true` per i bus interni CAN FD |
 | `mode` | `diag` (presa OBD) oppure `listen` (solo ascolto) |
+| `platform` | `mqb_evo` (Golf 8, Octavia IV…) o `mqb` (Golf 7, Octavia III…). Si cambia anche dall'interfaccia, o con `--platform mqb` |
 | `bus` | bus a cui sei collegato, per dare un nome ai messaggi (oggi `ext`) |
 | `diagnostics.allow_write` | `false` di default; `true` per scrivere codifiche e DID |
 
 ## Database
 
+Un database per piattaforma: `db/mqb_evo/` (MQB Evo) e `db/mqb/` (MQB), con la stessa struttura:
+
 ```
-db/mqb_evo/ecus.yml               centraline e ID CAN di diagnosi
-db/mqb_evo/dids.yml               identificatori UDS di identificazione
-db/mqb_evo/buses.yml              bus del veicolo
-db/mqb_evo/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnali
+db/<piattaforma>/ecus.yml               centraline e ID CAN di diagnosi
+db/<piattaforma>/dids.yml               identificatori UDS di identificazione
+db/<piattaforma>/buses.yml              bus del veicolo
+db/<piattaforma>/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnali
 ```
 
 - **Origine dei messaggi**: quelli del bus `ext` vengono da [opendbc](https://github.com/commaai/opendbc)
-  (comma.ai, licenza MIT), che li ha osservati sulle MQB Evo dal connettore della telecamera di assistenza
+  (comma.ai, licenza MIT), che li ha osservati dal connettore della telecamera di assistenza (`vw_mqbevo.dbc` per le MQB Evo, `vw_mqb.dbc` per le MQB)
 - **Nomi**: i segnali hanno i nomi VW, in tedesco. I principali hanno una descrizione in italiano
 - **Verifica**: tutto è segnato `verified: false` finché qualcuno non lo conferma su un'auto vera.
   Se lo fai tu, [segnalalo](https://github.com/Pirrotto/openmqbevo/issues/new?template=segnale.yml)

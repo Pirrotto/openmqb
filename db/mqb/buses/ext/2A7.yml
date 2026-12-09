@@ -1,0 +1,134 @@
+id: 0x2A7
+name: ACC_13
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  ACC_Regelgeschw:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 327.04
+    units: km/h
+    values:
+      1023: keine_Anzeige
+  ACC_Einheit_maxSetzgeschw:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kmh
+      1: mph
+  ACC_maxSetzgeschw:
+    start: 23
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 510
+    values:
+      511: Init_Neutralwert
+  ACC_minRegelgeschw:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 81.28
+    units: km/h
+    values:
+      255: keine_Anzeige
+  ACC_maxRegelgeschw:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 81.28
+    units: km/h
+    values:
+      255: keine_Anzeige
+  ACC_Tempolimitassistent:
+    start: 48
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: keine_Anzeige
+      1: Tempolimitassistent_aktiv
+      2: Tempolimitassistent_nicht_verfuegbar
+      3: Tempolimitassistent_Fahreruebernahme
+  ACC_Kurvenassistent:
+    start: 52
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anzeige
+      1: Kreuzung
+      2: Rechtskurve
+      3: Linkskurve
+      4: Kreisverkehr
+  ACC_RUV:
+    start: 56
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: keine_Anzeige
+      1: RUV_aktiv_Rechtsverkehr
+      2: RUV_aktiv_Linksverkehr
+  ACC_Tachokranz:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Tachokranz_nicht_beleuchtet
+      1: Tachokranz_beleuchtet
+  ACC_Typ_Tachokranz_unten:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: LEDs_an
+      1: LEDs_aus
+  ACC_ENG_Texte:
+    start: 60
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: keine_Anzeige
+      1: keine_Laenderverfuegbarkeit
+      2: nicht_verfuegbar
+      3: Geschwindigkeitsgrenze
+  ACC_ADAPTIVE:
+    start: 63
+    length: 2
+    byte_order: big_endian
+    type: uint
+    min: 0
+    max: 3
+    comment:
+      en: TSK_06.TSK_Limiter_ausgewaehlt seems to take precedence
+    values:
+      1: adaptive
+      2: non-adaptive

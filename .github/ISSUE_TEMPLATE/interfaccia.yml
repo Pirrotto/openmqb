@@ -1,0 +1,41 @@
+name: Supporto per un'interfaccia
+description: Hai un'interfaccia che non funziona ancora (per esempio la VAS 6154A) e vuoi aiutare ad aggiungerla
+title: "[Interfaccia] "
+labels: ["interfaccia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie! Sul PC dove l'interfaccia funziona (con ODIS o con il suo programma) esegui
+        `OpenMQBevo.exe interfaces --report` e allega il file `logs/interfacce-<data>.txt`.
+        Il rapporto non contiene dati dell'auto. **Non allegare DLL o file di ODIS**: bastano i nomi raccolti nel rapporto.
+  - type: input
+    id: interface
+    attributes:
+      label: Interfaccia
+      placeholder: VAS 6154A originale / compatibile (marca)
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: Driver e programma con cui funziona
+      placeholder: ODIS Service 25.x, driver VAS 6154A x.y
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Collegamento al PC
+      options: [USB, Wi-Fi, Non so]
+  - type: textarea
+    id: report
+    attributes:
+      label: Rapporto
+      description: Trascina qui il file interfacce-<data>.txt (oppure incollane il contenuto)
+    validations:
+      required: true
+  - type: checkboxes
+    id: tests
+    attributes:
+      label: Prove
+      options:
+        - label: Posso provare le versioni di prova sulla mia auto, in sola lettura

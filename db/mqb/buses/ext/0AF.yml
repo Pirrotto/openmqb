@@ -1,0 +1,61 @@
+id: 0x0AF
+name: Waehlhebel_03
+extended: false
+length: 4
+sender: Waehlhebel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  WH_Status_Sperre:
+    start: 0
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  WH_Initialisierung:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WH_SensorPos_roh:
+    start: 4
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WH_03_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WH_SensorPos_roh_inv:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  WH_Testergebnis:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  WH_Test_Aktiv:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WH_Status:
+    start: 25
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 127

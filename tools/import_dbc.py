@@ -3,8 +3,9 @@
 """Importa un file DBC nel database YAML di OpenMQBevo.
 
     python tools/import_dbc.py vw_mqbevo.dbc --bus ext --source "opendbc (vw_mqbevo.dbc, MIT)"
+    python tools/import_dbc.py vw_mqb.dbc --bus ext --source "opendbc (vw_mqb.dbc, MIT)" --db db/mqb
 
-Crea un file per frame in db/mqb_evo/buses/<bus>/<ID>.yml. Non sovrascrive i
+Crea un file per frame in db/<piattaforma>/buses/<bus>/<ID>.yml. Non sovrascrive i
 frame già verificati (verified: true) o creati a mano (source diversa).
 """
 from __future__ import annotations

@@ -1,0 +1,75 @@
+id: 0x1B000077
+name: NMH_Getriebe_01
+extended: true
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  NM_Getriebe_01_SNI:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_Getriebe_01_NM_State:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  NM_Getriebe_01_Car_Wakeup:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_Wakeup:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_Getriebe_01_NM_aktiv_KL15:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_NM_aktiv_Diagnose:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_NM_aktiv_Tmin:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_NM_aktiv_v_gr_0:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_NM_aktiv_Pos_Erk:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_NM_aktiv_Umg_Bed:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_NL_Daten_EEPROM:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Getriebe_01_UDS_CC:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

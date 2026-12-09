@@ -1,0 +1,107 @@
+id: 0x130
+name: PLA_01
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  PLA_Status_PLA_ESP:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  PLA_LW_Soll:
+    start: 16
+    length: 13
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 819.1
+    units: °
+  PLA_VZ_LW_Soll:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  PLA_Status_PLA_EPS:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  PLA_Bremsmoment:
+    start: 36
+    length: 13
+    byte_order: little_endian
+    type: uint
+    factor: 4
+    min: 0
+    max: 32760
+    units: Nm
+    mux: m0
+  PLA_Bremsverzoegerung:
+    start: 36
+    length: 7
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 12
+    units: m/s²
+    mux: m1
+  PLA_Anf_Bremsverzoegerung:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+    mux: m1
+  PLA_BremsMom_Verzoeg:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      en: 0=PLA_Bremsmoment, 1=PLA_Bremsverzoegerung/PLA_Anf_Bremsverzoegerung.
+    mux: M
+  PLA_Anhalten:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  PLA_Anhalteweg:
+    start: 52
+    length: 11
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0.01
+    max: 20.45
+    units: m
+  PLA_01_Signal_red_cyclic:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

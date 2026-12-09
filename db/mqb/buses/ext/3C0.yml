@@ -1,0 +1,59 @@
+id: 0x3C0
+name: Klemmen_Status_01
+extended: false
+length: 4
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: Stato accensione (morsetti)
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ZAS_Kl_S:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Chiave presente (morsetto S)
+  ZAS_Kl_15:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Quadro acceso (morsetto 15)
+    comment:
+      en: Indicates ignition on
+  ZAS_Kl_X:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Utenze accese (morsetto X)
+  ZAS_Kl_50:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Avviamento (morsetto 50)

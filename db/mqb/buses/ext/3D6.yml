@@ -1,0 +1,196 @@
+id: 0x3D6
+name: Licht_hinten_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Licht_hinten_01_BZ:
+    start: 0
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  BCM2_Bremsl_durch_ECD:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Aussenlicht_def:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Standlicht_H_aktiv:
+    start: 8
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Parklicht_HL_aktiv:
+    start: 9
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Parklicht_HR_aktiv:
+    start: 10
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Bremslicht_H_aktiv:
+    start: 11
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Nebelschluss_aktiv:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Rueckfahrlicht_aktiv:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Blinker_HL_akt:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Blinker_HR_akt:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Blinker_li_def:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Bremsl_li_def:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schlusslicht_li_def:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Rueckf_li_def:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Nebel_li_def:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schluss_Brems_Nebel_li_def:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schluss_Brems_Nebel_re_def:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schluss_Brems_li_def:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schluss_Nebel_li_def:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_SL_BRL_BLK_li_def:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Brems_Blk_li_def:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Blinker_re_def:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Bremsl_re_def:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schlusslicht_re_def:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Rueckf_re_def:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Nebel_re_def:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schluss_Brems_re_def:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Schluss_Nebel_re_def:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_SL_BRL_BLK_re_def:
+    start: 42
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Brems_Blk_re_def:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Kennzl_def:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_3_Bremsl_def:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Nebel_mi_def:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Rueckf_mi_def:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Bremsl_li_ges_def:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LH_Bremsl_re_ges_def:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool

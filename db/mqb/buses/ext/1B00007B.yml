@@ -1,0 +1,65 @@
+id: 0x1B00007B
+name: NMH_Hybrid_01
+extended: true
+length: 8
+sender: BMS_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  NM_Hybrid_01_SNI:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_Hybrid_01_NM_State:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  NM_Hybrid_01_Car_Wakeup:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Hybrid_01_Wakeup:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_Hybrid_01_NM_aktiv_KL15:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Hybrid_01_NM_aktiv_Diagnose:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Hybrid_01_NM_aktiv_Tmin:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Hybrid_01_NL_Daten_EEPROM:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Hybrid_01_NL_Luefter:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_Hybrid_01_UDS_CC:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

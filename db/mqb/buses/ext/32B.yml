@@ -1,0 +1,30 @@
+id: 0x32B
+name: Motor_Hybrid_02
+extended: false
+length: 8
+sender: Motor_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  MO_HYB_E_Faktor:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_HYB_Drehzahl_VM:
+    start: 16
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.25
+    min: 0
+    max: 16256
+    units: 1/min
+  MO_HYB_LowSpeedModus:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool

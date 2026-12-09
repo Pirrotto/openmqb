@@ -44,11 +44,14 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="openmqbevo", epilog=f"Versione {openmqbevo.__version__} - creato da Pirrotto - GPL-3.0 - {openmqbevo.__url__}", description="OpenMQBevo: diagnosi, dati live, reverse engineering")
     p.add_argument("--config", help="file di configurazione (predefinito: config.yaml)")
     p.add_argument("--sim", action="store_true", help="usa l'auto simulata, senza hardware")
+    p.add_argument("--platform", help="piattaforma: mqb_evo (Golf 8, Octavia IV...) o mqb (Golf 7, Octavia III...)")
     p.add_argument("--no-browser", action="store_true", help="non aprire il browser all'avvio")
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("web", help="avvia l'interfaccia web (predefinito)")
     sub.add_parser("scan", help="cerca le centraline presenti")
-    sub.add_parser("interfaces", help="elenca le interfacce J2534 installate (VAS 5054A, VAS 6154...)")
+    itf = sub.add_parser("interfaces", help="elenca le interfacce J2534 installate (VAS 5054A, VAS 6154...)")
+    itf.add_argument("--report", action="store_true",
+                     help="scrive un rapporto su J2534 e D-PDU API (VAS 6154A, ODIS) da allegare a GitHub")
     d = sub.add_parser("dtc", help="legge i codici guasto")
     d.add_argument("address", nargs="?", help="indirizzo VW, es. 19 (predefinito: tutte)")
     i = sub.add_parser("info", help="legge l'identificazione di una centralina")
@@ -58,8 +61,17 @@ def main() -> None:
     args = p.parse_args()
 
     setup_logging()
-    cfg = load_config(args.config)
     cmd = args.cmd or "web"
+    if cmd == "interfaces" and args.report:
+        from .config import ROOT
+        from .report import write_report
+
+        path = write_report(ROOT / "logs")
+        print(path.read_text(encoding="utf-8"))
+        print(f"Rapporto salvato in: {path}")
+        print(f"Allegalo a una segnalazione: {openmqbevo.__url__}/issues/new/choose")
+        return
+    cfg = load_config(args.config, platform=args.platform)
     if cmd == "interfaces":
         from .j2534 import describe_devices, python_bits
 
@@ -71,6 +83,7 @@ def main() -> None:
             ok = "OK " if d["usable"] else "-- "
             print(f"{ok} {d['name']}  [{d['vendor']}, {d['bits']} bit]  {d['dll']}  {d.get('note', '')}")
         print("\nPer usarla: in config.yaml imposta type: j2534 e channel: parte del nome (es. VAS)")
+        print("Interfaccia non in elenco (es. VAS 6154A)? Esegui: OpenMQBevo.exe interfaces --report")
         return
     core = App(cfg, simulate=args.sim)
     try:

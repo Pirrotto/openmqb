@@ -1,0 +1,78 @@
+id: 0x661
+name: Anhaenger_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  AAG_BZ:
+    start: 0
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  AAG_Bremsl_durch_ECD:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Anhaenger_abgesteckt:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_NSL_aktiv:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Anhaenger_erkannt:
+    start: 8
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Blinker_H_aktiv:
+    start: 9
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Blinker_HL_def:
+    start: 10
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Blinker_HR_def:
+    start: 11
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Bremslicht_H_def:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Schlusslicht_HL_def:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_Schlusslicht_HR_def:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_AVS_Fehler_02:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AAG_AVS_Stati:
+    start: 20
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

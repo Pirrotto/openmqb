@@ -13,7 +13,8 @@ from pydantic import BaseModel, Field
 from udsoncan.exceptions import NegativeResponseException, TimeoutException
 
 from ..app import App
-from ..database import Signal, text
+from ..config import db_root, save_platform
+from ..database import Signal, list_platforms, text
 from ..dbc import write_dbc
 from ..diag import WriteDisabled, WriteError, explain_nrc
 from ..sniffer import compare_captures, read_capture
@@ -21,6 +22,11 @@ from ..sniffer import compare_captures, read_capture
 STATIC = Path(__file__).parent / "static"
 CONFIRM_WORD = "SCRIVI"
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
+
+
+class PlatformBody(BaseModel):
+    platform: str
+    save: bool = True  # ricordala in config.yaml
 
 
 class RecordStart(BaseModel):
@@ -68,7 +74,6 @@ class SignalBody(BaseModel):
 
 def create_app(core: App) -> FastAPI:
     api = FastAPI(title="OpenMQBevo", docs_url=None, redoc_url=None)
-    db = core.db
 
     def need_diag():
         if core.diag is None:
@@ -77,7 +82,7 @@ def create_app(core: App) -> FastAPI:
 
     def ecu_or_404(address: str):
         try:
-            return db.ecu(address)
+            return core.db.ecu(address)
         except KeyError as e:
             raise HTTPException(404, str(e)) from e
 
@@ -123,11 +128,13 @@ def create_app(core: App) -> FastAPI:
             "simulator": core.simulate,
             "sim_controls": list(core.sim.state) if core.sim else [],
             "interface": core.bus.channel_info,
-            "architecture": db.architecture,
-            "ecus": len(db.ecus),
+            "architecture": core.db.architecture,
+            "platform": core.platform,
+            "platform_label": text(core.db.label) or core.db.architecture,
+            "ecus": len(core.db.ecus),
             "bus": core.bus_name,
-            "bus_label": text(db.buses.get(core.bus_name, {}).get("label")),
-            "frames_in_db": len(db.frames.get(core.bus_name, {})),
+            "bus_label": text(core.db.buses.get(core.bus_name, {}).get("label")),
+            "frames_in_db": len(core.db.frames.get(core.bus_name, {})),
             "write_enabled": bool(core.writer and core.writer.enabled),
         }
 
@@ -136,7 +143,7 @@ def create_app(core: App) -> FastAPI:
     def frames():
         snap = core.sniffer.snapshot()
         for f in snap["frames"]:
-            known = db.frame(core.bus_name, f["id"], f["extended"])
+            known = core.db.frame(core.bus_name, f["id"], f["extended"])
             f["name"] = known.name if known else None
             f["label"] = text(known.label) if known else ""
         return snap
@@ -144,7 +151,7 @@ def create_app(core: App) -> FastAPI:
     @api.get("/api/frames/{id_hex}/decode")
     def decode(id_hex: str, ext: bool = False):
         fid = int(id_hex, 16)
-        frame = db.frame(core.bus_name, fid, ext)
+        frame = core.db.frame(core.bus_name, fid, ext)
         stats = core.sniffer.frames.get((fid, ext))
         if stats is None:
             raise HTTPException(404, "frame non ricevuto")
@@ -161,7 +168,7 @@ def create_app(core: App) -> FastAPI:
         fid = int(id_hex, 16)
         points = core.sniffer.series(fid, ext, seconds)
         if signal:
-            frame = db.frame(core.bus_name, fid, ext)
+            frame = core.db.frame(core.bus_name, fid, ext)
             sig = next((s for s in frame.signals if s.name == signal), None) if frame else None
             if sig is None:
                 raise HTTPException(404, f"segnale {signal} non trovato")
@@ -191,7 +198,7 @@ def create_app(core: App) -> FastAPI:
     def search(q: str):
         if len(q.strip()) < 2:
             return []
-        return db.search(q.strip(), bus=core.bus_name)
+        return core.db.search(q.strip(), bus=core.bus_name)
 
     @api.post("/api/signals")
     def save_signal(body: SignalBody):
@@ -207,12 +214,12 @@ def create_app(core: App) -> FastAPI:
             units=body.units, label={"it": body.label_it} if body.label_it else None,
             comment={"it": body.comment_it} if body.comment_it else None,
         )
-        frame = db.save_signal(core.bus_name, body.id, body.extended, body.frame_length, sig, body.frame_name)
-        return {"ok": True, "frame": frame.name, "file": str(frame.path.relative_to(db.path))}
+        frame = core.db.save_signal(core.bus_name, body.id, body.extended, body.frame_length, sig, body.frame_name)
+        return {"ok": True, "frame": frame.name, "file": str(frame.path.relative_to(core.db.path))}
 
     @api.get("/api/export/dbc")
     def export_dbc():
-        frames = sorted(db.frames.get(core.bus_name, {}).values(), key=lambda f: (f.extended, f.id))
+        frames = sorted(core.db.frames.get(core.bus_name, {}).values(), key=lambda f: (f.extended, f.id))
         core.exports_dir.mkdir(parents=True, exist_ok=True)
         path = core.exports_dir / f"openmqbevo_{core.bus_name}.dbc"
         path.write_text(write_dbc([f.as_dbc_dict() for f in frames], core.bus_name), encoding="utf-8")
@@ -246,13 +253,13 @@ def create_app(core: App) -> FastAPI:
         base = [read_capture(capture_path(b)) for b in bases]
         action = [read_capture(capture_path(a)) for a in acts]
         return {"baselines": len(base), "actions": len(action),
-                "candidates": compare_captures(base, action, db=db, bus=core.bus_name)}
+                "candidates": compare_captures(base, action, db=core.db, bus=core.bus_name)}
 
     # --- diagnosi ---
     @api.get("/api/ecus")
     def ecus():
         return [{"address": e.address, "name": e.label(), "request": f"{e.request:03X}",
-                 "response": f"{e.response:03X}", "verified": e.verified} for e in db.ecus]
+                 "response": f"{e.response:03X}", "verified": e.verified} for e in core.db.ecus]
 
     @api.get("/api/ecus/scan")
     def scan():
@@ -277,7 +284,7 @@ def create_app(core: App) -> FastAPI:
     def read_did(address: str, did: str):
         num = int(did, 16)
         raw = run_diag(need_diag().read_did, ecu_or_404(address), num)
-        meta = db.did(num)
+        meta = core.db.did(num)
         return {"did": f"{num:04X}", "raw": raw.hex(" ").upper(), "length": len(raw),
                 "value": meta.decode(raw) if meta else raw.hex(" ").upper(),
                 "label": meta.label.get("it", meta.name) if meta else ""}
@@ -299,6 +306,22 @@ def create_app(core: App) -> FastAPI:
         return run_diag(core.writer.restore, ecu_or_404(address), body.file)
 
     # --- simulatore ---
+    # --- piattaforma ---
+    @api.get("/api/platforms")
+    def platforms():
+        return {"current": core.platform, "platforms": list_platforms(db_root())}
+
+    @api.post("/api/platform")
+    def set_platform(body: PlatformBody):
+        if body.platform not in {p["id"] for p in list_platforms(db_root())}:
+            raise HTTPException(404, f"piattaforma {body.platform!r} non trovata")
+        try:
+            db = core.set_platform(body.platform)
+        except ValueError as e:
+            raise HTTPException(409, str(e)) from e
+        saved = save_platform(body.platform) if body.save else False
+        return {"platform": core.platform, "architecture": db.architecture, "saved": saved}
+
     @api.post("/api/sim")
     def sim(body: dict):
         if core.sim is None:

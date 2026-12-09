@@ -9,8 +9,8 @@ from pathlib import Path
 import can
 
 from .bus import open_bus
-from .config import ROOT
-from .database import load_database
+from .config import ROOT, database_path
+from .database import Database, load_database
 from .diag import Diagnostics, Writer
 from .simulator import SimulatedCar
 from .sniffer import Sniffer
@@ -23,6 +23,7 @@ class App:
         self.cfg = cfg
         self.simulate = simulate
         self.db = load_database(cfg["database"])
+        self.platform = Path(cfg["database"]).name
         self.bus_name = cfg.get("bus", "ext")
         self.listen_only = cfg["mode"] == "listen"
         self.captures_dir = ROOT / "captures"
@@ -46,6 +47,22 @@ class App:
             self.writer = Writer(self.diag, self.backups_dir, enabled=allow)
         if self.sim:
             self.sim.start()
+
+    def set_platform(self, platform: str) -> Database:
+        """Cambia piattaforma (MQB, MQB Evo...) senza riavviare: ricarica il database."""
+        path = database_path(f"db/{platform}")
+        db = load_database(path)
+        if self.bus_name not in db.buses:
+            raise ValueError(f"il bus {self.bus_name!r} non esiste nella piattaforma {platform}")
+        self.db = db
+        self.platform = path.name
+        self.cfg["database"] = str(path)
+        if self.diag:
+            self.diag.db = db
+        if self.sim:
+            self.sim.db = db
+        log.info("Piattaforma: %s (%s)", db.architecture, path)
+        return db
 
     def close(self) -> None:
         if self.sim:

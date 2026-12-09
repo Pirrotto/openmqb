@@ -1,0 +1,70 @@
+id: 0x3B1
+name: DC_Hybrid_01
+extended: false
+length: 8
+sender: LEH_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  DC_HYB_iAktLV:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -511
+    min: -511
+    max: 510
+    units: A
+  DC_HYB_iAktReserveLV:
+    start: 22
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -511
+    min: -511
+    max: 510
+    units: A
+  DC_HYB_uAktLV:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 25.3
+    units: V
+  DC_HYB_LangsRegelung:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  DC_HYB_Abregelung_Temperatur:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  DC_HYB_Fehler_RedLeistung:
+    start: 42
+    length: 1
+    byte_order: little_endian
+    type: bool
+  DC_HYB_Fehler_intern:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+  DC_HYB_Fehler_Spannung:
+    start: 44
+    length: 1
+    byte_order: little_endian
+    type: bool
+  DC_HYB_Auslastungsgrad:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.4
+    min: 0
+    max: 100
+    units: '%'

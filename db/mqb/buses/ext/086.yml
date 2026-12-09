@@ -1,0 +1,89 @@
+id: 0x086
+name: LWI_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: Angolo volante
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  LWI_Sensorstatus:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LWI_QBit_Sub_Daten:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LWI_QBit_Lenkradwinkel:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  LWI_Lenkradwinkel:
+    start: 16
+    length: 13
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 800
+    units: °
+    label:
+      it: Angolo volante
+    comment:
+      en: Steering angle WITH variable ratio effect included
+  LWI_VZ_Lenkradwinkel:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Segno angolo volante (1 = negativo)
+  LWI_VZ_Lenkradw_Geschw:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Segno velocità volante
+  LWI_Lenkradw_Geschw:
+    start: 31
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 5
+    min: 0
+    max: 2500
+    units: °/s
+    label:
+      it: Velocità di rotazione volante
+  LWI_Sub_Daten:
+    start: 40
+    length: 16
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 65535

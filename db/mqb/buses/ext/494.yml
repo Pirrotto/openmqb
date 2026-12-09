@@ -1,0 +1,102 @@
+id: 0x494
+name: STS_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  STS_01_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  STS_01_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  STS_Car_not_under_theft:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Car_under_theft:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Anlassersperre:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Typencodierung:
+    start: 16
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+  STS_LIN_aktiv:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Standlicht:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Fahrlicht:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Alarm_still:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Texte:
+    start: 27
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  STS_Laderelais:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Summer:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Alarm_Blinker:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Notstart:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Signalhorn:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+  STS_Leerlaufschaltung:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool

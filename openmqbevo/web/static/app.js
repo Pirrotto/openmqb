@@ -384,5 +384,25 @@ $("#db-q").addEventListener("input", () => {
   }, 250);
 });
 
+// ---------------------------------------------------------------- piattaforma
+async function loadPlatforms() {
+  const res = await api("/api/platforms");
+  const sel = $("#platform");
+  sel.innerHTML = res.platforms.map((p) =>
+    `<option value="${esc(p.id)}"${p.id === res.current ? " selected" : ""}>${esc(p.label)}</option>`).join("");
+}
+$("#platform").addEventListener("change", async (ev) => {
+  try {
+    await post("/api/platform", { platform: ev.target.value });
+    $("#ecu-detail").classList.add("hidden");
+    await loadStatus();
+    await loadEcus();
+  } catch (e) {
+    alert(e.message);
+    loadPlatforms();
+  }
+});
+
 loadStatus().then(loadEcus);
+loadPlatforms();
 pollFrames();

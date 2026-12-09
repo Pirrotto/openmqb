@@ -1,0 +1,107 @@
+id: 0x09E
+name: Getriebe_Hybrid_01
+extended: false
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Getriebe_Hybrid_01_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Getriebe_Hybrid_01_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  GE_HYB_Fehlerstatus:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GE_HYB_Freigabe_K0:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_Freigabe_LL_Reg:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_Freig_sSchl_K0:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_Freig_VM_EM_Stop:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_Wiederstart:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_Filt_MomAufbau:
+    start: 21
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  GE_HYB_nK0:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 25
+    min: 0
+    max: 6350
+    units: 1/min
+  GE_HYB_MomEingriff_EM:
+    start: 32
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    min: 0
+    max: 31.5
+    units: Nm
+  GE_HYB_VZ_MomEingriff_EM:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_Sportfaktor:
+    start: 56
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  GE_HYB_VM_akt_halten:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_StartAnf:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_HYB_VM_Startkontr:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

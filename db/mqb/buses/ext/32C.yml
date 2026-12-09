@@ -1,0 +1,70 @@
+id: 0x32C
+name: Motor_17
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  MO_Prio_MAX_Wunschdrehzahl:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Prio_MIN_Wunschdrehzahl:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Luftpfad_aktiv:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_v_Begrenz_Aktivierbar:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Drehzahlbeeinflussung:
+    start: 16
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.39
+    min: 0
+    max: 99.45
+    units: '%'
+  MO_MIN_Wunschdrehzahl:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 25
+    min: 0
+    max: 6350
+    units: 1/min
+  MO_MAX_Wunschdrehzahl:
+    start: 32
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 25
+    min: 0
+    max: 12750
+    units: 1/min
+  MO_Charisma_FahrPr:
+    start: 41
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Charisma_Status:
+    start: 45
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

@@ -1,0 +1,28 @@
+id: 0x041
+name: Airbag_03
+extended: false
+length: 8
+sender: Airbag_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Airbag_03_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Airbag_03_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  AB_MKB_Safing:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

@@ -1,0 +1,206 @@
+id: 0x117
+name: ACC_10
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  AWV_AWA_Status_EPS:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: AWA_deactivated
+      1: AWA_request_not_executable
+      2: EPS_communication_disturbed
+      3: AWA_ready
+      5: AWA_torque_intervention_1
+      7: AWA_torque_intervention_2
+  AWV1_Anf_Prefill:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Prefill_nicht_aktivieren
+      1: Prefill_aktivieren
+  ANB_CM_Info:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Standard
+      1: Erweitert
+  AWV2_Freigabe:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Freigabe
+      1: Freigabe
+  AWV1_HBA_Param:
+    start: 19
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Defaultparametersatz
+      1: Parametersatz_mit_leicht_erhoehter_Empfindlichkeit
+      2: Parametersatz_mit_erhoehter_Empfindlichkeit
+      3: Parametersatz_mit_hoechster_Empfindlichkeit
+  AWV2_Ruckprofil:
+    start: 21
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  AWV2_Priowarnung:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Anzeige_Verlassen_der_Fahrspur_wird_nicht_unterdrueckt
+      1: Anzeige_Verlassen_der_Fahrspur_wird_unterdrueckt
+  ANB_CM_Anforderung:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Anforderung
+      1: Anforderung_aktiv
+  ANB_Info_Teilbremsung:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Auspraegung_Standard
+      1: Auspraegung_Erweitert
+  ANB_Notfallblinken:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kein_ANB_Notfallblinken
+      1: Notfallblinken_ANB_angefordert
+  ANB_Teilbremsung_Freigabe:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Teilbremsung_nicht_freigegeben
+      1: Teilbremsung_freigegeben
+  ANB_Zielbrems_Teilbrems_Verz_Anf:
+    start: 29
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.024
+    offset: -20.016
+    min: -20.016
+    max: 4.536
+    units: m/s²
+  ANB_Zielbremsung_Freigabe:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Zielbremsung_nicht_freigegeben
+      1: Zielbremsung_freigegeben
+  AWV_Vorstufe:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Notbremsung_erwartet
+      1: Notbremsung_in_Kuerze
+  AWV_Halten:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Anforderung
+      1: Anforderung_das_Fzg_im_Stillstand_zu_halten
+  AWV_CityANB_Auspraegung:
+    start: 42
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: autom_Bremsung_im_ges_vBereich
+      1: autom_Bremsung_im_def_vBereich
+  PCF_Freigabe:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Freigabe_PreCrashFront
+      1: Freigabe_PreCrashFront
+  AWV1_ECD_Anlauf:
+    start: 44
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: ECD_Anlauf_nicht_aktivieren
+      1: ECD_Anlauf_aktivieren
+  AWV_AWA_VZ_Anf_Lenkmomoffset:
+    start: 46
+    length: 1
+    byte_order: little_endian
+    type: bool
+  AWV_AWA_Anf_Lenkmomoffset:
+    start: 47
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 5.11
+    units: Nm
+  PCF_Time_to_collision:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 2.5
+    units: s
+    values:
+      255: Objektstatus=0x0__oder_berechneter_TTC_Wert_groesser_als_Maximalwert

@@ -1,0 +1,211 @@
+id: 0x106
+name: ESP_05
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: 'ESP: freno e retromarcia'
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ESP_QBit_Bremsdruck:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_Fahrer_bremst:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Schwelle_Unterdruck:
+    start: 14
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Bremsdruck:
+    start: 16
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.3
+    offset: -30
+    min: -30
+    max: 276.6
+    units: bar
+  ESP_Fahrer_bremst:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Verz_TSK_aktiv:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Lenkeingriff_ADS:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Konsistenz_TSK:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Bremsruck_AWV2:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Konsistenz_AWV2:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ECD_Fehler:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ECD_nicht_verfuegbar:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Status_Bremsentemp:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Autohold_Standby:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_HDC_Standby:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_HBA_aktiv:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Prefill_ausgeloest:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Rueckwaertsfahrt_erkannt:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Retromarcia rilevata
+  ESP_Status_Anfahrhilfe:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_HDC_aktiv:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_StartStopp_Info:
+    start: 42
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESP_Eingr_HL:
+    start: 44
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Eingr_HR:
+    start: 45
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Eingr_VL:
+    start: 46
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Eingr_VR:
+    start: 47
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_BKV_Unterdruck:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 4
+    min: 0
+    max: 1012
+    units: mbar
+  ESP_Autohold_aktiv:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_FStatus_Anfahrhilfe:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Verz_EPB_aktiv:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ECD_Bremslicht:
+    start: 59
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Verzoeg_EPB_verf:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Status_Bremsdruck:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Anforderung_EPB:
+    start: 62
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

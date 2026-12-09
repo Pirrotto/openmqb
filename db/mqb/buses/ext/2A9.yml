@@ -1,0 +1,82 @@
+id: 0x2A9
+name: ACC_15
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  AWV_Warnung:
+    start: 16
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anzeige
+      1: latente_Vorwarnung
+      2: Vorwarnung
+      3: Akutwarnung
+      4: Eingriff
+      5: Fahreruebernahmeaufforderung
+      6: Abbiegewarnung
+  AWV_Texte:
+    start: 24
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anzeige
+      1: Systemstoerung
+      2: keine_Sensorsicht
+      3: Demomodus
+      4: System_aus
+      5: nicht_definiert
+      6: ESC_aus
+      7: zurzeit_eingeschraenkt
+  AWV_Status_Anzeige:
+    start: 32
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Init
+      1: verfuegbar
+      2: nicht_verfuegbar
+  AWV_Einstellung_System_FSG:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: deaktiviert
+      1: aktiviert
+  AWV_Einstellung_Warnung_FSG:
+    start: 36
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: Aus
+      1: Setting_2
+      2: Setting_3
+      3: Setting_4
+      4: Setting_5
+      5: Ein
+  AWV_Warnlevel:
+    start: 58
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+    values:
+      0: keine_Gefaehrdung
+      63: max_Gefaehrdung

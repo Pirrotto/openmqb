@@ -9,6 +9,12 @@
 2. Doppio clic su **`OpenMQBevo - simulatore.bat`** per provarlo senza auto, oppure su **`OpenMQBevo.exe`** con l'adattatore collegato
 3. Il browser si apre su http://127.0.0.1:8000
 
+Funziona con le auto **MQB Evo** (Golf 8, Octavia IV, Leon IV, A3 8Y…) e **MQB** (Golf 7, Octavia III, Leon III,
+A3 8V, Passat B8…): la piattaforma si sceglie in alto nell'interfaccia.
+
+Hai una **VAS 6154A**? Per ora probabilmente non funziona: esegui `OpenMQBevo.exe interfaces --report` e allega il
+rapporto a una segnalazione, così possiamo aggiungerla.
+
 Windows potrebbe avvisarti perché l'eseguibile non è firmato: *Ulteriori informazioni → Esegui comunque*.
 
 Novità: vedi [CHANGELOG.md](https://github.com/Pirrotto/openmqbevo/blob/main/CHANGELOG.md).

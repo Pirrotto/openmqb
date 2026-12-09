@@ -24,6 +24,11 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: platform
+    attributes:
+      label: Piattaforma scelta in OpenMQBevo
+      options: [MQB Evo (Golf 8, Octavia IV...), MQB (Golf 7, Octavia III...), Solo simulatore]
+  - type: dropdown
     id: adapter
     attributes:
       label: Adattatore

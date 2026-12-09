@@ -1,0 +1,75 @@
+id: 0x0A8
+name: Motor_12
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: Giri motore
+signals:
+  Motor_12_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Motor_12_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Mom_neg_verfuegbar:
+    start: 12
+    length: 9
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 0
+    units: Nm
+  MO_Mom_Begr_stat:
+    start: 21
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 509
+    units: Nm
+  MO_Mom_Begr_dyn:
+    start: 30
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  MO_Momentenintegral_02:
+    start: 40
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 100
+    units: '%'
+  MO_QBit_Drehzahl_01:
+    start: 47
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Drehzahl_01:
+    start: 48
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.25
+    min: 0
+    max: 16383
+    units: 1/min
+    label:
+      it: Giri motore

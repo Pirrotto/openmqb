@@ -1,0 +1,127 @@
+id: 0x187
+name: Motor_EV_01
+extended: false
+length: 8
+sender: Motor_MQB_BEV
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  EV_Rekuperationsstufe:
+    start: 12
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: default
+      1: B1
+      2: B2
+      3: B3
+  HV_Bordnetz_aktiv:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Waehlpos:
+    start: 16
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    comment:
+      en: Traditional PRND plus B-mode aggressive regen, B-mode mapped to Drive
+    values:
+      2: P
+      3: R
+      4: N
+      5: D
+      6: D
+  MO_Fehler_NTKreis:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Fehler_Notabschaltung_Klima:
+    start: 20
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_KLE_FStatus:
+    start: 22
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_WH_Texte:
+    start: 24
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  MO_Drehzahl_VM:
+    start: 32
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.25
+    min: 0
+    max: 16383
+    units: 1/min
+  HV_Bordnetz_Fehler:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_Tankbereitschaft_Status:
+    start: 49
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  MO_Tankklappensteuerung:
+    start: 52
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  MO_HVEM_Eskalation:
+    start: 54
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_HVEM_MaxLeistung:
+    start: 55
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 50
+    min: 0
+    max: 25450
+    units: W

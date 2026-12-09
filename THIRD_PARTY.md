@@ -4,7 +4,7 @@ OpenMQBevo usa queste librerie e questi dati, ognuno con la propria licenza:
 
 | Componente | Uso | Licenza |
 |---|---|---|
-| [opendbc](https://github.com/commaai/opendbc) (comma.ai) | origine del database `db/mqb_evo/buses/ext` (file `vw_mqbevo.dbc`) | MIT, testo in `db/mqb_evo/licenses/opendbc-LICENSE.txt` |
+| [opendbc](https://github.com/commaai/opendbc) (comma.ai) | origine dei database `db/mqb_evo/buses/ext` (file `vw_mqbevo.dbc`) e `db/mqb/buses/ext` (file `vw_mqb.dbc`) | MIT, testo in `db/<piattaforma>/licenses/opendbc-LICENSE.txt` |
 | [python-can](https://github.com/hardbyte/python-can) | comunicazione con l'adattatore CAN | LGPL-3.0 |
 | [can-isotp](https://github.com/pylessard/python-can-isotp) | trasporto ISO-TP | MIT |
 | [udsoncan](https://github.com/pylessard/python-udsoncan) | protocollo diagnostico UDS | MIT |

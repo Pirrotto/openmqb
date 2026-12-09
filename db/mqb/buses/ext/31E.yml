@@ -1,0 +1,147 @@
+id: 0x31E
+name: TSK_07
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  TSK_07_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  TSK_07_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  TSK_Wunschgeschw:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 326.72
+    units: km/h
+    values:
+      1022: keine_Anzeige
+      1023: kein_Wert_im_Speicher
+  TSK_Texte:
+    start: 40
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+    values:
+      0: kein_Text
+      1: GRA_Modus_ausgewaehlt
+      2: ACC_Modus_ausgewaehlt
+      3: Lim_Modus_ausgewaehlt
+      4: Lim_nicht_verfuegbar_ESC_passiv
+      5: GRA_nicht_verfuegbar_ESC_passiv
+      6: Lim_nicht_verfuegbar_Charisma
+      7: GRA_nicht_verfuegbar_Charisma
+      8: Lim_nicht_verfuegbar_HDC
+      9: GRA_nicht_verfuegbar_HDC
+  TSK_Akustik:
+    start: 45
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Akustik
+      1: einzelner_Warnton
+      2: dauerhafter_Warnton
+  TSK_Texte_Primaeranz:
+    start: 48
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+    values:
+      0: keine_Anzeige
+      1: GRA_Symbol_passiv_xxx_kmh_mph
+      2: GRA_Symbol_aktiv_xxx_kmh_mph
+      3: Bremse_ueberhitzt
+      4: Limiter_Modus_aktiviert
+      5: GRA_Modus_aktiviert
+      6: ACC_Modus_aktiviert
+      7: Opt_Geschwindigkeitswarnung
+      8: Opt_und_akustische_GeschwWarnung
+      9: Opt_GeschwWarnung_dauerhaft_mit_einmal_Akustik
+      10: Limiter_passiv_mit_Akustik
+      11: Limiter_Fehler_mit_Akustik
+      12: Limiter_Symbol_passiv_xxx_kmh_mph
+      13: Limiter_Symbol_aktiv_xxx_kmh_mph
+      14: Popup_Geschw_zu_hoch__Resume_unzulaessig
+  TSK_Limiter_Fahrerinfo:
+    start: 53
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: keine_Info
+      1: Limit_erreicht
+      2: Ueberschritten
+      3: Vom_Fahrer_Ueberstimmt
+  TSK_Limiter_Anzeige:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Display_Anzeige_GRA_ACC
+      1: Display_Anzeige_Limiter
+  TSK_Fahrzeugstatus_GRA:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: GRA_verfuegbar
+      1: GRA_nicht_verfuegbar
+  TSK_Fahrzeugstatus_Limiter:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Limiter_verfuegbar
+      1: Limiter_nicht_verfuegbar
+  MO_Motorlaufwarnung:
+    start: 58
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Anzeige
+      1: Anforderung_Motorlaufwarnung
+  TSK_Status_Anzeige:
+    start: 61
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: Hauptschalter_aus
+      1: Init
+      2: passiv
+      3: aktiv
+      4: Uebertreten
+      5: Limitiierung_aktiv
+      6: reversibel_aus
+      7: irreversibel_aus

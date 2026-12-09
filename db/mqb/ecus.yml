@@ -1,0 +1,18 @@
+# Centraline diagnostiche MQB (Golf 7, Octavia III, Leon III, A3 8V, Passat B8, Tiguan II…)
+# address: indirizzo VW (come in VCDS / OBDeleven)
+# request / response: ID CAN 11 bit della diagnosi UDS via OBD
+# verified: false = valore noto dalla comunità VW, da confermare sulla tua auto
+architecture: MQB
+label: {it: 'MQB (Golf 7, Octavia III, Leon III, A3 8V, Passat B8…)'}
+ecus:
+  - {address: '01', name: {it: 'Elettronica motore', en: 'Engine electronics'}, request: 0x7E0, response: 0x7E8, verified: false}
+  - {address: '02', name: {it: 'Elettronica cambio', en: 'Transmission electronics'}, request: 0x7E1, response: 0x7E9, verified: false}
+  - {address: '03', name: {it: 'Freni (ABS/ESC)', en: 'Brakes 1'}, request: 0x713, response: 0x77D, verified: false}
+  - {address: '08', name: {it: 'Climatizzatore', en: 'Air conditioning'}, request: 0x746, response: 0x7B0, verified: false}
+  - {address: '09', name: {it: 'Elettronica centrale (BCM)', en: 'Central electrics'}, request: 0x70E, response: 0x778, verified: false}
+  - {address: '15', name: {it: 'Airbag', en: 'Airbag'}, request: 0x715, response: 0x77F, verified: false}
+  - {address: '16', name: {it: 'Piantone sterzo', en: 'Steering column electronics'}, request: 0x70C, response: 0x776, verified: false}
+  - {address: '17', name: {it: 'Quadro strumenti', en: 'Dashboard'}, request: 0x714, response: 0x77E, verified: false}
+  - {address: '19', name: {it: 'Gateway (J533)', en: 'Diagnostic interface for data bus'}, request: 0x710, response: 0x77A, verified: false}
+  - {address: '44', name: {it: 'Servosterzo', en: 'Steering assistance'}, request: 0x712, response: 0x77C, verified: false}
+  - {address: '5F', name: {it: 'Infotainment', en: 'Information electronics 1'}, request: 0x773, response: 0x7DD, verified: false}

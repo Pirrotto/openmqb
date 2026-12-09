@@ -1,0 +1,146 @@
+id: 0x15A
+name: TSK_08
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  TSK_08_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  TSK_08_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Anforderung_HMS:
+    start: 12
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anforderung
+      1: halten
+      2: parken
+      3: halten_Standby
+      4: anfahren
+      5: Loesen_ueber_Rampe
+  TSK_Status_EA:
+    start: 32
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: Aus
+      1: Init_oder_nicht_verbaut
+      3: Aktiv
+      4: Uebertreten
+      5: Abschaltung_laeuft
+      6: Reversibel_aus
+      7: Irreversibel_Aus
+  TSK_vMax_Fahrerassistenz:
+    start: 40
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 510
+    values:
+      511: Init_ungueltig_keine_Beschraenkung
+  TSK_Einheit_vMax_Fahrerassistenz:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kmh
+      1: mph
+  TSK_Status_PLA:
+    start: 50
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: Aus_Funktionsbereit
+      1: Init_oder_nicht_verbaut
+      2: aktivierbar
+      3: aktiv
+      5: Abschaltung_laeuft
+      6: reversibel_aus
+      7: Fehler
+  TSK_aktives_System:
+    start: 53
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Funktion_aktiv
+      1: GRA_ACC
+      2: ARA
+      3: Speedlimiter
+      4: IPA
+      5: PLA
+      6: PEA_Ausrollassistent
+      7: EA
+  TSK_erhoehter_Fahrwiderstand:
+    start: 56
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kein_erhoehter_Fahrwiderstand
+      1: erhoehter_Fahrwiderstand
+  TSK_Anf_Antriebsmoment:
+    start: 57
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Anforderung
+      1: Anforderung_aktiv
+  TSK_Status_ARA:
+    start: 58
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: Aus
+      1: Init_oder_nicht_verbaut
+      2: aktivierbar
+      3: aktiv
+      5: abschaltung_laeuft
+      6: reversibel_aus
+      7: Fehler
+  TSK_Status_IPA:
+    start: 61
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: Aus_Funktionsbereit
+      1: Init_oder_nicht_verbaut
+      2: aktivierbar
+      3: aktiv
+      5: Abschaltung_laueft
+      6: reversibel_aus
+      7: Fehler

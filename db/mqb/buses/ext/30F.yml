@@ -1,0 +1,162 @@
+id: 0x30F
+name: SWA_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  SWA_Anzeigen:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  SWA_Blindheit_erkannt:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_rel_Nichtverf:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_rel_Fehler:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Sta_aktiv:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Sta_passiv:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_FT_RueckLED:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ASW_Status:
+    start: 22
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  SWA_Standziele_li:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Kolonne_li:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Infostufe_SWA_li:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Warnung_SWA_li:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ASW_Warnung_FS:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ASW_Warnung_BFS:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ASW_Kombitexte:
+    start: 30
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  SWA_Kolonne_mi:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Standziele_re:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Kolonne_re:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Infostufe_SWA_re:
+    start: 42
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SWA_Warnung_SWA_re:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+  HRE_Anzeigetexte:
+    start: 44
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  SWA_Gischtzaehler:
+    start: 48
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 100
+    units: '%'
+  Heckradar_Kombitexte:
+    start: 56
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+  RCTA_Kombitexte:
+    start: 61
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7

@@ -1,0 +1,266 @@
+id: 0x324
+name: ACC_04
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ACC_Texte_Sekundaeranz:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    values:
+      0: keine_Anzeige
+      1: Zielfahrzeug_erkannt
+      2: Rechtskurve_voraus
+      3: Linkskurve_voraus
+      4: Tempolimit_voraus
+      5: Sensorsicht
+      6: Anfahrbereit
+      7: Tempolimit_erkannt
+      8: Kreuzung_voraus
+      9: Kreisverkehr_voraus
+  ACC_Texte_Zusatzanz:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+    values:
+      0: keine_Anzeige
+      1: ACC_AUS
+      2: ACC_BEREIT
+      3: UEBERTRETEN
+      4: ABSTAND
+      5: DISTANZ_1
+      6: DISTANZ_2
+      7: DISTANZ_3
+      8: DISTANZ_4
+      9: DISTANZ_1__dyn
+      10: DISTANZ_2__dyn
+      11: DISTANZ_3__dyn
+      12: DISTANZ_4__dyn
+      13: DISTANZ_1__stand
+      14: DISTANZ_2__stand
+      15: DISTANZ_3__stand
+      16: DISTANZ_4__stand
+      17: DISTANZ_1__comf
+      18: DISTANZ_2__comf
+      19: DISTANZ_3__comf
+      20: DISTANZ_4__comf
+      21: DISTANZ_1__efficiency
+      22: DISTANZ_2__efficiency
+      23: DISTANZ_3__efficiency
+      24: DISTANZ_4__efficiency
+      25: DISTANZ_5
+      26: DISTANZ_5__dyn
+      27: DISTANZ_5__stand
+      28: DISTANZ_5__comf
+      29: DISTANZ_5__efficiency
+      30: ACHTUNG
+      31: Abstandsanzeige
+      32: Abstandsanz_Warnung_aktiviert
+  ACC_Status_Zusatzanz:
+    start: 22
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+    values:
+      0: keine Anzeige
+      1: Bild 1 (Fzg. Silhouette, typ. farblos)
+      2: Bild 2 (Fzg. Farbe 1, typ. grau)
+      3: Bild 3 (Fzg. Farbe 2, typ. rot)
+      4: Bild 4 (Symbol 1 ACCplus, typ. Doppelfzg. gelb)
+      5: Bild 5 (Symbol 2 ACCplus, typ. Doppelfzg. grau)
+      6: Bild 6 (Fzg. Farbe 2, typ. rot) mit Priorität im Kombi (Pop-up)
+  ACC_Texte:
+    start: 27
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+    values:
+      0: keine_Anzeige
+      1: ACC_nicht_verfuegbar
+      2: ACC_und_AWV_nicht_verfuegbar
+      3: ACC_keine_Sensorsicht
+      4: ACC_und_AWV_keine_Sensorsicht
+      5: ACC_Steigung_zu_gross
+      6: ACC_nur_in_Fahrstufe_verfuegbar
+      7: ACC_Parkbremse_betaetigt
+      8: ACC_ESP_Eingriff
+      9: ACC_Bitte_uebernehmen
+      10: ACC_HDC_betaetigt
+      11: ACC_Geschwindigkeitsgrenze
+      12: ACC_Schalthebelposition
+      13: ACC_Drehzahl
+      14: ACC_Kupplung_betaetigt
+      15: ACC_Aktivierverhinderung
+      16: ACC_Abschaltung
+      17: ACC_Parkassistent_aktiv
+      18: ACC_ESC_aus
+      19: ACC_Charisma_Modus_inkompatibel
+      20: ACC_Stehendes_Objekt_voraus
+      21: ACA_Fahreruebernahme
+      22: ACA_Querfuehrung_nicht_verfuegbar
+  ACC_Texte_braking_guard:
+    start: 32
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anzeige
+      1: AWV_aus
+      2: AWV_Warnung
+      3: AWV_Demomodus
+      4: AWV_Systemstoerung
+      5: AWV_Eingriff
+      6: AWV_Vorwarnung_aus
+      7: AWV_keine_Sensorsicht
+  ACC_Warnhinweis:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: kein_Warnhinweis
+      1: Warnhinweis
+  ACC_Zeitluecke_Abstandswarner:
+    start: 36
+    length: 6
+    byte_order: little_endian
+    type: uint
+    factor: 0.1
+    min: 0
+    max: 6
+    units: s
+    values:
+      61: Freifahrt
+      62: nicht_definiert
+      63: keine_Anzeige
+  ACC_Abstand_Abstandswarner:
+    start: 42
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 508
+    values:
+      509: Freifahrt
+      510: nicht_definiert
+      511: keine_Anzeige
+  ACC_Tempolimit:
+    start: 51
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 31
+    values:
+      0: keine_Anzeige
+      1: 5_zulHoechstgeschw
+      2: 7_zulHoechstgeschw
+      3: 10_zulHoechstgeschw
+      4: 15_zulHoechstgeschw
+      5: 20_zulHoechstgeschw
+      6: 25_zulHoechstgeschw
+      7: 30_zulHoechstgeschw
+      8: 35_zulHoechstgeschw
+      9: 40_zulHoechstgeschw
+      10: 45_zulHoechstgeschw
+      11: 50_zulHoechstgeschw
+      12: 55_zulHoechstgeschw
+      13: 60_zulHoechstgeschw
+      14: 65_zulHoechstgeschw
+      15: 70_zulHoechstgeschw
+      16: 75_zulHoechstgeschw
+      17: 80_zulHoechstgeschw
+      18: 85_zulHoechstgeschw
+      19: 90_zulHoechstgeschw
+      20: 95_zulHoechstgeschw
+      21: 100_zulHoechstgeschw
+      22: 110_zulHoechstgeschw
+      23: 120_zulHoechstgeschw
+      24: 130_zulHoechstgeschw
+      25: 140_zulHoechstgeschw
+      26: 150_zulHoechstgeschw
+      27: 160_zulHoechstgeschw
+      28: 200_zulHoechstgeschw
+      30: 250_zulHoechstgeschw
+      31: Ende_zulHoechstgeschw
+  ACC_Charisma_FahrPr:
+    start: 56
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    values:
+      0: keine_Funktion
+      1: Programm_1
+      2: Programm_2
+      3: Programm_3
+      4: Programm_4
+      5: Programm_5
+      6: Programm_6
+      7: Programm_7
+      8: Programm_8
+      9: Programm_9
+      10: Programm_10
+      11: Programm_11
+      12: Programm_12
+      13: Programm_13
+      14: Programm_14
+      15: Programm_15
+  ACC_Charisma_Status:
+    start: 60
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Init
+      1: verfuegbar
+      2: nicht_verfuegbar
+      3: asynchron_durch_Fahrerwunsch
+  ACC_Texte_Abstandswarner:
+    start: 62
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: keine_Anzeige
+      1: Systemstoerung
+      2: keine_Sensorsicht
+      3: zurzeit_eingeschraenkt

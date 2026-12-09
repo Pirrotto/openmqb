@@ -1,0 +1,97 @@
+id: 0x0AE
+name: Getriebe_12
+extended: false
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Getriebe_12_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Getriebe_12_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  GE_Drehzahlmesser_Daempfung:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Schubabschalt_Unt:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Freigabe_Synchro:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Synchro_Wunschdrehz:
+    start: 15
+    length: 9
+    byte_order: little_endian
+    type: uint
+    factor: 25
+    min: 0
+    max: 12750
+    units: 1/min
+  GE_Synchro_Zeit:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 20
+    min: 0
+    max: 5080
+    units: ms
+  GE_Mom_Begr_Gradient:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 10
+    min: 0
+    max: 2540
+    units: Nm/s
+  GE_Anheb_Solldrehz_Leerlauf:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 10
+    min: 0
+    max: 2540
+    units: 1/min
+  GE_Aufnahmemoment:
+    start: 48
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  GE_Anf_Zylabsch:
+    start: 58
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GE_HYB_DZ_Eingriff:
+    start: 62
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3

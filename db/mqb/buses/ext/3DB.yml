@@ -1,0 +1,199 @@
+id: 0x3DB
+name: Gateway_72
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: Porte, leve al volante, temperatura esterna
+signals:
+  BCM_01_alt:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  SMLS_01_alt:
+    start: 1
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZV_02_alt:
+    start: 2
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Wischer_01_alt:
+    start: 3
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Anhaenger_01_alt:
+    start: 4
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Klima_Sensor_02_alt:
+    start: 5
+    length: 1
+    byte_order: little_endian
+    type: bool
+  VSG_01_alt:
+    start: 6
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Klima_01_alt:
+    start: 7
+    length: 1
+    byte_order: little_endian
+    type: bool
+  WFS_01_alt:
+    start: 8
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Licht_Anf_01_alt:
+    start: 9
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZV_HFS_offen:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Porta posteriore sinistra aperta
+  ZV_HBFS_offen:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Porta posteriore destra aperta
+  VS_VD_offen_ver:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  VS_VD_zu_ver:
+    start: 23
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZV_BT_offen:
+    start: 24
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Porta passeggero aperta
+  BCM1_Rueckfahrlicht_Schalter:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Interruttore retromarcia
+  ZV_FT_offen:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Porta conducente aperta
+  Wischer_vorne_aktiv:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Tergicristallo anteriore attivo
+  AAG_Anhaenger_erkannt:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_MH_Schalter:
+    start: 29
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ZV_HD_offen:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Portellone aperto
+  Waschen_vorne_aktiv:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+  KL_Thermomanagement:
+    start: 32
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  WFS_Schluessel_Fahrberecht:
+    start: 34
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  BCM1_RFahrlicht_Fzg_Anf:
+    start: 38
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BCM1_RFahrlicht_Ahg_Anf:
+    start: 39
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BH_Fernlicht:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Leva abbaglianti
+  BH_Blinker_li:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Leva freccia sinistra
+  BH_Blinker_re:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+    label:
+      it: Leva freccia destra
+  BCM1_OBD_FStatus_ATemp:
+    start: 52
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  BCM1_Aussen_Temp_ungef:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    offset: -50
+    min: -50
+    max: 76
+    units: °C
+    label:
+      it: Temperatura esterna (non filtrata)

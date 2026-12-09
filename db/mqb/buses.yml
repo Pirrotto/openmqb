@@ -1,0 +1,14 @@
+# Bus del veicolo. I frame di ogni bus sono in buses/<nome>/<ID>.yml
+buses:
+  ext:
+    label:
+      it: 'Bus dei sistemi di assistenza (lato telecamera anteriore)'
+      en: 'Driver assistance bus (front camera side)'
+    comment:
+      it: >-
+        I messaggi vengono da opendbc (comma.ai), che li ha osservati sulle MQB (Golf 7, Octavia III…) dal
+        connettore della telecamera di assistenza. Sulla tua auto alcuni potrebbero trovarsi su un bus diverso,
+        o mancare: vanno verificati.
+    fd: false         # MQB: CAN classico, tutti i frame sono da 8 byte o meno
+    bitrate: 500000
+    source: 'opendbc (vw_mqb.dbc, MIT)'

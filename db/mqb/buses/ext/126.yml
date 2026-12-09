@@ -1,0 +1,161 @@
+id: 0x126
+name: HCA_01
+extended: false
+length: 8
+sender: Frontsensorik
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  HCA_01_Vib_Freq:
+    start: 12
+    length: 4
+    byte_order: little_endian
+    type: uint
+    offset: 15
+    min: 15
+    max: 30
+    units: Hz
+    comment:
+      de: Frequenz der Lenkradvibration
+  HCA_01_LM_Offset:
+    start: 16
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 511
+    units: cNm
+    comment:
+      en: Von HCA angefordertes Lenkmoment (Betrag)
+  EA_ACC_Sollstatus:
+    start: 25
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    comment:
+      de: Status-Anforderung ACC von Emergency Alert. Statuswechsel bei Flanke. Solange Wert=1, wird EA_ACC_Wunschgeschwindigkeit
+        übernommen. Wert=2 führt zu Zustand ¿ACC_GRA_passiv¿
+    values:
+      0: Init
+      1: ACC_aktivieren
+      2: ACC_deaktivieren
+  EA_Ruckprofil:
+    start: 27
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    comment:
+      de: Emergency Alert Anforderung an ESP, welcher Ruck verwendet werden soll. Eine Umsetzung der Ruckanforderung im ESP
+        erfolgt nur mit gesetztem Bit 'EA_Ruckfreigabe'.
+    values:
+      0: Init
+      1: Profil_1
+      2: Profil_2
+      3: Profil_3
+      4: Profil_4
+      5: Profil_5
+      6: Profil_6
+      7: Profil_7
+  HCA_01_Sendestatus:
+    start: 30
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      de: Gibt den Sendestatus der HCA_01 an (notwendig für IL-Unterstützung)
+    values:
+      0: HCA_sendet_mit_1000ms
+      1: HCA_sendet_mit_20ms
+  HCA_01_LM_OffSign:
+    start: 31
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      de: Vorzeichen des HCA-Lenkmoments
+    values:
+      0: positives_Vorzeichen
+      1: negatives_Vorzeichen
+  HCA_01_Status_HCA:
+    start: 32
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    comment:
+      de: Statusinformation vom HCA und Manoevrierassistent für Handshakemechanismus mit der Lenkung
+    values:
+      0: deaktiviert
+      1: reserviert
+      2: reserviert
+      3: funktionsbereit
+      4: reserviert
+      5: HCA_Momenteneingriff_1
+      6: MA_Aktiv
+      7: HCA_Momenteneingriff_2
+      8: reserviert
+      9: reserviert
+      10: reserviert
+      11: reserviert
+      12: reserviert
+      13: reserviert
+      14: reserviert
+      15: reserviert
+  HCA_01_Vib_Amp:
+    start: 36
+    length: 4
+    byte_order: little_endian
+    type: uint
+    factor: 0.2
+    min: 0
+    max: 3
+    units: Nm
+    comment:
+      de: Momentenamplitude der Lenkradvibration
+  EA_Ruckfreigabe:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      de: Emergency Alert Freigabit für die Warnruck-Anforderung an das ESP
+    values:
+      0: keine_Freigabe
+      1: Freigabe
+  EA_ACC_Wunschgeschwindigkeit:
+    start: 41
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 327.04
+    units: km/h
+    comment:
+      en: Emergency Alert Anforderung neue Wunschgeschwindigkeit
+    values:
+      1023: Init

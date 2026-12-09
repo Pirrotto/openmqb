@@ -1,0 +1,111 @@
+id: 0x32A
+name: LH_EPS_01
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  EPS_SpannungsAnf:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPS_Endanschlag:
+    start: 14
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPS_Akustiksignal:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPS_Fehlerlampe:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPS_Warnungen:
+    start: 19
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+  EPS_PLA_Abbruch:
+    start: 22
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  EPS_PLA_Fehler:
+    start: 26
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  EPS_PLA_Status:
+    start: 30
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  EPS_Charisma_FahrPr:
+    start: 34
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  EPS_Charisma_Status:
+    start: 38
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPS_Lenkerposition:
+    start: 41
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  EPS_Anf_KL:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+  EPS_ARA_Status:
+    start: 44
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15

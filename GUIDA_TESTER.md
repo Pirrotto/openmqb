@@ -7,7 +7,8 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 - Usa una batteria carica, o meglio un mantenitore di carica. Quadro acceso, **motore spento**, auto ferma.
 - Lascia `allow_write: false` in `config.yaml` finché non arrivi alla prova 6.
-- Annota auto, anno, motore, adattatore e versione di OpenMQBevo (in alto nel file `logs\openmqbevo.log`).
+- In alto nell'interfaccia scegli la piattaforma: **MQB Evo** (Golf 8, Octavia IV…) o **MQB** (Golf 7, Octavia III…).
+- Annota auto, anno, motore, piattaforma, adattatore e versione di OpenMQBevo (in alto nel file `logs\openmqbevo.log`).
 
 ## Prove
 
@@ -18,6 +19,8 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 - [ ] Il programma si avvia senza errori con l'adattatore collegato
 - [ ] **Con una VAS o un'altra interfaccia J2534**: esegui `OpenMQBevo.exe interfaces` e annota cosa compare (nome e 32/64 bit).
       In `config.yaml` imposta `type: j2534` e `channel: VAS` (o parte del nome). Se il driver è a 32 bit usa la versione x86
+- [ ] **Con una VAS 6154A o un'interfaccia che non compare**: esegui `OpenMQBevo.exe interfaces --report` e allega il file
+      `logs\interfacce-<data>.txt` a una segnalazione di tipo "Supporto per un'interfaccia"
 
 ### 2. Ricerca centraline
 - [ ] *Cerca centraline*: annota quali rispondono

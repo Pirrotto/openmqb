@@ -1,0 +1,14 @@
+# Identificatori UDS (DID) letti in sola lettura con il servizio 0x22.
+# type: ascii | hex | uint
+# Sono gli identificatori di identificazione usati sulle centraline VW.
+dids:
+  - {did: 0xF187, name: SPARE_PART_NUMBER, label: {it: 'Codice ricambio', en: 'Spare part number'}, type: ascii}
+  - {did: 0xF189, name: SOFTWARE_VERSION, label: {it: 'Versione software', en: 'Software version'}, type: ascii}
+  - {did: 0xF191, name: HARDWARE_NUMBER, label: {it: 'Codice hardware', en: 'Hardware number'}, type: ascii}
+  - {did: 0xF1A3, name: HARDWARE_VERSION, label: {it: 'Versione hardware', en: 'Hardware version'}, type: ascii}
+  - {did: 0xF197, name: SYSTEM_NAME, label: {it: 'Nome sistema', en: 'System name'}, type: ascii}
+  - {did: 0xF18C, name: SERIAL_NUMBER, label: {it: 'Numero di serie', en: 'Serial number'}, type: ascii}
+  - {did: 0xF19E, name: ODX_FILE, label: {it: 'File ASAM/ODX', en: 'ASAM/ODX file identifier'}, type: ascii}
+  - {did: 0xF1A2, name: ODX_VERSION, label: {it: 'Versione ODX', en: 'ASAM/ODX file version'}, type: ascii}
+  - {did: 0xF190, name: VIN, label: {it: 'Telaio (VIN)', en: 'VIN'}, type: ascii}
+  - {did: 0x0600, name: CODING, label: {it: 'Codifica', en: 'Coding value'}, type: hex}

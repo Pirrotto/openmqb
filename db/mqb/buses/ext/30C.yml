@@ -1,0 +1,265 @@
+id: 0x30C
+name: ACC_02
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  CHECKSUM:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+    label:
+      it: Checksum
+  COUNTER:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+    label:
+      it: Contatore messaggio
+  ACC_Wunschgeschw_02:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    factor: 0.32
+    min: 0
+    max: 327.04
+    units: km/h
+    values:
+      1023: keine_Anzeige
+  ACC_Status_Prim_Anz:
+    start: 22
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Symbol nicht beleuchtet
+      1: Farbe 1 (typisch 'gruen')
+      2: Farbe 2 (typisch 'rot')
+      3: Farbe 3 (typisch 'gelb')
+  ACC_Abstandsindex:
+    start: 24
+    length: 10
+    byte_order: little_endian
+    type: uint
+    min: 1
+    max: 1021
+    values:
+      0: Sonderanzeige_graue_Fahrbahn
+      1022: Sonderanzeige_graue_Fahrbahn
+      1023: Sonderanzeige_Fahrbahn_mit_gruenem_roten_Bereich
+  ACC_Akustik_02:
+    start: 34
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: keine_Akustik
+      1: hochpriore_Akustik
+      2: niederpriore_Akustik
+      3: hochpriore_Dauerakustik
+  ACC_Warnung_Verkehrszeichen_1:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: keine_Warnung_Initialwert
+      1: Warnung
+  ACC_Gesetzte_Zeitluecke:
+    start: 37
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: keine_Anzeige
+      1: Zeitluecke_1
+      2: Zeitluecke_2
+      3: Zeitluecke_3
+      4: Zeitluecke_4
+      5: Zeitluecke_5
+      6: nicht_definiert
+      7: nicht_definiert
+  ACC_Optischer_Fahrerhinweis:
+    start: 40
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: optischer_Fahrerhinweis_AUS
+      1: optischer_Fahrerhinweis_EIN
+  ACC_Typ_Tachokranz:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Tachokranz_lang
+      1: Tachokranz_kurz
+  ACC_Anzeige_Zeitluecke:
+    start: 42
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Anzeige_Zeitluecke_nicht_angefordert
+      1: Anzeige_Zeitluecke_angefordert
+  ACC_Tachokranz:
+    start: 43
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Tachokranz_nicht_beleuchtet
+      1: Tachokranz_beleuchtet
+  ACC_Display_Prio:
+    start: 44
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: hoechste_Prio
+      1: mittlere_Prio
+      2: geringe_Prio
+      3: keine_Prio
+  ACC_Relevantes_Objekt:
+    start: 46
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+    values:
+      0: Symbol_nicht_beleuchtet
+      1: Farbe_1_typisch_gruen
+      2: Farbe_2_typisch_rot
+      3: Farbe_3_typisch_gelb
+  ACC_Texte_Primaeranz:
+    start: 48
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 127
+    values:
+      0: keine Anzeige
+      1: ACC nicht verfuegbar !
+      2: Auto_Auto_ _ _
+      3: Auto_ _Auto_ _
+      4: Auto_ _ _Auto_
+      5: Auto_ _ _ _Auto
+      6: Auto_Auto_ _ _ Gong (durchgestrichen)
+      7: Auto_ _Auto_ _ Gong (durchgestrichen)
+      8: Auto_ _ _Auto_ Gong (durchgestrichen)
+      9: Auto_ _ _ _Auto Gong (durchgestrichen)
+      10: ACC bereit
+      11: keine Abstandsregelung
+      12: ACC Sensor Sicht !
+      13: ACC nicht verfuegbar
+      14: o  o  o
+      15: Hochschalten
+      16: ESP Eingriff
+      17: Herunterschalten
+      18: Parkbremse !
+      19: Geschwindigkeitsgrenze
+      20: Waehlhebelposition !
+      21: VDA ACC-Symbol YYY km/h / mph
+      22: Tempolimit XXX km/h / mph
+      23: Kurve XXX km/h / mph
+      24: ACC Abschaltung
+      25: Symbol 'Eieruhr'
+      26: '!'
+      27: '--- km/h / mph'
+      28: XXX km/h / mph (Schriftart 2)
+      29: Lenkradwinkel
+      30: Anfahren bestaetigen
+      31: Fahrzeug verloren
+      32: Im Stand nicht moeglich
+      33: Ungueltiger Anfahrbefehl
+      34: Tuer offen !
+      35: Fahrer Gurtschloss offen !
+      36: Schalthebelposition !
+      37: Drehzahl !
+      38: Kurvenassistent aus
+      39: Tempolimit aus
+      40: Abbiegeassistent
+      41: Ortsanfang XXX km/h / mph
+      42: Ortsende XXX km/h / mph
+      43: Tempolimit Ende XXX km/h / mph
+      44: HDC aktiv
+      45: braking guard Bremsruck
+      46: braking guard aus
+      47: braking guard aus
+      48: Uebernehmen !
+      49: Steigung zu gross
+      50: Stehendes Objekt voraus
+      51: SET / 'GRA Symbol'___xxx km/h / mph
+      52: SET / 'GRA Symbol' xxx km/h / mph
+      53: ACC aus
+      54: ACC startet
+      55: ACC reinigen
+      56: ACC Fehler
+      57: ACC haelt an !
+      58: Bremse betaetigen !
+      59: Kupplung betaetigt
+      60: LIM AUS
+      61: LIM AKTIV
+      62: LIM PASSIV
+      63: LIM FEHLER
+      64: Bremse ueberhitzt !
+      65: Bremse haelt !
+      66: ESP PASSIV !
+      67: ACC_anfahrbereit
+      68: Gang_einlegen
+      69: Rechtsueberholen_verhindert
+      70: Linksueberholen_verhindert
+      71: Achtung_Geschwindigkeitsueberschreitung
+      72: Tempolimit_und_Kurvenassistent_nicht_verfuegbar
+  ACC_Wunschgeschw_erreicht:
+    start: 55
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: Wunschgeschwindigkeit_nicht_erreicht
+      1: Wunschgeschwindigkeit_erreicht
+  ACC_Typ_Tachokranz_unten:
+    start: 60
+    length: 1
+    byte_order: little_endian
+    type: bool
+    values:
+      0: LEDs_an
+      1: LEDs_aus
+  ACC_Status_Anzeige:
+    start: 61
+    length: 3
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 7
+    values:
+      0: ACC_GRA_Hauptschalter_aus
+      1: ACC_in_Init_nicht_bei_GRA
+      2: ACC_GRA_passiv
+      3: ACC_GRA_aktiv
+      4: ACC_GRA_im_Hintergrund_uebertreten
+      5: ACC_GRA_Abschaltreaktion
+      6: ACC_reversibel_aus_nicht_bei_GRA
+      7: ACC_GRA_irreversibel_aus

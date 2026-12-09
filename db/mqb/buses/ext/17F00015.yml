@@ -1,0 +1,26 @@
+id: 0x17F00015
+name: KN_Airbag_01
+extended: true
+length: 8
+sender: Airbag_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Airbag_01_KompSchutz:
+    start: 0
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Airbag_01_Nachlauftyp:
+    start: 4
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  AB_KD_Fehler:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

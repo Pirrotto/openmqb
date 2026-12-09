@@ -1,0 +1,99 @@
+id: 0x65C
+name: BMS_Hybrid_01
+extended: false
+length: 8
+sender: BMS_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  BMS_HYB_ASV_hinten_Status:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BMS_HYB_ASV_vorne_Status:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BMS_HYB_KD_Fehler:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BMS_HYB_BattFanSpd:
+    start: 16
+    length: 4
+    byte_order: little_endian
+    type: uint
+    factor: 10
+    min: 0
+    max: 100
+    units: '%'
+  BMS_HYB_VentilationReq:
+    start: 20
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BMS_HYB_Spuelbetrieb_Status:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  BMS_HYB_Kuehlung_Anf:
+    start: 22
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  BMS_HYB_Temp_vor_Verd:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    offset: -40
+    min: -40
+    max: 86.5
+    units: °C
+  BMS_HYB_Temp_nach_Verd:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    offset: -40
+    min: -40
+    max: 86.5
+    units: °C
+  BMS_Temperatur:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    offset: -40
+    min: -40
+    max: 86.5
+    units: °C
+  BMS_Temperatur_Ansaugluft:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    offset: -40
+    min: -40
+    max: 86.5
+    units: °C
+  BMS_IstSpannung_HV:
+    start: 56
+    length: 8
+    byte_order: little_endian
+    type: uint
+    offset: 100
+    min: 100
+    max: 350
+    units: V

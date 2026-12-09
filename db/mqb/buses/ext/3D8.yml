@@ -1,0 +1,76 @@
+id: 0x3D8
+name: RGS_VL_01
+extended: false
+length: 8
+sender: Airbag_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  RGS_VL_Texte:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  RGS_VL_Charisma_FahrPr:
+    start: 14
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  RGS_VL_Charisma_Status:
+    start: 18
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  RGS_VL_aktiv:
+    start: 21
+    length: 1
+    byte_order: little_endian
+    type: bool
+  RGS_VL_PC_Aktuator_Sitz:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+  RGS_VL_PC_Aktuator_Schiebedach:
+    start: 26
+    length: 1
+    byte_order: little_endian
+    type: bool
+  RGS_VL_PC_Aktuator_Fenster:
+    start: 27
+    length: 1
+    byte_order: little_endian
+    type: bool
+  RGS_VL_PC_Aktuator_Warnblinken:
+    start: 28
+    length: 1
+    byte_order: little_endian
+    type: bool
+  RGS_VL_Precrash_Basis:
+    start: 32
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  RGS_VL_Precrash_Front:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  RGS_VL_Precrash_Rear:
+    start: 48
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255

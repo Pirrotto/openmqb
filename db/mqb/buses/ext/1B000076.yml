@@ -1,0 +1,95 @@
+id: 0x1B000076
+name: NMH_MO_01
+extended: true
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  NM_MO_01_SNI:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_MO_01_NM_State:
+    start: 16
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 63
+  NM_MO_01_Car_Wakeup:
+    start: 22
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_Wakeup:
+    start: 24
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  NM_MO_01_NM_aktiv_KL15:
+    start: 32
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NM_aktiv_Diagnose:
+    start: 33
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NM_aktiv_Tmin:
+    start: 34
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NM_aktiv_HV_Abschaltung:
+    start: 35
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NM_aktiv_EKP_Vorlauf:
+    start: 36
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NM_aktiv_STH_Betrieb:
+    start: 37
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NL_Kuehlerluefter:
+    start: 48
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NL_Diagnose:
+    start: 49
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NL_WFS:
+    start: 50
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NL_EEPROM:
+    start: 51
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_NL_Sonstige:
+    start: 52
+    length: 1
+    byte_order: little_endian
+    type: bool
+  NM_MO_01_UDS_CC:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

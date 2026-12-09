@@ -1,0 +1,88 @@
+id: 0x11E
+name: ESP_08
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  ESP_08_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  ESP_08_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  ESP_ANB_CM_Rueckk_Umsetz:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Konsistenz_ACC_Botschaft:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Stillstandsphase_erschoepft:
+    start: 14
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_ZT_Rueckk_Umsetz:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Tuerkontakt_Fahrertuer:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Abrutschen_Stillstand:
+    start: 18
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_Fahrer_tritt_ZBR_Schw:
+    start: 19
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_QBit_v_ref:
+    start: 41
+    length: 1
+    byte_order: little_endian
+    type: bool
+  ESP_v_ref_Fahrtrichtung:
+    start: 42
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  ESC_Bremsdruckgradient:
+    start: 44
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 10
+    min: 0
+    max: 2500
+    units: Unit_BarPerSecon
+  ESP_v_ref:
+    start: 52
+    length: 12
+    byte_order: little_endian
+    type: uint
+    factor: 0.125
+    min: 0
+    max: 511.5
+    units: km/h

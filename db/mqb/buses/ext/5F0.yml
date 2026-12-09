@@ -1,0 +1,44 @@
+id: 0x5F0
+name: Dimmung_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  DI_KL_58xd:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 253
+  DI_KL_58xs:
+    start: 8
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 100
+    units: '%'
+  DI_Display_Nachtdesign:
+    start: 15
+    length: 1
+    byte_order: little_endian
+    type: bool
+  DI_KL_58xt:
+    start: 16
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 100
+    units: '%'
+  DI_Fotosensor:
+    start: 24
+    length: 16
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 65535

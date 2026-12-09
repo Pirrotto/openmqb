@@ -251,6 +251,7 @@ def _frame_from_doc(doc: dict, bus: str, path: Path | None = None) -> Frame:
 class Database:
     architecture: str
     path: Path | None = None
+    label: dict | str | None = None
     ecus: list[Ecu] = field(default_factory=list)
     dids: list[Did] = field(default_factory=list)
     buses: dict[str, dict] = field(default_factory=dict)
@@ -319,6 +320,20 @@ class Database:
             return frame
 
 
+def list_platforms(db_root: str | Path) -> list[dict]:
+    """Piattaforme disponibili: ogni cartella di db/ con un ecus.yml."""
+    out = []
+    root = Path(db_root)
+    if not root.is_dir():
+        return out
+    for d in sorted(p for p in root.iterdir() if (p / "ecus.yml").exists()):
+        with open(d / "ecus.yml", encoding="utf-8") as f:
+            raw = yaml.safe_load(f) or {}
+        out.append({"id": d.name, "architecture": raw.get("architecture", d.name),
+                    "label": text(raw.get("label")) or d.name})
+    return out
+
+
 def load_database(path: str | Path) -> Database:
     path = Path(path)
     with open(path / "ecus.yml", encoding="utf-8") as f:
@@ -328,7 +343,8 @@ def load_database(path: str | Path) -> Database:
     if (path / "dids.yml").exists():
         with open(path / "dids.yml", encoding="utf-8") as f:
             dids = [Did(**d) for d in yaml.safe_load(f)["dids"]]
-    db = Database(architecture=raw.get("architecture", path.name), path=path, ecus=ecus, dids=dids)
+    db = Database(architecture=raw.get("architecture", path.name), path=path, label=raw.get("label"),
+                  ecus=ecus, dids=dids)
     if (path / "buses.yml").exists():
         with open(path / "buses.yml", encoding="utf-8") as f:
             db.buses = (yaml.safe_load(f) or {}).get("buses", {})

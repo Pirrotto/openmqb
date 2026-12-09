@@ -13,4 +13,7 @@ Prima versione pubblica. Provata solo con il simulatore.
 - Ricerca nel database ed export DBC
 - Modalità solo ascolto per i bus interni, supporto CAN FD con PCAN-USB FD
 - Interfacce **J2534 / PassThru**, comprese le VAS se il loro driver ha la parte J2534 (la VAS 6154A probabilmente no). Comando `interfaces` per elencarle; eseguibile anche a 32 bit per i driver a 32 bit
+- Piattaforme **MQB Evo** (Golf 8, Octavia IV…) e **MQB** (Golf 7, Octavia III…, 113 messaggi da opendbc
+  `vw_mqb.dbc`), da scegliere nell'interfaccia, in `config.yaml` (`platform`) o con `--platform`
+- `interfaces --report`: rapporto su interfacce J2534 e D-PDU API installate, per aggiungere la VAS 6154A e altre
 - Simulatore, avvio con doppio clic, eseguibile Windows, log per le segnalazioni

@@ -1,0 +1,56 @@
+id: 0x12D
+name: Getriebe_13
+extended: false
+length: 8
+sender: Getriebe_DQ_Hybrid_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Getriebe_13_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Getriebe_13_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  GE_StartStopp_Info:
+    start: 12
+    length: 2
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 3
+  GE_Langfr_Schutzmom_02:
+    start: 14
+    length: 9
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 509
+    units: Nm
+  GE_Eingangsdrehz:
+    start: 48
+    length: 14
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 16381
+    units: 1/min
+  GE_Notlauf:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  GE_Freig_Langfr_Schutzmom:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

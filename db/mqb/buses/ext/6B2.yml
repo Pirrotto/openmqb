@@ -1,0 +1,85 @@
+id: 0x6B2
+name: Diagnose_01
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  DGN_Verlernzaehler:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 254
+  KBI_Kilometerstand:
+    start: 8
+    length: 20
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 1048573
+    units: km
+    label:
+      it: Chilometraggio
+  UH_Jahr:
+    start: 28
+    length: 7
+    byte_order: little_endian
+    type: uint
+    offset: 2000
+    min: 2000
+    max: 2127
+    units: anni
+  UH_Monat:
+    start: 35
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 1
+    max: 12
+    units: mesi
+  UH_Tag:
+    start: 39
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 1
+    max: 31
+    units: giorni
+  UH_Stunde:
+    start: 44
+    length: 5
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 23
+    units: h
+  UH_Minute:
+    start: 49
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 59
+    units: min
+  UH_Sekunde:
+    start: 55
+    length: 6
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 59
+    units: s
+  Kombi_02_alt:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  Uhrzeit_01_alt:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool

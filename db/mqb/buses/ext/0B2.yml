@@ -1,0 +1,55 @@
+id: 0x0B2
+name: ESP_19
+extended: false
+length: 8
+sender: Gateway_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: Velocità delle ruote
+signals:
+  ESP_HL_Radgeschw_02:
+    start: 0
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 491.49
+    units: km/h
+    label:
+      it: Velocità ruota posteriore sinistra
+  ESP_HR_Radgeschw_02:
+    start: 16
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 491.49
+    units: km/h
+    label:
+      it: Velocità ruota posteriore destra
+  ESP_VL_Radgeschw_02:
+    start: 32
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 491.49
+    units: km/h
+    label:
+      it: Velocità ruota anteriore sinistra
+  ESP_VR_Radgeschw_02:
+    start: 48
+    length: 16
+    byte_order: little_endian
+    type: uint
+    factor: 0.0075
+    min: 0
+    max: 491.49
+    units: km/h
+    label:
+      it: Velocità ruota anteriore destra

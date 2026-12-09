@@ -1,0 +1,132 @@
+id: 0x6B8
+name: Kombi_03
+extended: false
+length: 8
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+label:
+  it: 'Quadro strumenti: carburante'
+signals:
+  KBI_Reifenumfang:
+    start: 0
+    length: 12
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 4095
+    units: mm
+    comment:
+      de: Mittlerer Radumfang aus der K-Zahl gerechnet in Millimeter.  Byte 2 Bit 5,4 reserviert, Byte 2 Bit 3..0 und Byte
+        1 Bit 7..0; Wertebereich 0..4096 mm
+  KBI_Variante_USA:
+    start: 12
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      de: In diesem Signal wird die HW-Variante des Kombis ausgegeben, ACC plausibilisiert auf dieses Signal hin seine US-Codierung
+    values:
+      0: keine USA-Variante
+      1: USA-Variante
+  KBI_Variante:
+    start: 13
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      en: Zeigt an ob es sich um ein konventionelles Zeiger-Kombiinstrument handelt oder um eine Volldisplay-Kombiinstrument
+    values:
+      0: Zeiger Kombiinstrument
+      1: Volldisplay Kombiinstrument
+  KBI_BCmE_aktiv:
+    start: 16
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      de: Anzeige BCmE aktiv (BCmE-Screen oder Einsparhinweis in der Anzeige)
+    values:
+      0: Anzeige_nicht_aktiv
+      1: Anzeige_aktiv
+  KBI_Sparhinweis_quittiert:
+    start: 17
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      de: angezeigter Sparhinweis ist quittiert. Signal wird nach zwei Sendebotschaften wieder auf '0' gesetzt.
+    values:
+      0: nicht_quittiert
+      1: quittiert
+  KBI_Tankfuellstand_Prozent:
+    start: 18
+    length: 7
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 100
+    units: '%'
+    label:
+      it: Livello carburante
+    comment:
+      de: Tankfüllstand in %
+    values:
+      126: Init
+      127: Fehler
+  KBI_Nachtanken_erkannt:
+    start: 25
+    length: 1
+    byte_order: little_endian
+    type: bool
+    comment:
+      en: Statusinformation Nachtankmodus
+    values:
+      0: Geberbetrieb
+      1: Nachtankmodus
+  KBI_Tankinhalt_hochaufl:
+    start: 26
+    length: 14
+    byte_order: little_endian
+    type: uint
+    factor: 0.01
+    min: 0
+    max: 163.81
+    units: l
+    label:
+      it: Carburante nel serbatoio
+    comment:
+      de: angezeigter Tankinhalt hochauflösend zur Restreichweitenberechnung
+    values:
+      16382: Init
+      16383: Fehler
+  KBI_Max_Tankinhalt:
+    start: 40
+    length: 8
+    byte_order: little_endian
+    type: uint
+    factor: 0.5
+    min: 0
+    max: 126.5
+    label:
+      it: Capacità serbatoio
+    comment:
+      de: Mitteilung des maximalen Tankinhalts an das Reichweitenmodul
+    values:
+      254: Init
+      255: Fehler
+  KBI_Reifenumfang_Sekundaer:
+    start: 48
+    length: 12
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 4095
+    units: mm
+    comment:
+      de: 'Fahrzeuge mit unterschiedlichen Reifenumfängen Vorderachse / Hinterachse:
+
+
+        Primärachse: KBI_Reifenumfang
+
+        Sekundärachse: KBI_Reifenumfang_Sekundaer'

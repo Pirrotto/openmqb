@@ -10,7 +10,7 @@ interface:
   channel: PCAN_USBBUS1     # per slcan: es. COM5. Per j2534: parte del nome, es. VAS (vuoto = la prima)
   dll: ''                   # solo j2534, facoltativo: percorso della DLL PassThru se non è registrata
   bitrate: 500000           # i bus MQB e la diagnosi OBD sono a 500 kbit/s
-  fd: false                 # CAN FD: per la presa OBD lascia false; per ascoltare il bus "ext" delle MQB Evo serve true
+  fd: false                 # CAN FD: per la presa OBD lascia false; per ascoltare il bus "ext" delle MQB Evo serve true (MQB: sempre false)
   data_bitrate: 2000000     # solo se fd: true
 
 # diag   = collegato alla presa OBD: il tool può inviare richieste diagnostiche
@@ -18,9 +18,12 @@ interface:
 #          il tool non trasmette nulla, nemmeno gli ACK (se l'adattatore lo supporta)
 mode: diag
 
-database: db/mqb_evo
+# Piattaforma dell'auto (si può cambiare anche dall'interfaccia, in alto):
+#   mqb_evo = Golf 8, Octavia IV (dal 2020), Leon IV, A3 8Y...
+#   mqb     = Golf 7, Octavia III (2013-2020), Leon III, A3 8V, Passat B8, Tiguan II...
+platform: mqb_evo
 # bus a cui è collegato l'adattatore in modalità listen: serve per dare un nome ai frame
-# (i bus disponibili sono in db/mqb_evo/buses.yml)
+# (i bus disponibili sono in db/<piattaforma>/buses.yml)
 bus: ext
 
 diagnostics:

@@ -1,0 +1,83 @@
+id: 0x0A7
+name: Motor_11
+extended: false
+length: 8
+sender: Motor_Diesel_MQB
+bus: ext
+source: opendbc (vw_mqb.dbc, MIT)
+verified: false
+signals:
+  Motor_11_CRC:
+    start: 0
+    length: 8
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 255
+  Motor_11_BZ:
+    start: 8
+    length: 4
+    byte_order: little_endian
+    type: uint
+    min: 0
+    max: 15
+  MO_Mom_Soll_Roh:
+    start: 12
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  MO_Mom_Ist_Summe:
+    start: 22
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  MO_Mom_Traegheit_Summe:
+    start: 32
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  MO_Mom_Soll_gefiltert:
+    start: 42
+    length: 10
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 509
+    units: Nm
+  MO_Mom_Schub:
+    start: 52
+    length: 9
+    byte_order: little_endian
+    type: uint
+    offset: -509
+    min: -509
+    max: 0
+    units: Nm
+  MO_Status_Normalbetrieb_01:
+    start: 61
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_erste_Ungenauschwelle:
+    start: 62
+    length: 1
+    byte_order: little_endian
+    type: bool
+  MO_QBit_Motormomente:
+    start: 63
+    length: 1
+    byte_order: little_endian
+    type: bool
