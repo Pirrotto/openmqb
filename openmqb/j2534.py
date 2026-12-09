@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Interfacce SAE J2534 (PassThru): VAS 5054A, VAS 6154 e altre interfacce diagnostiche.
 
 Il driver dell'interfaccia installa una DLL J2534 e la registra in Windows
-(HKLM\\SOFTWARE\\PassThruSupport.04.04). OpenMQBevo apre un canale CAN "grezzo"
+(HKLM\\SOFTWARE\\PassThruSupport.04.04). OpenMQB apre un canale CAN "grezzo"
 (protocollo CAN, 500 kbit/s) e lo presenta come un normale bus python-can: così
 diagnosi, dati live e reverse engineering funzionano come con PCAN o CANable.
 
 Limiti di J2534 04.04:
 - niente CAN FD: per i bus interni delle MQB Evo serve un PCAN-USB FD;
 - niente modalità "solo ascolto" standard: l'interfaccia conferma (ACK) i messaggi
-  che riceve. OpenMQBevo comunque non trasmette niente in modalità listen.
-- molte DLL J2534 sono a 32 bit: serve la versione a 32 bit di OpenMQBevo.
+  che riceve. OpenMQB comunque non trasmette niente in modalità listen.
+- molte DLL J2534 sono a 32 bit: serve la versione a 32 bit di OpenMQB.
 """
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ class J2534Device:
     dll: str
     bits: int          # 32 o 64: architettura della DLL (dal registro)
     can: bool
-    usable: bool       # utilizzabile da questa versione di OpenMQBevo (stessa architettura)
+    usable: bool       # utilizzabile da questa versione di OpenMQB (stessa architettura)
 
     def as_dict(self) -> dict:
         return self.__dict__.copy()
@@ -144,8 +144,8 @@ def find_device(selector: str | None) -> J2534Device:
         d = matches[0]
         other = "x86 (32 bit)" if d.bits == 32 else "x64 (64 bit)"
         raise J2534Error(
-            f"il driver di '{d.name}' è a {d.bits} bit, questa versione di OpenMQBevo a {python_bits()} bit: "
-            f"scarica OpenMQBevo-windows-{'x86' if d.bits == 32 else 'x64'}.zip, la versione {other}"
+            f"il driver di '{d.name}' è a {d.bits} bit, questa versione di OpenMQB a {python_bits()} bit: "
+            f"scarica OpenMQB-windows-{'x86' if d.bits == 32 else 'x64'}.zip, la versione {other}"
         )
     return usable[0]
 
@@ -160,8 +160,8 @@ class PassThruApi:
         except OSError as e:
             if getattr(e, "winerror", None) == 193:
                 raise J2534Error(
-                    f"la DLL {dll_path} ha un'architettura diversa (32/64 bit) da OpenMQBevo ({python_bits()} bit): "
-                    "usa l'altra versione di OpenMQBevo (x86 o x64)"
+                    f"la DLL {dll_path} ha un'architettura diversa (32/64 bit) da OpenMQB ({python_bits()} bit): "
+                    "usa l'altra versione di OpenMQB (x86 o x64)"
                 ) from e
             raise J2534Error(f"impossibile caricare la DLL J2534 {dll_path}: {e}") from e
         u = ctypes.c_ulong
@@ -329,12 +329,12 @@ def describe_devices() -> list[dict]:
     for d in list_devices():
         item = d.as_dict()
         if not d.usable:
-            item["note"] = f"driver a {d.bits} bit: serve OpenMQBevo-windows-{'x86' if d.bits == 32 else 'x64'}"
+            item["note"] = f"driver a {d.bits} bit: serve OpenMQB-windows-{'x86' if d.bits == 32 else 'x64'}"
         out.append(item)
     return out
 
 
 if __name__ == "__main__":  # pragma: no cover - diagnostica rapida
-    print(f"OpenMQBevo a {python_bits()} bit su {sys.platform}")
+    print(f"OpenMQB a {python_bits()} bit su {sys.platform}")
     for d in describe_devices():
         print(d)

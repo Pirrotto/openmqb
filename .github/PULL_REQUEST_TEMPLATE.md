@@ -5,7 +5,7 @@
 ## Come l'hai provata
 
 - [ ] `python -m pytest` passa
-- [ ] Provata con il simulatore (`python -m openmqbevo --sim`)
+- [ ] Provata con il simulatore (`python -m openmqb --sim`)
 - [ ] Provata su un'auto vera (modello, anno: …)
 
 ## Database

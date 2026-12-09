@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Apertura dell'adattatore CAN e protezione della modalità solo ascolto."""
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def open_bus(iface: dict[str, Any], listen_only: bool) -> can.BusABC:
             raise ValueError("le interfacce J2534 (VAS) non supportano CAN FD: per i bus interni serve un PCAN-USB FD")
         if listen_only:
             log.warning("J2534 non ha una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi "
-                        "ricevuti. OpenMQBevo comunque non trasmette niente.")
+                        "ricevuti. OpenMQB comunque non trasmette niente.")
         bus = J2534Bus(channel=iface.get("channel") or None, dll=iface.get("dll") or None, bitrate=iface["bitrate"])
         log.info("adattatore aperto: %s (%s)", bus.channel_info, "solo ascolto" if listen_only else "attivo")
         return ListenOnlyBus(bus) if listen_only else bus

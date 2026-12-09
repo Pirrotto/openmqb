@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Applicazione: tiene insieme bus, sniffer, diagnosi e (se richiesto) simulatore."""
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class App:
 
         iface = dict(cfg["interface"])
         if simulate:
-            iface.update(type="virtual", channel="openmqbevo-sim")
+            iface.update(type="virtual", channel="openmqb-sim")
             self.sim = SimulatedCar(iface["channel"], self.db, self.bus_name, fd=bool(iface.get("fd")))
 
         self.bus: can.BusABC = open_bus(iface, listen_only=self.listen_only)

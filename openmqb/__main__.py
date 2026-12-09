@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
-"""Avvio: python -m openmqbevo [web|scan|dtc|sniff] [--sim]"""
+# OpenMQB - Copyright (C) 2026 Pirrotto
+"""Avvio: python -m openmqb [web|scan|dtc|sniff] [--sim]"""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ from .config import load_config
 
 
 def setup_logging() -> None:
-    """Terminale: solo messaggi importanti. File logs/openmqbevo.log: tutto, da allegare alle segnalazioni."""
+    """Terminale: solo messaggi importanti. File logs/openmqb.log: tutto, da allegare alle segnalazioni."""
     from logging.handlers import RotatingFileHandler
 
     from .config import ROOT
@@ -25,23 +25,23 @@ def setup_logging() -> None:
     console = logging.StreamHandler()
     console.setLevel(logging.INFO)
     noisy = ("UdsClient", "Connection", "isotp", "udsoncan")  # restano nel file di log
-    console.addFilter(lambda r: r.name.startswith("openmqbevo") or (r.levelno >= logging.WARNING and not r.name.startswith(noisy)))
+    console.addFilter(lambda r: r.name.startswith("openmqb") or (r.levelno >= logging.WARNING and not r.name.startswith(noisy)))
     console.setFormatter(logging.Formatter("%(levelname)s %(message)s"))
     root.addHandler(console)
     try:
         (ROOT / "logs").mkdir(exist_ok=True)
-        fh = RotatingFileHandler(ROOT / "logs" / "openmqbevo.log", maxBytes=2_000_000, backupCount=3, encoding="utf-8")
+        fh = RotatingFileHandler(ROOT / "logs" / "openmqb.log", maxBytes=2_000_000, backupCount=3, encoding="utf-8")
         fh.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
         root.addHandler(fh)
     except OSError:
         pass
-    logging.getLogger("openmqbevo").info("OpenMQBevo %s avviato", __import__("openmqbevo").__version__)
+    logging.getLogger("openmqb").info("OpenMQB %s avviato", __import__("openmqb").__version__)
 
 
 def main() -> None:
-    import openmqbevo
+    import openmqb
 
-    p = argparse.ArgumentParser(prog="openmqbevo", epilog=f"Versione {openmqbevo.__version__} - creato da Pirrotto - GPL-3.0 - {openmqbevo.__url__}", description="OpenMQBevo: diagnosi, dati live, reverse engineering")
+    p = argparse.ArgumentParser(prog="openmqb", epilog=f"Versione {openmqb.__version__} - creato da Pirrotto - GPL-3.0 - {openmqb.__url__}", description="OpenMQB: diagnosi, dati live, reverse engineering")
     p.add_argument("--config", help="file di configurazione (predefinito: config.yaml)")
     p.add_argument("--sim", action="store_true", help="usa l'auto simulata, senza hardware")
     p.add_argument("--platform", help="piattaforma: mqb_evo (Golf 8, Octavia IV...) o mqb (Golf 7, Octavia III...)")
@@ -69,21 +69,21 @@ def main() -> None:
         path = write_report(ROOT / "logs")
         print(path.read_text(encoding="utf-8"))
         print(f"Rapporto salvato in: {path}")
-        print(f"Allegalo a una segnalazione: {openmqbevo.__url__}/issues/new/choose")
+        print(f"Allegalo a una segnalazione: {openmqb.__url__}/issues/new/choose")
         return
     cfg = load_config(args.config, platform=args.platform)
     if cmd == "interfaces":
         from .j2534 import describe_devices, python_bits
 
         devices = describe_devices()
-        print(f"OpenMQBevo {openmqbevo.__version__} ({python_bits()} bit)")
+        print(f"OpenMQB {openmqb.__version__} ({python_bits()} bit)")
         if not devices:
             print("Nessuna interfaccia J2534 registrata in Windows.")
         for d in devices:
             ok = "OK " if d["usable"] else "-- "
             print(f"{ok} {d['name']}  [{d['vendor']}, {d['bits']} bit]  {d['dll']}  {d.get('note', '')}")
         print("\nPer usarla: in config.yaml imposta type: j2534 e channel: parte del nome (es. VAS)")
-        print("Interfaccia non in elenco (es. VAS 6154A)? Esegui: OpenMQBevo.exe interfaces --report")
+        print("Interfaccia non in elenco (es. VAS 6154A)? Esegui: OpenMQB.exe interfaces --report")
         return
     core = App(cfg, simulate=args.sim)
     try:
@@ -94,9 +94,9 @@ def main() -> None:
 
             host, port = cfg["web"]["host"], int(cfg["web"]["port"])
             url = f"http://{host}:{port}"
-            print(f"\n  OpenMQBevo {openmqbevo.__version__} - creato da Pirrotto - open source (GPL-3.0)")
+            print(f"\n  OpenMQB {openmqb.__version__} - creato da Pirrotto - open source (GPL-3.0)")
             print(f"  Apri {url} nel browser (chiudi questa finestra per uscire)")
-            print(f"  Bug e segnalazioni: {openmqbevo.__url__}/issues\n")
+            print(f"  Bug e segnalazioni: {openmqb.__url__}/issues\n")
             if not args.no_browser:
                 threading.Timer(1.5, webbrowser.open, [url]).start()
             uvicorn.run(create_app(core), host=host, port=port, log_level="warning")
@@ -141,7 +141,7 @@ def run() -> None:
         print(f"\nERRORE: {e}\n")
         if "pcan" in str(e).lower() or "PCAN" in repr(e):
             print("Controlla che l'adattatore PCAN sia collegato e che i driver PEAK siano installati.")
-            print("Per provare senza adattatore avvia 'OpenMQBevo - simulatore'.\n")
+            print("Per provare senza adattatore avvia 'OpenMQB - simulatore'.\n")
         if getattr(sys, "frozen", False):
             try:
                 input("Premi Invio per chiudere...")

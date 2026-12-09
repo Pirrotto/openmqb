@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """API web e interfaccia unica (http://127.0.0.1:8000)."""
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ class SignalBody(BaseModel):
 
 
 def create_app(core: App) -> FastAPI:
-    api = FastAPI(title="OpenMQBevo", docs_url=None, redoc_url=None)
+    api = FastAPI(title="OpenMQB", docs_url=None, redoc_url=None)
 
     def need_diag():
         if core.diag is None:
@@ -120,10 +120,10 @@ def create_app(core: App) -> FastAPI:
 
     @api.get("/api/status")
     def status():
-        import openmqbevo
+        import openmqb
 
         return {
-            "version": openmqbevo.__version__,
+            "version": openmqb.__version__,
             "mode": "listen" if core.listen_only else "diag",
             "simulator": core.simulate,
             "sim_controls": list(core.sim.state) if core.sim else [],
@@ -221,7 +221,7 @@ def create_app(core: App) -> FastAPI:
     def export_dbc():
         frames = sorted(core.db.frames.get(core.bus_name, {}).values(), key=lambda f: (f.extended, f.id))
         core.exports_dir.mkdir(parents=True, exist_ok=True)
-        path = core.exports_dir / f"openmqbevo_{core.bus_name}.dbc"
+        path = core.exports_dir / f"openmqb_{core.bus_name}.dbc"
         path.write_text(write_dbc([f.as_dbc_dict() for f in frames], core.bus_name), encoding="utf-8")
         return FileResponse(path, filename=path.name, media_type="text/plain")
 

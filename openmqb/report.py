@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
-"""Rapporto sulle interfacce diagnostiche installate (OpenMQBevo.exe interfaces --report).
+# OpenMQB - Copyright (C) 2026 Pirrotto
+"""Rapporto sulle interfacce diagnostiche installate (OpenMQB.exe interfaces --report).
 
 Serve per aggiungere il supporto a interfacce nuove, per esempio la VAS 6154A, senza
 averle in mano: raccoglie da Windows cosa è installato e come si chiamano le funzioni
@@ -214,13 +214,13 @@ def installed_programs() -> list[str]:
 
 # --------------------------------------------------------------------------- rapporto
 def build_report(pdu_root_files: list[str] | None = None) -> str:
-    import openmqbevo
+    import openmqb
 
     from .j2534 import list_devices, python_bits
 
     L: list[str] = []
     add = L.append
-    add(f"OpenMQBevo {openmqbevo.__version__} - rapporto interfacce - {datetime.now():%Y-%m-%d %H:%M}")
+    add(f"OpenMQB {openmqb.__version__} - rapporto interfacce - {datetime.now():%Y-%m-%d %H:%M}")
     add(f"Sistema: {platform.platform()} - Python {python_bits()} bit")
     if os.name != "nt":
         add("ATTENZIONE: non è Windows, il registro non si può leggere.")

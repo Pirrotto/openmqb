@@ -1,12 +1,12 @@
-# Contribuire a OpenMQBevo
+# Contribuire a OpenMQB
 
-Grazie per voler aiutare! OpenMQBevo è stato creato da **Pirrotto** ed è open source (licenza GPL-3.0).
+Grazie per voler aiutare! OpenMQB è stato creato da **Pirrotto** ed è open source (licenza GPL-3.0).
 Ogni modifica passa da una **pull request** e viene inserita solo dopo l'approvazione del manutentore.
 
 ## Segnalazioni
 
 Bug, idee e verifiche dei segnali si segnalano **solo su GitHub**, nella sezione
-[Issues](https://github.com/Pirrotto/openmqbevo/issues), usando i modelli proposti.
+[Issues](https://github.com/Pirrotto/openmqb/issues), usando i modelli proposti.
 Non verranno seguite le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email): così tutti
 vedono cosa è già noto e cosa è già stato risolto.
 
@@ -16,7 +16,7 @@ vedono cosa è già noto e cosa è già stato risolto.
 
 1. Fai un fork del repository e crea un branch (`git checkout -b correzione-qualcosa`)
 2. Fai la modifica e controlla che i test passino: `pip install -r requirements-dev.txt` e poi `python -m pytest`
-3. Provala con il simulatore: `python -m openmqbevo --sim`
+3. Provala con il simulatore: `python -m openmqb --sim`
 4. Apri la pull request compilando il modello, compresa la casella dell'accordo qui sotto
 
 Si accettano volentieri:
@@ -45,7 +45,7 @@ Aprendo una pull request e spuntando la casella dell'accordo, dichiari che:
 1. il contributo è opera tua, oppure hai il diritto di inviarlo, e non contiene materiale coperto da diritti di terzi
    incompatibili con questo accordo;
 2. il contributo viene pubblicato nel progetto con la licenza **GPL-3.0**;
-3. concedi a **Pirrotto**, autore e manutentore di OpenMQBevo, una licenza perpetua, mondiale, gratuita, non esclusiva
+3. concedi a **Pirrotto**, autore e manutentore di OpenMQB, una licenza perpetua, mondiale, gratuita, non esclusiva
    e irrevocabile per usare, modificare, distribuire e **concedere in licenza il tuo contributo anche con licenze
    diverse dalla GPL-3.0**, comprese licenze commerciali;
 4. mantieni tutti i diritti sul tuo contributo: puoi continuare a usarlo come vuoi.

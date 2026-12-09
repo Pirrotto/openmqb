@@ -1,4 +1,4 @@
-# Guida per chi prova OpenMQBevo
+# Guida per chi prova OpenMQB
 
 Grazie per l'aiuto! Questa versione è stata provata **solo con il simulatore**: il tuo test sull'auto vera è il
 primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivono.
@@ -8,7 +8,7 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 - Usa una batteria carica, o meglio un mantenitore di carica. Quadro acceso, **motore spento**, auto ferma.
 - Lascia `allow_write: false` in `config.yaml` finché non arrivi alla prova 6.
 - In alto nell'interfaccia scegli la piattaforma: **MQB Evo** (Golf 8, Octavia IV…) o **MQB** (Golf 7, Octavia III…).
-- Annota auto, anno, motore, piattaforma, adattatore e versione di OpenMQBevo (in alto nel file `logs\openmqbevo.log`).
+- Annota auto, anno, motore, piattaforma, adattatore e versione di OpenMQB (in alto nel file `logs\openmqb.log`).
 
 ## Prove
 
@@ -17,9 +17,9 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 ### 1. Collegamento (presa OBD, `mode: diag`)
 - [ ] Il programma si avvia senza errori con l'adattatore collegato
-- [ ] **Con una VAS o un'altra interfaccia J2534**: esegui `OpenMQBevo.exe interfaces` e annota cosa compare (nome e 32/64 bit).
+- [ ] **Con una VAS o un'altra interfaccia J2534**: esegui `OpenMQB.exe interfaces` e annota cosa compare (nome e 32/64 bit).
       In `config.yaml` imposta `type: j2534` e `channel: VAS` (o parte del nome). Se il driver è a 32 bit usa la versione x86
-- [ ] **Con una VAS 6154A o un'interfaccia che non compare**: esegui `OpenMQBevo.exe interfaces --report` e allega il file
+- [ ] **Con una VAS 6154A o un'interfaccia che non compare**: esegui `OpenMQB.exe interfaces --report` e allega il file
       `logs\interfacce-<data>.txt` a una segnalazione di tipo "Supporto per un'interfaccia"
 
 ### 2. Ricerca centraline
@@ -44,7 +44,7 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 - [ ] Imposta `allow_write: true`
 - [ ] Scegli una modifica che conosci bene e che sai ripristinare, per esempio una codifica che hai già cambiato con VCDS od OBDeleven
 - [ ] Prima, salva la codifica originale anche con il tuo programma abituale
-- [ ] Scrivi con OpenMQBevo, poi controlla che il backup sia comparso in *Diagnosi → Backup*
+- [ ] Scrivi con OpenMQB, poi controlla che il backup sia comparso in *Diagnosi → Backup*
 - [ ] Ripristina il backup e verifica con VCDS od OBDeleven che il valore sia tornato quello originale
 - [ ] Su una centralina protetta da SFD, il messaggio di rifiuto è chiaro?
 
@@ -54,12 +54,12 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 
 ## Come segnalare un problema
 
-Le segnalazioni si fanno **solo su GitHub**: <https://github.com/Pirrotto/openmqbevo/issues/new/choose>
+Le segnalazioni si fanno **solo su GitHub**: <https://github.com/Pirrotto/openmqb/issues/new/choose>
 
 - **Segnala un bug**: qualcosa non funziona o dà un risultato sbagliato
 - **Segnale verificato o sbagliato**: hai controllato un segnale del database sulla tua auto
 
-Compila il modulo e allega `logs\openmqbevo.log`. **Togli il numero di telaio completo** dal log e dagli screenshot.
+Compila il modulo e allega `logs\openmqb.log`. **Togli il numero di telaio completo** dal log e dagli screenshot.
 Le segnalazioni arrivate per altre strade (gruppi, messaggi privati) non verranno seguite: così tutti vedono
 cosa è già noto.
 

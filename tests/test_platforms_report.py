@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Piattaforme (MQB, MQB Evo) e rapporto interfacce (D-PDU API / VAS 6154A)."""
 import shutil
 from pathlib import Path
@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from openmqbevo.app import App
-from openmqbevo.config import load_config, save_platform
-from openmqbevo.database import list_platforms, load_database
-from openmqbevo.report import anonymize, build_report, parse_pdu_root, pe_info, summarize_mdf
+from openmqb.app import App
+from openmqb.config import load_config, save_platform
+from openmqb.database import list_platforms, load_database
+from openmqb.report import anonymize, build_report, parse_pdu_root, pe_info, summarize_mdf
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,7 +44,7 @@ def test_switch_platform_with_simulator(tmp_path):
     cfg = load_config(platform="mqb")
     app = App(cfg, simulate=True)
     try:
-        with TestClient(__import__("openmqbevo.web.server", fromlist=["create_app"]).create_app(app)) as c:
+        with TestClient(__import__("openmqb.web.server", fromlist=["create_app"]).create_app(app)) as c:
             st = c.get("/api/status").json()
             assert st["platform"] == "mqb" and st["architecture"] == "MQB" and "Golf 7" in st["platform_label"]
             assert c.get("/api/platforms").json()["current"] == "mqb"

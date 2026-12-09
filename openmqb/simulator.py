@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
-"""Auto simulata per provare OpenMQBevo senza hardware (interfaccia 'virtual').
+# OpenMQB - Copyright (C) 2026 Pirrotto
+"""Auto simulata per provare OpenMQB senza hardware (interfaccia 'virtual').
 
 I frame noti usano la struttura del database (da opendbc), ma i VALORI sono
 simulati, e checksum e contatori non sono quelli veri. Il frame 0x4A0 è

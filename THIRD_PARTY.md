@@ -1,6 +1,6 @@
 # Componenti di terze parti
 
-OpenMQBevo usa queste librerie e questi dati, ognuno con la propria licenza:
+OpenMQB usa queste librerie e questi dati, ognuno con la propria licenza:
 
 | Componente | Uso | Licenza |
 |---|---|---|
@@ -16,5 +16,5 @@ OpenMQBevo usa queste librerie e questi dati, ognuno con la propria licenza:
 
 Il formato del database è ispirato a [PSA-RE](https://github.com/prototux/PSA-RE). Da PSA-RE non sono stati copiati dati.
 
-VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQBevo è un progetto
+VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQB è un progetto
 indipendente, non collegato né approvato dal gruppo Volkswagen.

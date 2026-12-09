@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Sniffer: statistiche per ID, byte che cambiano, registrazione e confronto."""
 from __future__ import annotations
 

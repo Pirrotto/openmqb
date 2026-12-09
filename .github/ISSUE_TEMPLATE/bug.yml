@@ -11,8 +11,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Versione di OpenMQBevo
-      description: La trovi nella prima riga di logs/openmqbevo.log (es. 0.2.0-alpha), indica anche x64 o x86
+      label: Versione di OpenMQB
+      description: La trovi nella prima riga di logs/openmqb.log (es. 0.2.0-alpha), indica anche x64 o x86
     validations:
       required: true
   - type: input
@@ -26,7 +26,7 @@ body:
   - type: dropdown
     id: platform
     attributes:
-      label: Piattaforma scelta in OpenMQBevo
+      label: Piattaforma scelta in OpenMQB
       options: [MQB Evo (Golf 8, Octavia IV...), MQB (Golf 7, Octavia III...), Solo simulatore]
   - type: dropdown
     id: adapter
@@ -67,5 +67,5 @@ body:
     id: log
     attributes:
       label: Log
-      description: Trascina qui il file logs/openmqbevo.log (o incolla le ultime righe)
+      description: Trascina qui il file logs/openmqb.log (o incolla le ultime righe)
       render: text

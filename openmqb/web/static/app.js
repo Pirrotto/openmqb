@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// OpenMQBevo - Copyright (C) 2026 Pirrotto
+// OpenMQB - Copyright (C) 2026 Pirrotto
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -39,7 +39,7 @@ let status = {};
 const SIM_LABELS = { brake: "pedale freno", indicator: "freccia sinistra", door: "porta conducente", seat_heating: "riscaldamento sedile (frame sconosciuto)" };
 async function loadStatus() {
   status = await api("/api/status");
-  $("#version").textContent = `OpenMQBevo ${status.version}`;
+  $("#version").textContent = `OpenMQB ${status.version}`;
   const el = $("#status");
   el.textContent = (status.simulator ? "SIMULATORE · " : "") + (status.mode === "listen" ? "solo ascolto" : "diagnosi OBD") + " · " + status.interface;
   el.classList.toggle("sim", status.simulator);

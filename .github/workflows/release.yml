@@ -1,6 +1,6 @@
 name: Release Windows
 
-# Crea OpenMQBevo.exe su Windows e lo allega alla release.
+# Crea OpenMQB.exe su Windows e lo allega alla release.
 # Si avvia pubblicando un tag, es.: git tag v0.2.0-alpha && git push origin v0.2.0-alpha
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
       - name: Prova di avvio con il simulatore
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath "dist\OpenMQBevo\OpenMQBevo.exe" -ArgumentList "--sim","--no-browser" -WorkingDirectory "dist\OpenMQBevo" -PassThru
+          $p = Start-Process -FilePath "dist\OpenMQB\OpenMQB.exe" -ArgumentList "--sim","--no-browser" -WorkingDirectory "dist\OpenMQB" -PassThru
           $ok = $false
           for ($i = 0; $i -lt 30 -and -not $ok; $i++) {
             Start-Sleep -Seconds 2
@@ -49,23 +49,23 @@ jobs:
           if ($f.name -ne "ESP_21") { Stop-Process -Id $p.Id -Force; throw "decodifica non riuscita" }
           Stop-Process -Id $p.Id -Force
           Start-Sleep -Seconds 1
-          Remove-Item -Recurse -Force dist\OpenMQBevo\logs, dist\OpenMQBevo\exports -ErrorAction SilentlyContinue
-          New-Item -ItemType Directory dist\OpenMQBevo\logs | Out-Null
+          Remove-Item -Recurse -Force dist\OpenMQB\logs, dist\OpenMQB\exports -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory dist\OpenMQB\logs | Out-Null
 
       - name: Zip
         shell: pwsh
-        run: Compress-Archive -Path dist\OpenMQBevo -DestinationPath OpenMQBevo-windows-${{ matrix.arch }}.zip
+        run: Compress-Archive -Path dist\OpenMQB -DestinationPath OpenMQB-windows-${{ matrix.arch }}.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: OpenMQBevo-windows-${{ matrix.arch }}
-          path: OpenMQBevo-windows-${{ matrix.arch }}.zip
+          name: OpenMQB-windows-${{ matrix.arch }}
+          path: OpenMQB-windows-${{ matrix.arch }}.zip
 
       - name: Allega alla release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: OpenMQBevo-windows-${{ matrix.arch }}.zip
+          files: OpenMQB-windows-${{ matrix.arch }}.zip
           prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') }}
-          name: OpenMQBevo ${{ github.ref_name }}
+          name: OpenMQB ${{ github.ref_name }}
           body_path: .github/release-notes.md

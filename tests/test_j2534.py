@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Test dell'interfaccia J2534 (VAS 5054A / VAS 6154 e simili) senza hardware."""
 import shutil
 import subprocess
@@ -9,12 +9,12 @@ from pathlib import Path
 import can
 import pytest
 
-from openmqbevo import j2534
-from openmqbevo.bus import ListenOnlyError, open_bus
-from openmqbevo.config import load_config
-from openmqbevo.database import load_database
-from openmqbevo.diag import Diagnostics
-from openmqbevo.simulator import SimulatedCar
+from openmqb import j2534
+from openmqb.bus import ListenOnlyError, open_bus
+from openmqb.config import load_config
+from openmqb.database import load_database
+from openmqb.diag import Diagnostics
+from openmqb.simulator import SimulatedCar
 
 ROOT = Path(__file__).resolve().parent.parent
 

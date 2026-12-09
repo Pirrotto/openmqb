@@ -1,6 +1,6 @@
 # Roadmap
 
-OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora stata provata su un'auto vera.
+OpenMQB è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora stata provata su un'auto vera.
 
 ## Fatto (0.2.0-alpha)
 
@@ -37,7 +37,7 @@ OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora
 - Altre piattaforme: MLB e PQ (opendbc ha già i file di partenza). MQB e MQB Evo ci sono già
 - Adattatori candleLight/gs_usb, Kvaser, Vector. ELM327 per la sola diagnosi di base
 - **Interfacce VAS tramite D-PDU API (ISO 22900-2)**: serve per la VAS 6154A e per le VAS senza driver J2534.
-  La D-PDU API supporta anche CAN FD e DoIP. Primo passo fatto: `OpenMQBevo.exe interfaces --report` raccoglie
+  La D-PDU API supporta anche CAN FD e DoIP. Primo passo fatto: `OpenMQB.exe interfaces --report` raccoglie
   cosa installa il driver; serve chi ha una 6154A per inviare il rapporto e poi provare
 - Più bus contemporaneamente (più adattatori)
 
@@ -47,7 +47,7 @@ OpenMQBevo è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora
 - Eseguibile firmato e aggiornamento automatico
 - Interfaccia in altre lingue
 
-## Cosa OpenMQBevo non farà
+## Cosa OpenMQB non farà
 
 - Aggirare **SFD**, l'immobilizzatore o altre protezioni del costruttore
 - Modificare il **contachilometri**: in Italia è reato

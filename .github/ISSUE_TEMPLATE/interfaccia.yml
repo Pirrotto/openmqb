@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Grazie! Sul PC dove l'interfaccia funziona (con ODIS o con il suo programma) esegui
-        `OpenMQBevo.exe interfaces --report` e allega il file `logs/interfacce-<data>.txt`.
+        `OpenMQB.exe interfaces --report` e allega il file `logs/interfacce-<data>.txt`.
         Il rapporto non contiene dati dell'auto. **Non allegare DLL o file di ODIS**: bastano i nomi raccolti nel rapporto.
   - type: input
     id: interface

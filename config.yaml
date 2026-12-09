@@ -1,10 +1,10 @@
-# Configurazione di OpenMQBevo
+# Configurazione di OpenMQB
 
 interface:
   # pcan    = PEAK PCAN-USB / PCAN-USB FD (consigliato su Windows)
   # slcan   = CANable / adattatori seriali slcan (porta COM)
   # j2534   = interfacce SAE J2534 / PassThru: VAS con driver J2534 (non la 6154A),
-  #           Tactrix OpenPort, Mongoose, VCX... Elenco: OpenMQBevo.exe interfaces
+  #           Tactrix OpenPort, Mongoose, VCX... Elenco: OpenMQB.exe interfaces
   # virtual = nessun hardware, solo per prove con il simulatore
   type: pcan
   channel: PCAN_USBBUS1     # per slcan: es. COM5. Per j2534: parte del nome, es. VAS (vuoto = la prima)

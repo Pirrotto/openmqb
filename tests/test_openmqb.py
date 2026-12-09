@@ -7,13 +7,13 @@ import can
 import pytest
 from fastapi.testclient import TestClient
 
-from openmqbevo.app import App
-from openmqbevo.bus import ListenOnlyError, open_bus
-from openmqbevo.config import load_config
-from openmqbevo.database import Signal, extract_raw, insert_raw, load_database
-from openmqbevo.dbc import parse_dbc, write_dbc
-from openmqbevo.dtc import describe_status, sae_code
-from openmqbevo.sniffer import compare_captures
+from openmqb.app import App
+from openmqb.bus import ListenOnlyError, open_bus
+from openmqb.config import load_config
+from openmqb.database import Signal, extract_raw, insert_raw, load_database
+from openmqb.dbc import parse_dbc, write_dbc
+from openmqb.dtc import describe_status, sae_code
+from openmqb.sniffer import compare_captures
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -101,7 +101,7 @@ def core(tmp_path):
 
 @pytest.fixture
 def client(core):
-    from openmqbevo.web.server import create_app
+    from openmqb.web.server import create_app
     with TestClient(create_app(core)) as c:
         yield c
 
@@ -203,7 +203,7 @@ def test_listen_mode_disables_diag():
     cfg["mode"] = "listen"
     core = App(cfg, simulate=True)
     try:
-        from openmqbevo.web.server import create_app
+        from openmqb.web.server import create_app
         with TestClient(create_app(core)) as c:
             assert c.get("/api/ecus/scan").status_code == 409
             time.sleep(0.3)

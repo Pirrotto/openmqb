@@ -1,5 +1,5 @@
 @echo off
-rem Crea dist\OpenMQBevo\OpenMQBevo.exe (una volta sola, serve internet).
+rem Crea dist\OpenMQB\OpenMQB.exe (una volta sola, serve internet).
 cd /d "%~dp0"
 if not exist .venv\Scripts\python.exe (
   python -m venv .venv || goto nopython
@@ -7,8 +7,8 @@ if not exist .venv\Scripts\python.exe (
 .venv\Scripts\python -m pip install -r requirements.txt pyinstaller || goto fail
 .venv\Scripts\python build_exe.py || goto fail
 echo.
-echo Eseguibile pronto nella cartella dist\OpenMQBevo
-explorer dist\OpenMQBevo
+echo Eseguibile pronto nella cartella dist\OpenMQB
+explorer dist\OpenMQB
 pause
 exit /b
 :nopython

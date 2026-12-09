@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Diagnosi UDS via presa OBD.
 
 Lettura: identificazione, codici guasto, qualsiasi DID.
@@ -135,7 +135,7 @@ NRC_IT = {
     0x13: "lunghezza dei dati errata: il valore deve avere la stessa lunghezza dell'originale",
     0x22: "condizioni non corrette (es. motore acceso, velocità, tensione batteria): riprova a quadro acceso e motore spento",
     0x31: "identificatore non supportato o valore fuori intervallo",
-    0x33: "accesso negato: centralina protetta (SFD o codice di accesso). Serve lo sblocco ufficiale; OpenMQBevo non lo aggira",
+    0x33: "accesso negato: centralina protetta (SFD o codice di accesso). Serve lo sblocco ufficiale; OpenMQB non lo aggira",
     0x72: "errore di programmazione della centralina durante la scrittura",
     0x7E: "funzione non supportata nella sessione attuale",
     0x7F: "servizio non supportato nella sessione attuale",

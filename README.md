@@ -1,4 +1,4 @@
-# OpenMQBevo
+# OpenMQB
 
 **Diagnosi, codifiche, dati CAN live e reverse engineering per le auto del gruppo VW su piattaforma MQB e MQB Evo, in un unico programma gratuito e open source.**
 
@@ -18,7 +18,7 @@ Creato da **[Pirrotto](https://github.com/Pirrotto)** · Open source con licenza
 
 ## Cosa fa
 
-OpenMQBevo è pensato per le auto del gruppo VW su piattaforma **MQB Evo** (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
+OpenMQB è pensato per le auto del gruppo VW su piattaforma **MQB Evo** (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
 Audi A3 8Y…) e **MQB** (Golf 7, Skoda Octavia III, Leon III, Audi A3 8V, Passat B8, Tiguan II…). La piattaforma si
 sceglie in alto nell'interfaccia. Si usa dal browser, in italiano, e mette insieme quattro strumenti:
 
@@ -36,7 +36,7 @@ sceglie in alto nell'interfaccia. Si usa dal browser, in italiano, e mette insie
 | **Reverse engineering** | **Database** |
 | ![Reverse engineering](docs/img/reverse-engineering.png) | ![Database](docs/img/database.png) |
 
-🎥 **Video dimostrativo**: [docs/openmqbevo-demo.mp4](docs/openmqbevo-demo.mp4) (2 minuti e mezzo, con l'auto simulata)
+🎥 **Video dimostrativo**: [docs/openmqb-demo.mp4](docs/openmqb-demo.mp4) (2 minuti e mezzo, con l'auto simulata)
 
 ## Sicurezza
 
@@ -66,16 +66,16 @@ Per provare il programma **non serve niente**: c'è un simulatore incluso.
 
 ### Metodo 1: eseguibile (consigliato)
 
-1. Scarica lo zip dalla pagina **[Releases](https://github.com/Pirrotto/openmqbevo/releases)**:
-   - **`OpenMQBevo-windows-x64.zip`**: per PCAN, CANable e interfacce J2534 con driver a 64 bit (consigliato)
-   - **`OpenMQBevo-windows-x86.zip`**: per le interfacce J2534 con driver a **32 bit** (per esempio alcune VAS)
+1. Scarica lo zip dalla pagina **[Releases](https://github.com/Pirrotto/openmqb/releases)**:
+   - **`OpenMQB-windows-x64.zip`**: per PCAN, CANable e interfacce J2534 con driver a 64 bit (consigliato)
+   - **`OpenMQB-windows-x86.zip`**: per le interfacce J2534 con driver a **32 bit** (per esempio alcune VAS)
 2. Estrai lo zip dove vuoi, per esempio sul desktop
 3. Installa il driver dell'adattatore:
    - **PEAK**: "PEAK-System Driver Setup" da peak-system.com
    - **VAS / J2534**: il driver dell'interfaccia, con la parte J2534 (PassThru)
 4. Fai doppio clic su:
-   - **`OpenMQBevo - simulatore.bat`** per provarlo senza auto
-   - **`OpenMQBevo.exe`** per l'uso normale
+   - **`OpenMQB - simulatore.bat`** per provarlo senza auto
+   - **`OpenMQB.exe`** per l'uso normale
 
 Il browser si apre da solo su http://127.0.0.1:8000. Per uscire chiudi la finestra nera.
 Windows Defender potrebbe avvisarti perché l'eseguibile non è firmato: clicca *Ulteriori informazioni → Esegui comunque*.
@@ -84,11 +84,11 @@ Windows Defender potrebbe avvisarti perché l'eseguibile non è firmato: clicca 
 
 Serve [Python 3.11 o più recente](https://www.python.org/downloads/): durante l'installazione spunta *Add Python to PATH*.
 
-Scarica il codice (*Code → Download ZIP*, oppure `git clone https://github.com/Pirrotto/openmqbevo.git`), poi fai
-doppio clic su **`Avvia simulatore.bat`** o **`Avvia OpenMQBevo.bat`**. Il primo avvio richiede qualche minuto,
+Scarica il codice (*Code → Download ZIP*, oppure `git clone https://github.com/Pirrotto/openmqb.git`), poi fai
+doppio clic su **`Avvia simulatore.bat`** o **`Avvia OpenMQB.bat`**. Il primo avvio richiede qualche minuto,
 perché scarica le librerie.
 
-`Crea EXE.bat` crea l'eseguibile in `dist\OpenMQBevo\`.
+`Crea EXE.bat` crea l'eseguibile in `dist\OpenMQB\`.
 
 Da riga di comando, anche su Linux:
 
@@ -96,8 +96,8 @@ Da riga di comando, anche su Linux:
 python -m venv .venv
 .venv\Scripts\activate          # Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m openmqbevo --sim      # con il simulatore
-python -m openmqbevo            # con l'adattatore
+python -m openmqb --sim      # con il simulatore
+python -m openmqb            # con l'adattatore
 ```
 
 ## Uso
@@ -121,33 +121,33 @@ Per scrivere bisogna impostare `allow_write: true` in `config.yaml`.
 Comandi da terminale:
 
 ```bat
-OpenMQBevo.exe scan        :: centraline presenti
-OpenMQBevo.exe info 19     :: identificazione del gateway
-OpenMQBevo.exe dtc         :: codici guasto di tutte le centraline
-OpenMQBevo.exe sniff       :: traffico CAN nel terminale
-OpenMQBevo.exe interfaces  :: interfacce VAS / J2534 installate
+OpenMQB.exe scan        :: centraline presenti
+OpenMQB.exe info 19     :: identificazione del gateway
+OpenMQB.exe dtc         :: codici guasto di tutte le centraline
+OpenMQB.exe sniff       :: traffico CAN nel terminale
+OpenMQB.exe interfaces  :: interfacce VAS / J2534 installate
 ```
 
-Da sorgente, usa `python -m openmqbevo` al posto di `OpenMQBevo.exe`.
+Da sorgente, usa `python -m openmqb` al posto di `OpenMQB.exe`.
 
 ### Interfacce VAS e J2534
 
 Le interfacce VAS funzionano **solo se il loro driver installa la parte J2534 (PassThru)**, come qualsiasi altra
-interfaccia J2534. Per VAS 5054A e VAS 6154 dipende dal driver: `OpenMQBevo.exe interfaces` mostra se c'è.
+interfaccia J2534. Per VAS 5054A e VAS 6154 dipende dal driver: `OpenMQB.exe interfaces` mostra se c'è.
 La **VAS 6154A** usa i driver di ODIS (D-PDU API) e non risulta avere un driver J2534: probabilmente non comparirà.
 Se ce l'hai, puoi aiutare ad aggiungerla: vedi [Aiutaci a supportare la tua interfaccia](#aiutaci-a-supportare-la-tua-interfaccia-vas-6154a).
-Nessuna di queste combinazioni è ancora stata provata: se hai una VAS, [segnala il risultato](https://github.com/Pirrotto/openmqbevo/issues/new/choose).
+Nessuna di queste combinazioni è ancora stata provata: se hai una VAS, [segnala il risultato](https://github.com/Pirrotto/openmqb/issues/new/choose).
 
 1. Installa il driver dell'interfaccia, con la parte J2534
-2. Apri un terminale nella cartella di OpenMQBevo ed esegui `OpenMQBevo.exe interfaces`: compaiono le interfacce installate,
+2. Apri un terminale nella cartella di OpenMQB ed esegui `OpenMQB.exe interfaces`: compaiono le interfacce installate,
    con l'architettura del driver (32 o 64 bit)
-3. Se il driver è a **32 bit**, usa **OpenMQBevo-windows-x86**. Il comando te lo indica
+3. Se il driver è a **32 bit**, usa **OpenMQB-windows-x86**. Il comando te lo indica
 4. In `config.yaml`: `type: j2534` e `channel:` con una parte del nome, per esempio `VAS`.
    Se il driver non è registrato in Windows, indica il percorso della DLL in `dll:`
 
 Limiti di J2534: niente CAN FD, quindi per i bus interni delle MQB Evo serve comunque un PCAN-USB FD. Inoltre non esiste
-una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi ricevuti, anche se OpenMQBevo non trasmette
-niente. Con ODIS le VAS usano anche la D-PDU API, che OpenMQBevo per ora non supporta: se il driver non ha la parte
+una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi ricevuti, anche se OpenMQB non trasmette
+niente. Con ODIS le VAS usano anche la D-PDU API, che OpenMQB per ora non supporta: se il driver non ha la parte
 J2534, l'interfaccia non compare.
 
 ### Aiutaci a supportare la tua interfaccia (VAS 6154A)
@@ -155,12 +155,12 @@ J2534, l'interfaccia non compare.
 Per aggiungere un'interfaccia che non funziona ancora, come la VAS 6154A, serve sapere cosa installa il suo driver.
 Sul PC dove l'interfaccia funziona con ODIS:
 
-1. Apri un terminale nella cartella di OpenMQBevo ed esegui `OpenMQBevo.exe interfaces --report`
+1. Apri un terminale nella cartella di OpenMQB ed esegui `OpenMQB.exe interfaces --report`
 2. Il programma scrive un file `logs/interfacce-<data>.txt` con: le interfacce J2534 e D-PDU API registrate in Windows,
    le DLL e i nomi delle loro funzioni, i protocolli e i parametri dichiarati nei file del driver, i programmi di
    diagnosi installati. Non apre l'interfaccia, non legge l'auto e non invia niente; il nome utente di Windows viene
    nascosto
-3. Controlla il file e allegalo a una [segnalazione di tipo "Interfaccia"](https://github.com/Pirrotto/openmqbevo/issues/new?template=interfaccia.yml)
+3. Controlla il file e allegalo a una [segnalazione di tipo "Interfaccia"](https://github.com/Pirrotto/openmqb/issues/new?template=interfaccia.yml)
 
 Con queste informazioni si può scrivere il supporto; poi servirà chi la prova sull'auto con le versioni di prova.
 Non allegare DLL, file di ODIS o altri file protetti da copyright: bastano i nomi che il rapporto raccoglie.
@@ -215,7 +215,7 @@ db/<piattaforma>/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnal
   (comma.ai, licenza MIT), che li ha osservati dal connettore della telecamera di assistenza (`vw_mqbevo.dbc` per le MQB Evo, `vw_mqb.dbc` per le MQB)
 - **Nomi**: i segnali hanno i nomi VW, in tedesco. I principali hanno una descrizione in italiano
 - **Verifica**: tutto è segnato `verified: false` finché qualcuno non lo conferma su un'auto vera.
-  Se lo fai tu, [segnalalo](https://github.com/Pirrotto/openmqbevo/issues/new?template=segnale.yml)
+  Se lo fai tu, [segnalalo](https://github.com/Pirrotto/openmqb/issues/new?template=segnale.yml)
 - **Formato**: è ispirato a [PSA-RE](https://github.com/prototux/PSA-RE). Posizione come nei DBC: `start` e
   `length` in bit, `byte_order: little_endian`. Il confronto usa la notazione `byte.bit` (byte da 1):
   byte *b* e bit *k* corrispondono a `start = (b−1)×8 + k`
@@ -223,10 +223,10 @@ db/<piattaforma>/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnal
 ## Bug e segnalazioni
 
 **Bug, idee e verifiche dei segnali si segnalano solo qui su GitHub**, nella sezione
-**[Issues](https://github.com/Pirrotto/openmqbevo/issues/new/choose)**, usando i modelli proposti.
+**[Issues](https://github.com/Pirrotto/openmqb/issues/new/choose)**, usando i modelli proposti.
 Le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email) non verranno seguite.
 
-Allega sempre il file `logs/openmqbevo.log`, ma **togli il numero di telaio completo**.
+Allega sempre il file `logs/openmqb.log`, ma **togli il numero di telaio completo**.
 
 ## Contribuire
 
@@ -245,9 +245,9 @@ python -m pytest
 
 ## Licenza
 
-OpenMQBevo © 2026 Pirrotto, distribuito con licenza **[GNU GPL-3.0](LICENSE)**: puoi usarlo, studiarlo,
+OpenMQB © 2026 Pirrotto, distribuito con licenza **[GNU GPL-3.0](LICENSE)**: puoi usarlo, studiarlo,
 modificarlo e ridistribuirlo. Le versioni modificate che distribuisci devono restare open source con la stessa
 licenza. Componenti e dati di terze parti sono elencati in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQBevo è un progetto
+VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQB è un progetto
 indipendente, non collegato né approvato dal gruppo Volkswagen.

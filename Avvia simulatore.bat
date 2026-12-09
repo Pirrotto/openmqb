@@ -1,3 +1,3 @@
 @echo off
 cd /d "%~dp0"
-call "Avvia OpenMQBevo.bat" --sim
+call "Avvia OpenMQB.bat" --sim

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# OpenMQBevo - Copyright (C) 2026 Pirrotto
+# OpenMQB - Copyright (C) 2026 Pirrotto
 """Database del veicolo (YAML): centraline, identificatori diagnostici, bus, frame e segnali.
 
 Struttura (ispirata a DBMUXEv / PSA-RE):
@@ -310,7 +310,7 @@ class Database:
             frame = self.frame(bus, arbitration_id, extended)
             if frame is None:
                 frame = Frame(id=arbitration_id, extended=extended, bus=bus, length=length,
-                              name=frame_name or f"FRAME_{arbitration_id:03X}", source="OpenMQBevo (reverse engineering)")
+                              name=frame_name or f"FRAME_{arbitration_id:03X}", source="OpenMQB (reverse engineering)")
                 self.frames.setdefault(bus, {})[(arbitration_id, extended)] = frame
             frame.signals = [s for s in frame.signals if s.name != signal.name] + [signal]
             frame.signals.sort(key=lambda s: s.start)
