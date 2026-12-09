@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Guida per i tester
-    url: https://github.com/Pirrotto/openmqb/blob/main/GUIDA_TESTER.md
-    about: Le prove da fare, in ordine, prima di segnalare un problema
+  - name: Testing guide
+    url: https://github.com/Pirrotto/openmqb/blob/main/TESTING.md
+    about: The tests to do, in order, before reporting a problem (Italian version GUIDA_TESTER.md)

@@ -1,19 +1,19 @@
-## Cosa cambia
+## What changes
 
-<!-- Descrivi la modifica e perché serve. Se risolve una issue: "Risolve #123" -->
+<!-- Describe the change and why it is needed. If it fixes an issue: "Fixes #123". English or Italian is fine. -->
 
-## Come l'hai provata
+## How you tested it
 
-- [ ] `python -m pytest` passa
-- [ ] Provata con il simulatore (`python -m openmqb --sim`)
-- [ ] Provata su un'auto vera (modello, anno: …)
+- [ ] `python -m pytest` passes
+- [ ] Tested with the simulator (`python -m openmqb --sim`)
+- [ ] Tested on a real car (model, year: …)
 
 ## Database
 
-<!-- Solo se aggiungi o correggi segnali -->
-- [ ] Ho indicato la fonte (`source`) e su che auto l'ho verificato
-- [ ] Non ho copiato dati proprietari (ODX, ODIS, VCDS, ElsaPro…)
+<!-- Only if you add or fix signals -->
+- [ ] I stated the source (`source`) and the car I verified it on
+- [ ] I did not copy proprietary data (ODX, ODIS, VCDS, ElsaPro…)
 
-## Accordo per i contributori
+## Contributor License Agreement
 
-- [ ] Ho letto e accetto l'[accordo per i contributori](../CONTRIBUTING.md#accordo-per-i-contributori-cla)
+- [ ] I have read and accept the [Contributor License Agreement](../CONTRIBUTING.md#contributor-license-agreement-cla)

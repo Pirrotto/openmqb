@@ -1,15 +1,15 @@
-name: Proponi una funzione
-description: Un'idea per migliorare OpenMQB
+name: Feature request
+description: An idea to improve OpenMQB
 title: "[Idea] "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: Cosa vorresti che facesse
+      label: What would you like it to do
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: A cosa ti servirebbe
+      label: What would you use it for

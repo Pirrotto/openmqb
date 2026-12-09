@@ -1,54 +1,56 @@
-# Contribuire a OpenMQB
+# Contributing to OpenMQB
 
-Grazie per voler aiutare! OpenMQB è stato creato da **Pirrotto** ed è open source (licenza GPL-3.0).
-Ogni modifica passa da una **pull request** e viene inserita solo dopo l'approvazione del manutentore.
+🇬🇧 English · 🇮🇹 [Italiano](CONTRIBUTING.it.md). Issues and pull requests can be written in English or Italian.
 
-## Segnalazioni
+Thanks for wanting to help! OpenMQB was created by **Pirrotto** and is open source (GPL-3.0 license).
+Every change goes through a **pull request** and is merged only after the maintainer's approval.
 
-Bug, idee e verifiche dei segnali si segnalano **solo su GitHub**, nella sezione
-[Issues](https://github.com/Pirrotto/openmqb/issues), usando i modelli proposti.
-Non verranno seguite le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email): così tutti
-vedono cosa è già noto e cosa è già stato risolto.
+## Reports
 
-**Non pubblicare il numero di telaio (VIN) completo** nei log o negli screenshot.
+Bugs, ideas and signal checks are reported **only on GitHub**, in
+[Issues](https://github.com/Pirrotto/openmqb/issues), using the provided templates.
+Reports sent any other way (groups, private messages, email) will not be followed up: this way everyone can see
+what is already known and what has already been fixed.
 
-## Pull request
+**Do not publish the full VIN** in logs or screenshots.
 
-1. Fai un fork del repository e crea un branch (`git checkout -b correzione-qualcosa`)
-2. Fai la modifica e controlla che i test passino: `pip install -r requirements-dev.txt` e poi `python -m pytest`
-3. Provala con il simulatore: `python -m openmqb --sim`
-4. Apri la pull request compilando il modello, compresa la casella dell'accordo qui sotto
+## Pull requests
 
-Si accettano volentieri:
+1. Fork the repository and create a branch (`git checkout -b fix-something`)
+2. Make your change and check that the tests pass: `pip install -r requirements-dev.txt`, then `python -m pytest`
+3. Try it with the simulator: `python -m openmqb --sim`
+4. Open the pull request filling in the template, including the agreement checkbox below
 
-- **segnali verificati** su un'auto vera (indica modello, anno e come l'hai verificato)
-- **nuovi segnali** trovati con il reverse engineering
-- **ID diagnostici** delle centraline confermati
-- correzioni, traduzioni, miglioramenti dell'interfaccia e della documentazione
+Gladly accepted:
 
-Non si accettano:
+- **signals verified** on a real car (state model, year and how you verified it)
+- **new signals** found with reverse engineering
+- confirmed ECU **diagnostic IDs**
+- fixes, translations, improvements to the interface and the documentation
 
-- **dati proprietari** copiati da ODX, ODIS, VCDS, ElsaPro, ETKA o simili
-- funzioni per **aggirare SFD**, immobilizzatore o altre protezioni, per **modificare il contachilometri** o per
-  programmare chiavi o centraline (flash)
+Not accepted:
 
-### Stile
+- **proprietary data** copied from ODX, ODIS, VCDS, ElsaPro, ETKA or similar
+- features to **bypass SFD**, the immobilizer or other protections, to **alter the odometer**, or to program keys
+  or ECUs (flashing)
 
-- Codice Python leggibile, commenti e messaggi per l'utente in italiano
-- Nel database: nomi dei segnali come nella fonte; `label.it` per la descrizione in italiano; `verified: true`
-  solo se verificato su un'auto vera
+### Style
 
-## Accordo per i contributori (CLA)
+- Readable Python code. Messages shown to the user are currently in Italian; comments may be in English or Italian
+- In the database: signal names as in the source; `label.it` / `label.en` for descriptions; `verified: true`
+  only if verified on a real car
 
-Aprendo una pull request e spuntando la casella dell'accordo, dichiari che:
+## Contributor License Agreement (CLA)
 
-1. il contributo è opera tua, oppure hai il diritto di inviarlo, e non contiene materiale coperto da diritti di terzi
-   incompatibili con questo accordo;
-2. il contributo viene pubblicato nel progetto con la licenza **GPL-3.0**;
-3. concedi a **Pirrotto**, autore e manutentore di OpenMQB, una licenza perpetua, mondiale, gratuita, non esclusiva
-   e irrevocabile per usare, modificare, distribuire e **concedere in licenza il tuo contributo anche con licenze
-   diverse dalla GPL-3.0**, comprese licenze commerciali;
-4. mantieni tutti i diritti sul tuo contributo: puoi continuare a usarlo come vuoi.
+By opening a pull request and ticking the agreement checkbox, you declare that:
 
-Il punto 3 serve perché l'autore possa, in futuro, offrire anche una versione commerciale del programma accanto
-a quella open source, che resta disponibile con la licenza GPL-3.0.
+1. the contribution is your own work, or you have the right to submit it, and it contains no third-party material
+   under rights incompatible with this agreement;
+2. the contribution is published in the project under the **GPL-3.0** license;
+3. you grant **Pirrotto**, author and maintainer of OpenMQB, a perpetual, worldwide, royalty-free, non-exclusive and
+   irrevocable license to use, modify, distribute and **license your contribution also under licenses other than
+   GPL-3.0**, including commercial licenses;
+4. you keep all rights to your contribution: you can keep using it as you wish.
+
+Point 3 lets the author offer, in the future, a commercial version of the program alongside the open source one,
+which stays available under the GPL-3.0 license.

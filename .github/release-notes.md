@@ -1,23 +1,26 @@
-> **Versione alpha**: provata solo con il simulatore incluso. Usala a tuo rischio e leggi la [guida per i tester](https://github.com/Pirrotto/openmqb/blob/main/GUIDA_TESTER.md).
+> **Alpha version**: tested only with the built-in simulator. Use it at your own risk and read the [testing guide](https://github.com/Pirrotto/openmqb/blob/main/TESTING.md).
+> The user interface is in Italian for now.
 
-## Installazione
+## Installation
 
-1. Scarica lo zip qui sotto ed estrailo:
-   - **OpenMQB-windows-x64.zip**: per PCAN, CANable e per le interfacce J2534 con driver a 64 bit
-   - **OpenMQB-windows-x86.zip**: per le interfacce J2534 con driver a 32 bit (per esempio alcune VAS).
-     Se non sai quale serve, prova `OpenMQB.exe interfaces`: te lo dice
-2. Doppio clic su **`OpenMQB - simulatore.bat`** per provarlo senza auto, oppure su **`OpenMQB.exe`** con l'adattatore collegato
-3. Il browser si apre su http://127.0.0.1:8000
+1. Download a zip below and extract it:
+   - **OpenMQB-windows-x64.zip**: for PCAN, CANable and J2534 interfaces with 64-bit drivers
+   - **OpenMQB-windows-x86.zip**: for J2534 interfaces with 32-bit drivers (for example some VAS interfaces).
+     If you are not sure which one you need, run `OpenMQB.exe interfaces`: it tells you
+2. Double-click **`OpenMQB - simulatore.bat`** to try it without a car, or **`OpenMQB.exe`** with the adapter connected
+3. Your browser opens http://127.0.0.1:8000
 
-Funziona con le auto **MQB Evo** (Golf 8, Octavia IV, Leon IV, A3 8Y…) e **MQB** (Golf 7, Octavia III, Leon III,
-A3 8V, Passat B8…): la piattaforma si sceglie in alto nell'interfaccia.
+Works with **MQB Evo** cars (Golf 8, Octavia IV, Leon IV, A3 8Y…) and **MQB** cars (Golf 7, Octavia III, Leon III,
+A3 8V, Passat B8…): choose the platform at the top of the interface.
 
-Hai una **VAS 6154A**? Per ora probabilmente non funziona: esegui `OpenMQB.exe interfaces --report` e allega il
-rapporto a una segnalazione, così possiamo aggiungerla.
+Own a **VAS 6154A**? It probably does not work yet: run `OpenMQB.exe interfaces --report` and attach the report to
+an issue, so we can add it.
 
-Windows potrebbe avvisarti perché l'eseguibile non è firmato: *Ulteriori informazioni → Esegui comunque*.
+Windows may warn you because the executable is not signed: *More info → Run anyway*.
 
-Novità: vedi [CHANGELOG.md](https://github.com/Pirrotto/openmqb/blob/main/CHANGELOG.md).
-Bug e segnalazioni: solo nelle [Issues](https://github.com/Pirrotto/openmqb/issues/new/choose).
+Changes: see [CHANGELOG.md](https://github.com/Pirrotto/openmqb/blob/main/CHANGELOG.md).
+Bugs and reports: only in [Issues](https://github.com/Pirrotto/openmqb/issues/new/choose).
 
-Creato da **Pirrotto** · open source, licenza GPL-3.0
+🇮🇹 Istruzioni in italiano: [README.it.md](https://github.com/Pirrotto/openmqb/blob/main/README.it.md)
+
+Created by **Pirrotto** · open source, GPL-3.0 license

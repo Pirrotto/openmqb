@@ -1,55 +1,55 @@
 # Roadmap
 
-OpenMQB è in **alpha**: le funzioni principali ci sono, ma nessuna è ancora stata provata su un'auto vera.
+OpenMQB is in **alpha**: the main features are there, but none has been tested on a real car yet.
 
-## Fatto (0.2.0-alpha)
+## Done (0.2.0-alpha)
 
-- Diagnosi UDS dalla presa OBD: ricerca centraline, identificazione, codici guasto
-- Codifica e DID con backup, verifica e ripristino
-- Dati live con database di circa 1200 segnali MQB Evo e 1300 MQB, grafici, export DBC
-- Reverse engineering: confronto di più catture, salvataggio dei segnali trovati
-- Adattatori PCAN, CANable e interfacce J2534 (comprese le VAS con driver J2534)
-- Simulatore, eseguibile Windows a 64 e 32 bit, log per le segnalazioni
+- UDS diagnostics from the OBD port: ECU scan, identification, fault codes
+- Coding and DIDs with backup, verification and restore
+- Live data with a database of about 1200 MQB Evo and 1300 MQB signals, charts, DBC export
+- Reverse engineering: comparison of several captures, saving the signals found
+- MQB Evo and MQB platforms, selectable from the interface
+- PCAN, CANable and J2534 adapters (including VAS interfaces with a J2534 driver)
+- Simulator, 64- and 32-bit Windows executables, logs for bug reports
 
-## Prossimi passi
+## Next steps
 
-### 1. Prove sulle auto vere (priorità assoluta)
-- Confermare gli ID diagnostici delle centraline su più modelli
-- Verificare i segnali del database e segnarli `verified: true`
-- Correggere i bug trovati dai tester
+### 1. Tests on real cars (top priority)
+- Confirm the ECU diagnostic IDs on more models
+- Verify the database signals and mark them `verified: true`
+- Fix the bugs found by testers
 
-### 2. Diagnosi più completa
-- **OBD-II standard** (servizi 01, 02, 03, 09): giri, temperature, carico, readiness, freeze frame. Funziona su
-  qualsiasi auto benzina dal 2001 e diesel dal 2004
-- **Descrizione dei codici guasto**: i codici SAE generici (P0xxx) sono pubblici. Per i codici specifici VW si
-  costruisce un elenco con la community
-- **Autoscan con report**: tutte le centraline, codici guasto e codifiche in un file HTML/PDF da salvare o condividere
-- **Backup completo dell'auto**: tutte le codifiche di tutte le centraline con un clic, prima di qualsiasi modifica
-- **Valori di misura** per centralina (DID dei dati live), con un database costruito dalla community
+### 2. More complete diagnostics
+- **Standard OBD-II** (services 01, 02, 03, 09): RPM, temperatures, load, readiness, freeze frame. Works on any
+  petrol car from 2001 and diesel from 2004
+- **Fault code descriptions**: generic SAE codes (P0xxx) are public. For VW-specific codes, a list built with the community
+- **Autoscan with report**: all ECUs, fault codes and coding in an HTML/PDF file to save or share
+- **Full car backup**: all coding of all ECUs in one click, before any change
+- **Measuring values** per ECU (live data DIDs), with a community-built database
 
-### 3. Funzioni di servizio (con molta cautela, centralina per centralina)
-- Azzeramento dell'intervallo di manutenzione
-- Registrazione della batteria nuova
-- Impostazioni di base e test degli attuatori (routine UDS 0x31 e 0x2F)
-- Aiuto per la codifica: descrizione dei byte e dei bit, raccolta dalla community
+### 3. Service functions (very carefully, ECU by ECU)
+- Service interval reset
+- New battery registration
+- Basic settings and actuator tests (UDS routines 0x31 and 0x2F)
+- Coding help: byte and bit descriptions collected from the community
 
-### 4. Più auto e più adattatori
-- Altre piattaforme: MLB e PQ (opendbc ha già i file di partenza). MQB e MQB Evo ci sono già
-- Adattatori candleLight/gs_usb, Kvaser, Vector. ELM327 per la sola diagnosi di base
-- **Interfacce VAS tramite D-PDU API (ISO 22900-2)**: serve per la VAS 6154A e per le VAS senza driver J2534.
-  La D-PDU API supporta anche CAN FD e DoIP. Primo passo fatto: `OpenMQB.exe interfaces --report` raccoglie
-  cosa installa il driver; serve chi ha una 6154A per inviare il rapporto e poi provare
-- Più bus contemporaneamente (più adattatori)
+### 4. More cars and more adapters
+- Other platforms: MLB and PQ (opendbc already has starting files). MQB and MQB Evo are already in
+- candleLight/gs_usb, Kvaser, Vector adapters. ELM327 for basic diagnostics only
+- **VAS interfaces through the D-PDU API (ISO 22900-2)**: needed for the VAS 6154A and VAS interfaces without a
+  J2534 driver. The D-PDU API also supports CAN FD and DoIP. First step done: `OpenMQB.exe interfaces --report`
+  collects what the driver installs; we need a 6154A owner to send the report and then test
+- Several buses at once (several adapters)
 
-### 5. Comodità
-- Logger su Raspberry Pi e dashboard sul telefono
-- Linux e macOS
-- Eseguibile firmato e aggiornamento automatico
-- Interfaccia in altre lingue
+### 5. Convenience
+- **English user interface** (and other languages)
+- Raspberry Pi logger and phone dashboard
+- Linux and macOS packages
+- Signed executable and automatic updates
 
-## Cosa OpenMQB non farà
+## What OpenMQB will not do
 
-- Aggirare **SFD**, l'immobilizzatore o altre protezioni del costruttore
-- Modificare il **contachilometri**: in Italia è reato
-- Programmare chiavi o riscrivere il software delle centraline (flash, tuning)
-- Includere dati proprietari VW (ODX, ODIS, ElsaPro)
+- Bypass **SFD**, the immobilizer or other manufacturer protections
+- Alter the **odometer**: it is a crime in Italy and in many other countries
+- Program keys or rewrite ECU software (flashing, tuning)
+- Include proprietary VW data (ODX, ODIS, ElsaPro)

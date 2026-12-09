@@ -1,0 +1,41 @@
+name: Interface support
+description: You have an interface that does not work yet (for example the VAS 6154A) and want to help add it
+title: "[Interface] "
+labels: ["interface"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! On the PC where the interface works (with ODIS or its own software) run
+        `OpenMQB.exe interfaces --report` and attach the file `logs/interfacce-<date>.txt`.
+        The report contains no car data. **Do not attach DLLs or ODIS files**: the names collected in the report are enough.
+  - type: input
+    id: interface
+    attributes:
+      label: Interface
+      placeholder: VAS 6154A original / clone (brand)
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: Driver and software it works with
+      placeholder: ODIS Service 25.x, VAS 6154A driver x.y
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection to the PC
+      options: [USB, Wi-Fi, Not sure]
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Drag the interfacce-<date>.txt file here (or paste its content)
+    validations:
+      required: true
+  - type: checkboxes
+    id: tests
+    attributes:
+      label: Tests
+      options:
+        - label: I can test preview builds on my car, read-only

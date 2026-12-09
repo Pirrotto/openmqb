@@ -1,71 +1,71 @@
-name: Segnala un bug
-description: Qualcosa non funziona o dà un risultato sbagliato
+name: Bug report
+description: Something does not work or gives a wrong result
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Grazie! Prima di inviare controlla che il problema non sia già stato segnalato.
-        **Non scrivere qui il numero di telaio (VIN) completo**: se compare nel log, sostituiscilo con XXXXX.
+        Thanks! Before sending, check that the problem has not already been reported.
+        **Do not write the full VIN here**: if it appears in the log, replace it with XXXXX. English or Italian is fine.
   - type: input
     id: version
     attributes:
-      label: Versione di OpenMQB
-      description: La trovi nella prima riga di logs/openmqb.log (es. 0.2.0-alpha), indica anche x64 o x86
+      label: OpenMQB version
+      description: First line of logs/openmqb.log (e.g. 0.2.0-alpha), also state x64 or x86
     validations:
       required: true
   - type: input
     id: car
     attributes:
-      label: Auto
-      description: Modello, anno, motore, cambio
-      placeholder: Skoda Octavia IV Wagon 2.0 TDI DSG, 12/2021
+      label: Car
+      description: Model, year, engine, gearbox
+      placeholder: Skoda Octavia IV Combi 2.0 TDI DSG, 12/2021
     validations:
       required: true
   - type: dropdown
     id: platform
     attributes:
-      label: Piattaforma scelta in OpenMQB
-      options: [MQB Evo (Golf 8, Octavia IV...), MQB (Golf 7, Octavia III...), Solo simulatore]
+      label: Platform selected in OpenMQB
+      options: [MQB Evo (Golf 8, Octavia IV...), MQB (Golf 7, Octavia III...), Simulator only]
   - type: dropdown
     id: adapter
     attributes:
-      label: Adattatore
-      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, VAS 5054A (J2534), VAS 6154 (J2534), VAS 6154A, Altra interfaccia J2534, Solo simulatore, Altro]
+      label: Adapter
+      options: [PCAN-USB FD, PCAN-USB, CANable / slcan, VAS 5054A (J2534), VAS 6154 (J2534), VAS 6154A, Other J2534 interface, Simulator only, Other]
     validations:
       required: true
   - type: dropdown
     id: connection
     attributes:
-      label: Collegamento
-      options: [Presa OBD (mode diag), Bus interno / gateway (mode listen), Simulatore]
+      label: Connection
+      options: [OBD port (mode diag), Internal bus / gateway (mode listen), Simulator]
     validations:
       required: true
   - type: dropdown
     id: area
     attributes:
-      label: Parte del programma
-      options: [Installazione / avvio, Ricerca centraline, Identificazione, Codici guasto, Codifica, DID / adattamenti, Backup / ripristino, Dati live, Reverse engineering, Database / export DBC, Altro]
+      label: Part of the program
+      options: [Installation / start, ECU scan, Identification, Fault codes, Coding, DID / adaptations, Backup / restore, Live data, Reverse engineering, Database / DBC export, Other]
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Cosa hai fatto
-      placeholder: "1. Ho cliccato Cerca centraline\n2. ..."
+      label: What you did
+      placeholder: "1. I clicked Cerca centraline\n2. ..."
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Cosa ti aspettavi e cosa è successo
-      description: Messaggio di errore, screenshot, confronto con VCDS / OBDeleven se l'hai fatto
+      label: What you expected and what happened
+      description: Error message, screenshot, comparison with VCDS / OBDeleven if you did one
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
       label: Log
-      description: Trascina qui il file logs/openmqb.log (o incolla le ultime righe)
+      description: Drag the logs/openmqb.log file here (or paste the last lines)
       render: text

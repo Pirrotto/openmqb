@@ -40,7 +40,7 @@ shutil.copytree(ROOT / "db", OUT / "db")
 for d in ("captures", "backups", "logs"):
     (OUT / d).mkdir()
 shutil.copy(ROOT / "README.md", OUT)
-for doc in ("GUIDA_TESTER.md", "LICENSE", "THIRD_PARTY.md", "CHANGELOG.md"):
+for doc in ("TESTING.md", "GUIDA_TESTER.md", "README.it.md", "LICENSE", "THIRD_PARTY.md", "CHANGELOG.md"):
     shutil.copy(ROOT / doc, OUT)
 if os.name == "nt":
     (OUT / "OpenMQB - simulatore.bat").write_text('@echo off\r\n"%~dp0OpenMQB.exe" --sim\r\n')

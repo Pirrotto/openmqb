@@ -1,5 +1,7 @@
 # Guida per chi prova OpenMQB
 
+🇬🇧 [English](TESTING.md) · 🇮🇹 Italiano
+
 Grazie per l'aiuto! Questa versione è stata provata **solo con il simulatore**: il tuo test sull'auto vera è il
 primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivono.
 
@@ -20,7 +22,7 @@ primo. Segui le prove **in ordine**: le prime leggono soltanto, le ultime scrivo
 - [ ] **Con una VAS o un'altra interfaccia J2534**: esegui `OpenMQB.exe interfaces` e annota cosa compare (nome e 32/64 bit).
       In `config.yaml` imposta `type: j2534` e `channel: VAS` (o parte del nome). Se il driver è a 32 bit usa la versione x86
 - [ ] **Con una VAS 6154A o un'interfaccia che non compare**: esegui `OpenMQB.exe interfaces --report` e allega il file
-      `logs\interfacce-<data>.txt` a una segnalazione di tipo "Supporto per un'interfaccia"
+      `logs\interfacce-<data>.txt` a una segnalazione di tipo "Interface support"
 
 ### 2. Ricerca centraline
 - [ ] *Cerca centraline*: annota quali rispondono

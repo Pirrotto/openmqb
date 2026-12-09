@@ -1,19 +1,20 @@
-# Novità
+# Changelog
 
 ## 0.2.0-alpha
 
-Prima versione pubblica. Provata solo con il simulatore.
+First public version. Tested only with the simulator.
 
-- Diagnosi UDS dalla presa OBD: ricerca centraline, identificazione, codici guasto (lettura e cancellazione)
-- Codifica lunga (DID 0600) bit per bit e scrittura di qualsiasi DID, con backup automatico, verifica e ripristino.
-  Scrittura disattivata di default
-- Dati live con database di 136 messaggi e circa 1200 segnali MQB Evo (da opendbc), descrizioni in italiano,
-  grafici, filtro dei messaggi sconosciuti
-- Reverse engineering: confronto di più catture, ordinamento dei candidati, salvataggio dei segnali nel database
-- Ricerca nel database ed export DBC
-- Modalità solo ascolto per i bus interni, supporto CAN FD con PCAN-USB FD
-- Interfacce **J2534 / PassThru**, comprese le VAS se il loro driver ha la parte J2534 (la VAS 6154A probabilmente no). Comando `interfaces` per elencarle; eseguibile anche a 32 bit per i driver a 32 bit
-- Piattaforme **MQB Evo** (Golf 8, Octavia IV…) e **MQB** (Golf 7, Octavia III…, 113 messaggi da opendbc
-  `vw_mqb.dbc`), da scegliere nell'interfaccia, in `config.yaml` (`platform`) o con `--platform`
-- `interfaces --report`: rapporto su interfacce J2534 e D-PDU API installate, per aggiungere la VAS 6154A e altre
-- Simulatore, avvio con doppio clic, eseguibile Windows, log per le segnalazioni
+- UDS diagnostics from the OBD port: ECU scan, identification, fault codes (read and clear)
+- Long coding (DID 0600) bit by bit and writing of any DID, with automatic backup, verification and restore.
+  Writing disabled by default
+- Live data with a database of 136 messages and about 1200 MQB Evo signals (from opendbc), Italian descriptions,
+  charts, filter for unknown messages
+- **MQB Evo** (Golf 8, Octavia IV…) and **MQB** (Golf 7, Octavia III…, 113 messages from opendbc `vw_mqb.dbc`)
+  platforms, selectable in the interface, in `config.yaml` (`platform`) or with `--platform`
+- Reverse engineering: comparison of several captures, candidate ranking, saving signals to the database
+- Database search and DBC export
+- Listen-only mode for internal buses, CAN FD support with PCAN-USB FD
+- **J2534 / PassThru** interfaces, including VAS interfaces whose driver has the J2534 part (the VAS 6154A
+  probably not). `interfaces` command to list them; 32-bit executable for 32-bit drivers
+- `interfaces --report`: report on the installed J2534 and D-PDU API interfaces, to add the VAS 6154A and others
+- Simulator, double-click start, Windows executable, logs for bug reports

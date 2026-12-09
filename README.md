@@ -1,253 +1,264 @@
 # OpenMQB
 
-**Diagnosi, codifiche, dati CAN live e reverse engineering per le auto del gruppo VW su piattaforma MQB e MQB Evo, in un unico programma gratuito e open source.**
+**Diagnostics, coding, live CAN data and reverse engineering for Volkswagen Group cars on the MQB and MQB Evo platforms, in one free and open source program.**
 
-![Stato: alpha](https://img.shields.io/badge/stato-alpha-orange)
-![Licenza: GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-blue)
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
+![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
 
-Creato da **[Pirrotto](https://github.com/Pirrotto)** · Open source con licenza [GPL-3.0](LICENSE)
+Created by **[Pirrotto](https://github.com/Pirrotto)** · Open source under the [GPL-3.0](LICENSE) license
+
+🇬🇧 English · 🇮🇹 [Italiano](README.it.md)
 
 > [!WARNING]
-> **Versione alpha.** Tutte le funzioni sono state provate **solo con il simulatore incluso**, non ancora su
-> un'auto vera. Usalo a tuo rischio, leggi la [guida per i tester](GUIDA_TESTER.md) e tieni la scrittura
-> disattivata finché non hai provato la lettura. Il programma è fornito senza alcuna garanzia (vedi [LICENSE](LICENSE)).
+> **Alpha version.** Every feature has been tested **only with the built-in simulator**, not yet on a real car.
+> Use it at your own risk, read the [testing guide](TESTING.md) and keep writing disabled until you have tried
+> reading. The program comes with no warranty of any kind (see [LICENSE](LICENSE)).
+
+> [!NOTE]
+> The user interface is currently **in Italian**. An English interface is on the [roadmap](ROADMAP.md).
+> Issues and pull requests are welcome in English or Italian.
 
 ---
 
-## Cosa fa
+## What it does
 
-OpenMQB è pensato per le auto del gruppo VW su piattaforma **MQB Evo** (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
-Audi A3 8Y…) e **MQB** (Golf 7, Skoda Octavia III, Leon III, Audi A3 8V, Passat B8, Tiguan II…). La piattaforma si
-sceglie in alto nell'interfaccia. Si usa dal browser, in italiano, e mette insieme quattro strumenti:
+OpenMQB is made for Volkswagen Group cars on the **MQB Evo** platform (Golf 8, Skoda Octavia IV, Seat/Cupra Leon IV,
+Audi A3 8Y…) and the **MQB** platform (Golf 7, Skoda Octavia III, Leon III, Audi A3 8V, Passat B8, Tiguan II…).
+You pick the platform at the top of the interface. It runs in your browser and combines four tools:
 
 | | |
 |---|---|
-| 🔧 **Diagnosi** (presa OBD) | Ricerca delle centraline, identificazione (codice ricambio, software, telaio), codici guasto con stato, cancellazione dei guasti |
-| ⚙️ **Codifiche e adattamenti** | Codifica lunga bit per bit, lettura e scrittura di qualsiasi DID, **backup automatico prima di ogni scrittura**, verifica e ripristino con un clic |
-| 📈 **Dati live** | Traffico CAN in tempo reale con i nomi di messaggi e segnali (velocità, giri, angolo volante, freno, frecce, porte, temperature…), valori in unità reali, grafici |
-| 🔍 **Reverse engineering** | Registra più catture a riposo e durante un'azione, le confronta, trova i bit giusti e li salva nel database |
-| 🗂️ **Database** | Circa 1200 segnali MQB Evo e 1300 MQB, ricerca, **export DBC** per SavvyCAN, CANoe e altri strumenti |
+| 🔧 **Diagnostics** (OBD port) | ECU scan, identification (part number, software, VIN), fault codes with status, clearing faults |
+| ⚙️ **Coding and adaptations** | Bit-by-bit long coding, read and write any DID, **automatic backup before every write**, verification and one-click restore |
+| 📈 **Live data** | Real-time CAN traffic with message and signal names (speed, RPM, steering angle, brake, indicators, doors, temperatures…), values in real units, charts |
+| 🔍 **Reverse engineering** | Record several captures at rest and during an action, compare them, find the right bits and save them to the database |
+| 🗂️ **Database** | About 1200 MQB Evo and 1300 MQB signals, search, **DBC export** for SavvyCAN, CANoe and other tools |
 
-| Diagnosi e codifica | Dati live e grafici |
+| Diagnostics and coding | Live data and charts |
 |---|---|
-| ![Codifica](docs/img/codifica.png) | ![Dati live](docs/img/dati-live.png) |
+| ![Coding](docs/img/codifica.png) | ![Live data](docs/img/dati-live.png) |
 | **Reverse engineering** | **Database** |
 | ![Reverse engineering](docs/img/reverse-engineering.png) | ![Database](docs/img/database.png) |
 
-🎥 **Video dimostrativo**: [docs/openmqb-demo.mp4](docs/openmqb-demo.mp4) (2 minuti e mezzo, con l'auto simulata)
+🎥 **Demo video**: [docs/openmqb-demo.mp4](docs/openmqb-demo.mp4) (2½ minutes, with the simulated car, Italian captions)
 
-## Sicurezza
+## Safety
 
-- **Scrittura disattivata di default**: per scrivere codifiche o DID bisogna attivarla apposta in `config.yaml`
-- **Backup prima di ogni scrittura** in `backups/`, insieme a codice ricambio, versione software e telaio
-- **Verifica**: dopo la scrittura il valore viene riletto e confrontato
-- **Conferma esplicita**: per ogni scrittura bisogna digitare `SCRIVI`
-- **Ripristino** con un clic, solo sulla stessa centralina (stesso codice ricambio)
-- **Solo ascolto** sui bus interni: il programma non trasmette niente. Lo impedisce sia l'adattatore sia il software
-- **Nessun aggiramento di SFD**: le centraline protette rifiutano la scrittura e il programma spiega il motivo.
-  Per sbloccarle serve lo sblocco ufficiale, per esempio tramite ODIS, OBDeleven o VCDS
+- **Writing is disabled by default**: to write coding or DIDs you have to enable it on purpose in `config.yaml`
+- **Backup before every write** in `backups/`, together with part number, software version and VIN
+- **Verification**: after writing, the value is read back and compared
+- **Explicit confirmation**: every write requires typing `SCRIVI` ("write")
+- **One-click restore**, only on the same ECU (same part number)
+- **Listen-only** on internal buses: the program transmits nothing. Both the adapter and the software enforce it
+- **No SFD bypass**: protected ECUs refuse writes and the program explains why.
+  Unlocking them needs the official unlock, for example through ODIS, OBDeleven or VCDS
 
-## Cosa serve
+## What you need
 
-| | Consiglio | Note |
+| | Recommended | Notes |
 |---|---|---|
-| Computer | Windows 10 o 11 | Linux funziona da sorgente |
-| Adattatore | **[PEAK PCAN-USB FD](https://www.peak-system.com/PCAN-USB-FD.365.0.html)** | Driver ufficiali, modalità solo ascolto via hardware. Il modello **FD** serve per i bus interni delle MQB Evo, che usano CAN FD |
-| Alternativa economica | CANable 2.0 con firmware slcan | Solo CAN classico: va bene per la diagnosi OBD, non per i bus interni |
-| Interfacce VAS | Interfacce **J2534 / PassThru**: VAS 5054A e VAS 6154 se il loro driver ha la parte J2534, Tactrix OpenPort, Mongoose, VCX… | Diagnosi, codifiche e reverse engineering sui bus CAN classici. Niente CAN FD (limite di J2534). **VAS 6154A: probabilmente non funziona**, perché il suo driver non risulta avere la parte J2534 (vedi sotto) |
-| Cavo | OBD-II → DB9 compatibile PEAK | Pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = massa |
-| Bus interni (facoltativo) | Cablaggio a Y per il gateway J533 | Per i dati live, senza tagliare fili |
+| Computer | Windows 10 or 11 | Linux works from source |
+| Adapter | **[PEAK PCAN-USB FD](https://www.peak-system.com/PCAN-USB-FD.365.0.html)** | Official drivers, hardware listen-only mode. The **FD** model is needed for the MQB Evo internal buses, which use CAN FD |
+| Cheap alternative | CANable 2.0 with slcan firmware | Classic CAN only: fine for OBD diagnostics, not for the MQB Evo internal buses |
+| VAS interfaces | **J2534 / PassThru** interfaces: VAS 5054A and VAS 6154 if their driver includes J2534, Tactrix OpenPort, Mongoose, VCX… | Diagnostics, coding and reverse engineering on classic CAN buses. No CAN FD (a J2534 limit). **VAS 6154A: probably does not work**, because its driver does not appear to include J2534 (see below) |
+| Cable | OBD-II → DB9, PEAK pinout | Pin 6 = CAN-H, pin 14 = CAN-L, pin 4/5 = ground |
+| Internal buses (optional) | Y-harness for the J533 gateway | For live data, without cutting wires |
 
-Per provare il programma **non serve niente**: c'è un simulatore incluso.
+To try the program **you need nothing**: a simulator is included.
 
-## Installazione
+## Installation
 
-### Metodo 1: eseguibile (consigliato)
+### Option 1: executable (recommended)
 
-1. Scarica lo zip dalla pagina **[Releases](https://github.com/Pirrotto/openmqb/releases)**:
-   - **`OpenMQB-windows-x64.zip`**: per PCAN, CANable e interfacce J2534 con driver a 64 bit (consigliato)
-   - **`OpenMQB-windows-x86.zip`**: per le interfacce J2534 con driver a **32 bit** (per esempio alcune VAS)
-2. Estrai lo zip dove vuoi, per esempio sul desktop
-3. Installa il driver dell'adattatore:
-   - **PEAK**: "PEAK-System Driver Setup" da peak-system.com
-   - **VAS / J2534**: il driver dell'interfaccia, con la parte J2534 (PassThru)
-4. Fai doppio clic su:
-   - **`OpenMQB - simulatore.bat`** per provarlo senza auto
-   - **`OpenMQB.exe`** per l'uso normale
+1. Download the zip from the **[Releases](https://github.com/Pirrotto/openmqb/releases)** page:
+   - **`OpenMQB-windows-x64.zip`**: for PCAN, CANable and J2534 interfaces with 64-bit drivers (recommended)
+   - **`OpenMQB-windows-x86.zip`**: for J2534 interfaces with **32-bit** drivers (for example some VAS interfaces)
+2. Extract the zip anywhere, for example on the desktop
+3. Install the adapter driver:
+   - **PEAK**: "PEAK-System Driver Setup" from peak-system.com
+   - **VAS / J2534**: the interface driver, including the J2534 (PassThru) part
+4. Double-click:
+   - **`OpenMQB - simulatore.bat`** to try it without a car
+   - **`OpenMQB.exe`** for normal use
 
-Il browser si apre da solo su http://127.0.0.1:8000. Per uscire chiudi la finestra nera.
-Windows Defender potrebbe avvisarti perché l'eseguibile non è firmato: clicca *Ulteriori informazioni → Esegui comunque*.
+Your browser opens http://127.0.0.1:8000 by itself. To quit, close the black window.
+Windows Defender may warn you because the executable is not signed: click *More info → Run anyway*.
 
-### Metodo 2: da sorgente
+### Option 2: from source
 
-Serve [Python 3.11 o più recente](https://www.python.org/downloads/): durante l'installazione spunta *Add Python to PATH*.
+You need [Python 3.11 or newer](https://www.python.org/downloads/): during installation tick *Add Python to PATH*.
 
-Scarica il codice (*Code → Download ZIP*, oppure `git clone https://github.com/Pirrotto/openmqb.git`), poi fai
-doppio clic su **`Avvia simulatore.bat`** o **`Avvia OpenMQB.bat`**. Il primo avvio richiede qualche minuto,
-perché scarica le librerie.
+Download the code (*Code → Download ZIP*, or `git clone https://github.com/Pirrotto/openmqb.git`), then
+double-click **`Avvia simulatore.bat`** (simulator) or **`Avvia OpenMQB.bat`** (normal use). The first start takes a
+few minutes because it downloads the libraries.
 
-`Crea EXE.bat` crea l'eseguibile in `dist\OpenMQB\`.
+`Crea EXE.bat` builds the executable in `dist\OpenMQB\`.
 
-Da riga di comando, anche su Linux:
+From the command line, Linux included:
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m openmqb --sim      # con il simulatore
-python -m openmqb            # con l'adattatore
+python -m openmqb --sim         # with the simulator
+python -m openmqb               # with the adapter
 ```
 
-## Uso
+## Usage
 
-### 1. Diagnosi e codifiche (presa OBD)
+### 1. Diagnostics and coding (OBD port)
 
-1. In `config.yaml`: `mode: diag` e il tipo di adattatore:
-   - `type: pcan` per PEAK
-   - `type: slcan` con `channel: COM5` (la tua porta) per CANable
-   - `type: j2534` con `channel: VAS` per le interfacce VAS e le altre J2534 (vedi sotto)
-2. Collega l'adattatore alla presa OBD e **accendi il quadro** (motore spento)
-3. Scheda **Diagnosi → Cerca centraline**, poi apri una centralina:
-   - **Identificazione**: codice ricambio, software, numero di serie, file ODX, codifica
-   - **Codici guasto**: lettura e cancellazione, con conferma
-   - **Codifica**: *Leggi codifica*, cambia i bit, *Scrivi codifica*
-   - **DID / adattamenti**: lettura e scrittura di qualsiasi identificatore
-   - **Backup**: elenco dei backup e ripristino
+1. In `config.yaml`: `mode: diag` and the adapter type:
+   - `type: pcan` for PEAK
+   - `type: slcan` with `channel: COM5` (your port) for CANable
+   - `type: j2534` with `channel: VAS` for VAS and other J2534 interfaces (see below)
+2. Plug the adapter into the OBD port and **switch the ignition on** (engine off)
+3. **Diagnosi** tab → **Cerca centraline** (scan ECUs), then open an ECU:
+   - **Identificazione**: part number, software, serial number, ODX file, coding
+   - **Codici guasto**: read and clear fault codes, with confirmation
+   - **Codifica**: *Leggi codifica* (read), change the bits, *Scrivi codifica* (write)
+   - **DID / adattamenti**: read and write any identifier
+   - **Backup**: list of backups and restore
 
-Per scrivere bisogna impostare `allow_write: true` in `config.yaml`.
+To write, set `allow_write: true` in `config.yaml`.
 
-Comandi da terminale:
+Command line:
 
 ```bat
-OpenMQB.exe scan        :: centraline presenti
-OpenMQB.exe info 19     :: identificazione del gateway
-OpenMQB.exe dtc         :: codici guasto di tutte le centraline
-OpenMQB.exe sniff       :: traffico CAN nel terminale
-OpenMQB.exe interfaces  :: interfacce VAS / J2534 installate
+OpenMQB.exe scan        :: ECUs present
+OpenMQB.exe info 19     :: gateway identification
+OpenMQB.exe dtc         :: fault codes of all ECUs
+OpenMQB.exe sniff       :: CAN traffic in the terminal
+OpenMQB.exe interfaces  :: installed VAS / J2534 interfaces
+OpenMQB.exe --platform mqb   :: start with the MQB platform (Golf 7, Octavia III…)
 ```
 
-Da sorgente, usa `python -m openmqb` al posto di `OpenMQB.exe`.
+From source, use `python -m openmqb` instead of `OpenMQB.exe`.
 
-### Interfacce VAS e J2534
+### VAS and J2534 interfaces
 
-Le interfacce VAS funzionano **solo se il loro driver installa la parte J2534 (PassThru)**, come qualsiasi altra
-interfaccia J2534. Per VAS 5054A e VAS 6154 dipende dal driver: `OpenMQB.exe interfaces` mostra se c'è.
-La **VAS 6154A** usa i driver di ODIS (D-PDU API) e non risulta avere un driver J2534: probabilmente non comparirà.
-Se ce l'hai, puoi aiutare ad aggiungerla: vedi [Aiutaci a supportare la tua interfaccia](#aiutaci-a-supportare-la-tua-interfaccia-vas-6154a).
-Nessuna di queste combinazioni è ancora stata provata: se hai una VAS, [segnala il risultato](https://github.com/Pirrotto/openmqb/issues/new/choose).
+VAS interfaces work **only if their driver installs the J2534 (PassThru) part**, like any other J2534 interface.
+For the VAS 5054A and VAS 6154 it depends on the driver: `OpenMQB.exe interfaces` shows whether it is there.
+The **VAS 6154A** uses the ODIS drivers (D-PDU API) and does not appear to have a J2534 driver: it will probably not show up.
+If you own one, you can help add it: see [Help us support your interface](#help-us-support-your-interface-vas-6154a).
+None of these combinations has been tested yet: if you have a VAS interface, [report the result](https://github.com/Pirrotto/openmqb/issues/new/choose).
 
-1. Installa il driver dell'interfaccia, con la parte J2534
-2. Apri un terminale nella cartella di OpenMQB ed esegui `OpenMQB.exe interfaces`: compaiono le interfacce installate,
-   con l'architettura del driver (32 o 64 bit)
-3. Se il driver è a **32 bit**, usa **OpenMQB-windows-x86**. Il comando te lo indica
-4. In `config.yaml`: `type: j2534` e `channel:` con una parte del nome, per esempio `VAS`.
-   Se il driver non è registrato in Windows, indica il percorso della DLL in `dll:`
+1. Install the interface driver, including the J2534 part
+2. Open a terminal in the OpenMQB folder and run `OpenMQB.exe interfaces`: it lists the installed interfaces
+   and the driver architecture (32 or 64 bit)
+3. If the driver is **32-bit**, use **OpenMQB-windows-x86**. The command tells you
+4. In `config.yaml`: `type: j2534` and `channel:` with part of the name, for example `VAS`.
+   If the driver is not registered in Windows, put the DLL path in `dll:`
 
-Limiti di J2534: niente CAN FD, quindi per i bus interni delle MQB Evo serve comunque un PCAN-USB FD. Inoltre non esiste
-una modalità solo ascolto hardware: l'interfaccia conferma (ACK) i messaggi ricevuti, anche se OpenMQB non trasmette
-niente. Con ODIS le VAS usano anche la D-PDU API, che OpenMQB per ora non supporta: se il driver non ha la parte
-J2534, l'interfaccia non compare.
+J2534 limits: no CAN FD, so the MQB Evo internal buses still need a PCAN-USB FD. There is also no hardware
+listen-only mode: the interface acknowledges (ACK) received frames even though OpenMQB transmits nothing.
+With ODIS, VAS interfaces also use the D-PDU API, which OpenMQB does not support yet: if the driver has no J2534
+part, the interface does not show up.
 
-### Aiutaci a supportare la tua interfaccia (VAS 6154A)
+### Help us support your interface (VAS 6154A)
 
-Per aggiungere un'interfaccia che non funziona ancora, come la VAS 6154A, serve sapere cosa installa il suo driver.
-Sul PC dove l'interfaccia funziona con ODIS:
+To add an interface that does not work yet, such as the VAS 6154A, we need to know what its driver installs.
+On the PC where the interface works with ODIS:
 
-1. Apri un terminale nella cartella di OpenMQB ed esegui `OpenMQB.exe interfaces --report`
-2. Il programma scrive un file `logs/interfacce-<data>.txt` con: le interfacce J2534 e D-PDU API registrate in Windows,
-   le DLL e i nomi delle loro funzioni, i protocolli e i parametri dichiarati nei file del driver, i programmi di
-   diagnosi installati. Non apre l'interfaccia, non legge l'auto e non invia niente; il nome utente di Windows viene
-   nascosto
-3. Controlla il file e allegalo a una [segnalazione di tipo "Interfaccia"](https://github.com/Pirrotto/openmqb/issues/new?template=interfaccia.yml)
+1. Open a terminal in the OpenMQB folder and run `OpenMQB.exe interfaces --report`
+2. The program writes a file `logs/interfacce-<date>.txt` with: the J2534 and D-PDU API interfaces registered in
+   Windows, their DLLs and function names, the protocols and parameters declared in the driver files, and the
+   installed diagnostic programs. It does not open the interface, does not read the car and sends nothing;
+   your Windows user name is hidden
+3. Check the file and attach it to an ["Interface support" issue](https://github.com/Pirrotto/openmqb/issues/new?template=interface.yml)
 
-Con queste informazioni si può scrivere il supporto; poi servirà chi la prova sull'auto con le versioni di prova.
-Non allegare DLL, file di ODIS o altri file protetti da copyright: bastano i nomi che il rapporto raccoglie.
+With this information the support can be written; then someone will need to test it on a car with preview builds.
+Do not attach DLLs, ODIS files or other copyrighted files: the names collected by the report are enough.
 
-### 2. Dati live (bus interni)
+### 2. Live data (internal buses)
 
-Dalla presa OBD si vede solo la diagnosi: il gateway non lascia passare il traffico interno dell'auto.
+From the OBD port you only see diagnostics: the gateway does not forward the car's internal traffic.
 
-1. Collegati a un bus dietro il gateway, con il cablaggio a Y
-2. In `config.yaml`: **`mode: listen`**. Sulle MQB Evo anche **`fd: true`** (serve un PCAN-USB FD); sulle MQB
-   il CAN è classico e `fd` resta `false`
-3. Scheda **Dati live**: clicca un messaggio per vederne i segnali, e 📈 per il grafico
+1. Connect to a bus behind the gateway with a Y-harness
+2. In `config.yaml`: **`mode: listen`**. On MQB Evo also **`fd: true`** (needs a PCAN-USB FD); on MQB the CAN is
+   classic and `fd` stays `false`
+3. **Dati live** tab: click a message to see its signals, and 📈 for the chart
 
 ### 3. Reverse engineering
 
-1. Scheda **Reverse engineering**: registra **2 o più catture a riposo**, senza toccare niente
-2. Registra **2 o più catture** facendo **una sola azione**, ripetuta almeno 3 volte (per esempio il riscaldamento sedile)
-3. Seleziona le catture e premi **Confronta**: in alto i bit che cambiano solo con l'azione
-4. **Salva come segnale**: il segnale entra nel database e da quel momento compare nei dati live
+1. **Reverse engineering** tab: record **2 or more captures at rest**, touching nothing
+2. Record **2 or more captures** doing **one single action**, repeated at least 3 times (for example seat heating)
+3. Select the captures and press **Confronta** (compare): the bits that change only with the action come first
+4. **Salva come segnale** (save as signal): the signal goes into the database and from then on appears in live data
 
 ### 4. Database
 
-Scheda **Database**: cerca un segnale (per esempio "porta" o "velocità") ed esporta il DBC.
+**Database** tab: search for a signal and export the DBC. Labels are in Italian (for example "porta" = door,
+"velocità" = speed); VW signal names (German) work too.
 
-## Configurazione
+## Configuration
 
-Tutto è in `config.yaml`, accanto all'eseguibile:
+Everything is in `config.yaml`, next to the executable:
 
-| Voce | Valori |
+| Key | Values |
 |---|---|
-| `interface.type` | `pcan`, `slcan`, `j2534` (VAS e altre PassThru), `virtual` |
-| `interface.channel` | `PCAN_USBBUS1`, la porta COM per slcan (es. `COM5`), o parte del nome per j2534 (es. `VAS`) |
-| `interface.dll` | solo j2534, facoltativo: percorso della DLL se il driver non è registrato |
-| `interface.fd` | `false` per la presa OBD, `true` per i bus interni CAN FD |
-| `mode` | `diag` (presa OBD) oppure `listen` (solo ascolto) |
-| `platform` | `mqb_evo` (Golf 8, Octavia IV…) o `mqb` (Golf 7, Octavia III…). Si cambia anche dall'interfaccia, o con `--platform mqb` |
-| `bus` | bus a cui sei collegato, per dare un nome ai messaggi (oggi `ext`) |
-| `diagnostics.allow_write` | `false` di default; `true` per scrivere codifiche e DID |
+| `interface.type` | `pcan`, `slcan`, `j2534` (VAS and other PassThru), `virtual` |
+| `interface.channel` | `PCAN_USBBUS1`, the COM port for slcan (e.g. `COM5`), or part of the name for j2534 (e.g. `VAS`) |
+| `interface.dll` | j2534 only, optional: DLL path if the driver is not registered |
+| `interface.fd` | `false` for the OBD port, `true` for the MQB Evo CAN FD internal buses |
+| `mode` | `diag` (OBD port) or `listen` (listen-only) |
+| `platform` | `mqb_evo` (Golf 8, Octavia IV…) or `mqb` (Golf 7, Octavia III…). Can also be changed from the interface, or with `--platform mqb` |
+| `bus` | the bus you are connected to, used to name the messages (currently `ext`) |
+| `diagnostics.allow_write` | `false` by default; `true` to write coding and DIDs |
 
 ## Database
 
-Un database per piattaforma: `db/mqb_evo/` (MQB Evo) e `db/mqb/` (MQB), con la stessa struttura:
+One database per platform: `db/mqb_evo/` (MQB Evo) and `db/mqb/` (MQB), with the same structure:
 
 ```
-db/<piattaforma>/ecus.yml               centraline e ID CAN di diagnosi
-db/<piattaforma>/dids.yml               identificatori UDS di identificazione
-db/<piattaforma>/buses.yml              bus del veicolo
-db/<piattaforma>/buses/<bus>/<ID>.yml   un messaggio per file, con i suoi segnali
+db/<platform>/ecus.yml               ECUs and diagnostic CAN IDs
+db/<platform>/dids.yml               UDS identification identifiers
+db/<platform>/buses.yml              vehicle buses
+db/<platform>/buses/<bus>/<ID>.yml   one message per file, with its signals
 ```
 
-- **Origine dei messaggi**: quelli del bus `ext` vengono da [opendbc](https://github.com/commaai/opendbc)
-  (comma.ai, licenza MIT), che li ha osservati dal connettore della telecamera di assistenza (`vw_mqbevo.dbc` per le MQB Evo, `vw_mqb.dbc` per le MQB)
-- **Nomi**: i segnali hanno i nomi VW, in tedesco. I principali hanno una descrizione in italiano
-- **Verifica**: tutto è segnato `verified: false` finché qualcuno non lo conferma su un'auto vera.
-  Se lo fai tu, [segnalalo](https://github.com/Pirrotto/openmqb/issues/new?template=segnale.yml)
-- **Formato**: è ispirato a [PSA-RE](https://github.com/prototux/PSA-RE). Posizione come nei DBC: `start` e
-  `length` in bit, `byte_order: little_endian`. Il confronto usa la notazione `byte.bit` (byte da 1):
-  byte *b* e bit *k* corrispondono a `start = (b−1)×8 + k`
+- **Origin of the messages**: the `ext` bus messages come from [opendbc](https://github.com/commaai/opendbc)
+  (comma.ai, MIT license), which observed them at the driver-assistance camera connector (`vw_mqbevo.dbc` for MQB Evo,
+  `vw_mqb.dbc` for MQB)
+- **Names**: signals keep their VW names, in German. The main ones have an Italian description (`label.it`);
+  English descriptions are welcome
+- **Verification**: everything is marked `verified: false` until someone confirms it on a real car.
+  If you do, [report it](https://github.com/Pirrotto/openmqb/issues/new?template=signal.yml)
+- **Format**: inspired by [PSA-RE](https://github.com/prototux/PSA-RE). Positions as in DBC files: `start` and
+  `length` in bits, `byte_order: little_endian`. The comparison uses `byte.bit` notation (bytes from 1):
+  byte *b* and bit *k* correspond to `start = (b−1)×8 + k`
 
-## Bug e segnalazioni
+## Bugs and reports
 
-**Bug, idee e verifiche dei segnali si segnalano solo qui su GitHub**, nella sezione
-**[Issues](https://github.com/Pirrotto/openmqb/issues/new/choose)**, usando i modelli proposti.
-Le segnalazioni arrivate per altre strade (gruppi, messaggi privati, email) non verranno seguite.
+**Bugs, ideas and signal checks are reported only here on GitHub**, in
+**[Issues](https://github.com/Pirrotto/openmqb/issues/new/choose)**, using the provided templates.
+Reports sent any other way (groups, private messages, email) will not be followed up.
 
-Allega sempre il file `logs/openmqb.log`, ma **togli il numero di telaio completo**.
+Always attach `logs/openmqb.log`, but **remove the full VIN**.
 
-## Contribuire
+## Contributing
 
-Le **pull request sono benvenute**: correzioni, segnali verificati, nuovi segnali, traduzioni, documentazione.
-Ogni modifica viene inserita solo dopo l'approvazione del manutentore.
-Leggi **[CONTRIBUTING.md](CONTRIBUTING.md)**: contiene anche l'accordo per i contributori, da accettare nella pull request.
+**Pull requests are welcome**: fixes, verified signals, new signals, translations, documentation.
+Every change is merged only after the maintainer's approval.
+Read **[CONTRIBUTING.md](CONTRIBUTING.md)**: it also contains the contributor license agreement, to be accepted in
+the pull request.
 
-Le prossime funzioni previste sono nella **[roadmap](ROADMAP.md)**.
+Planned features are in the **[roadmap](ROADMAP.md)**.
 
-Per sviluppare:
+For development:
 
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-## Licenza
+## License
 
-OpenMQB © 2026 Pirrotto, distribuito con licenza **[GNU GPL-3.0](LICENSE)**: puoi usarlo, studiarlo,
-modificarlo e ridistribuirlo. Le versioni modificate che distribuisci devono restare open source con la stessa
-licenza. Componenti e dati di terze parti sono elencati in [THIRD_PARTY.md](THIRD_PARTY.md).
+OpenMQB © 2026 Pirrotto, released under the **[GNU GPL-3.0](LICENSE)** license: you can use, study, modify and
+redistribute it. Modified versions you distribute must stay open source under the same license.
+Third-party components and data are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-VW, Volkswagen, Skoda, Seat, Cupra e Audi sono marchi dei rispettivi proprietari. OpenMQB è un progetto
-indipendente, non collegato né approvato dal gruppo Volkswagen.
+VW, Volkswagen, Skoda, Seat, Cupra and Audi are trademarks of their respective owners. OpenMQB is an independent
+project, not affiliated with or endorsed by the Volkswagen Group.
